@@ -61,5 +61,15 @@
     "openProfile": "Open profile menu"
   },
   "you": "You",
-  "none": "None"
+  "none": "None",
+  "calendar": {
+    "placeholder": "dd/mm/yyyy",
+    "open": "Open calendar",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "clear": "Clear date",
+    "invalid": "Not a valid date. Type day/month/year, e.g. 20/11/2026."
+  }
 }
