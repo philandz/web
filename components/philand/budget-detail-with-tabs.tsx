@@ -489,7 +489,7 @@ export function BudgetDetailMockup({ budget, activeTab, onTab }: { budget: Budge
         {activeTab === "plan" && planningEnabled ? (
           <PlanTab budgetId={budget.id} currency={budget.currency} myRole={budget.myRole} />
         ) : null}
-        {activeTab === "transactions" ? <TransactionsTab budgetId={budget.id} currency={budget.currency} /> : null}
+        {activeTab === "transactions" ? <TransactionsTab budgetId={budget.id} currency={budget.currency} myRole={budget.myRole} /> : null}
         {activeTab === "categories" ? <CategoriesTab budgetId={budget.id} currency={budget.currency} myRole={budget.myRole} /> : null}
 {activeTab === "members" ? <MembersTab budgetId={budget.id} orgId={budget.orgId} myRole={budget.myRole} /> : null}
         {activeTab === "settings" ? <SettingsTab budget={budget} myRole={budget.myRole} /> : null}

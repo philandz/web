@@ -298,6 +298,8 @@ interface TransactionDetailDrawerProps {
   currency?: string;
   /** Hide edit / delete (legacy history of a Saving fund). */
   readOnly?: boolean;
+  /** False hides the delete button (e.g. a contributor viewing someone else's entry). */
+  canDelete?: boolean;
 }
 
 export function TransactionDetailDrawer({
@@ -307,6 +309,7 @@ export function TransactionDetailDrawer({
   budgetId,
   currency = "VND",
   readOnly = false,
+  canDelete = true,
 }: TransactionDetailDrawerProps) {
   const t = useTranslations("budget.txDetail");
   const tCommon = useTranslations("common");
@@ -517,6 +520,7 @@ export function TransactionDetailDrawer({
                 {t("edit")}
               </Button>
               )}
+              {canDelete ? (
               <Button
                 variant="outline"
                 size="sm"
@@ -526,6 +530,7 @@ export function TransactionDetailDrawer({
                 <Trash2 className="mr-1.5 h-3.5 w-3.5" />
                 {t("delete")}
               </Button>
+              ) : null}
             </div>
             )}
 

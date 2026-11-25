@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
+import { canDeleteTransaction, canWriteTransactions } from "@/lib/budget/permissions";
+import type { BudgetRole } from "@/services/budget-service";
 import { useSearchParams } from "next/navigation";
 import {
   AlertCircle,
@@ -97,6 +99,8 @@ interface TransactionsTabProps {
   persistFiltersInUrl?: boolean;
   /** Hide add / transfer / edit / delete — e.g. a Saving fund's legacy history. */
   readOnly?: boolean;
+  /** Caller's role in `budgetId`; decides who may delete what. Unknown on cross-budget lists. */
+  myRole?: BudgetRole;
 }
 
 export function TransactionsTab({
@@ -105,8 +109,13 @@ export function TransactionsTab({
   currency = "VND",
   showBudgetFilter = false,
   persistFiltersInUrl = true,
-  readOnly = false,
+  readOnly: readOnlyProp = false,
+  myRole,
 }: TransactionsTabProps) {
+  const readOnly = readOnlyProp || !canWriteTransactions(myRole);
+  const userId = useAuthStore((state) => state.profile?.id);
+  const canDelete = (tx: { createdBy?: string }) =>
+    !readOnly && canDeleteTransaction(myRole, tx.createdBy, userId);
   const t = useTranslations("budget.transactions");
   const tBudget = useTranslations("budget.transactions");
   const tTransfer = useTranslations("budget.transfer");
@@ -242,11 +251,14 @@ export function TransactionsTab({
     });
   }
 
+  // Only rows the caller may delete can be selected for the bulk delete.
+  const deletable = transactions.filter(canDelete);
+
   function toggleAll() {
-    if (selected.size === transactions.length) {
+    if (selected.size === deletable.length) {
       setSelected(new Set());
     } else {
-      setSelected(new Set(transactions.map((tx) => tx.id)));
+      setSelected(new Set(deletable.map((tx) => tx.id)));
     }
   }
 
@@ -640,7 +652,8 @@ export function TransactionsTab({
                     <input
                       type="checkbox"
                       aria-label={tTable("selectAll")}
-                      checked={selected.size === transactions.length && transactions.length > 0}
+                      checked={selected.size === deletable.length && deletable.length > 0}
+                      disabled={deletable.length === 0}
                       onChange={toggleAll}
                       className="rounded"
                     />
@@ -717,7 +730,8 @@ export function TransactionsTab({
                         aria-label={tTable("selectRow")}
                         checked={selected.has(tx.id)}
                         onChange={() => toggleSelect(tx.id)}
-                        className="rounded"
+                        disabled={!canDelete(tx)}
+                        className="rounded disabled:opacity-30"
                       />
                     </td>
                     <td className="px-4 py-3 tabular-nums text-muted-foreground">
@@ -890,6 +904,7 @@ export function TransactionsTab({
         budgetId={budgetId}
         currency={currency}
         readOnly={readOnly}
+        canDelete={detailTx ? canDelete(detailTx) : false}
       />
 
       <TransactionFormDrawer
