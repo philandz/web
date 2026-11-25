@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -111,8 +112,8 @@ export function AssetEditDialog({ asset, budgetId, open, onOpenChange }: AssetEd
                 </SelectNative>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5"><Label>{t("startDate")}</Label><Input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} /></div>
-                <div className="space-y-1.5"><Label>{t("maturityDate")}</Label><Input type="date" value={maturityDate} onChange={(e) => setMaturityDate(e.target.value)} /></div>
+                <div className="space-y-1.5"><Label>{t("startDate")}</Label><DatePicker value={startDate} onChange={setStartDate} clearable /></div>
+                <div className="space-y-1.5"><Label>{t("maturityDate")}</Label><DatePicker value={maturityDate} onChange={setMaturityDate} clearable /></div>
               </div>
               <div className="space-y-1.5"><Label>{t("bankName")}</Label><Input value={bankName} onChange={(e) => setBankName(e.target.value)} placeholder="ACB, Techcombank..." /></div>
             </>
@@ -132,7 +133,7 @@ export function AssetEditDialog({ asset, budgetId, open, onOpenChange }: AssetEd
                 </div>
               </div>
               <div className="space-y-1.5"><Label>{t("costBasisUnit")}</Label><Input type="number" value={costBasisPerUnit} onChange={(e) => setCostBasisPerUnit(e.target.value)} placeholder="84000000" /></div>
-              <div className="space-y-1.5"><Label>{t("purchaseDate")}</Label><Input type="date" value={purchaseDate} onChange={(e) => setPurchaseDate(e.target.value)} /></div>
+              <div className="space-y-1.5"><Label>{t("purchaseDate")}</Label><DatePicker value={purchaseDate} onChange={setPurchaseDate} clearable /></div>
             </>
           )}
 
@@ -153,7 +154,7 @@ export function AssetEditDialog({ asset, budgetId, open, onOpenChange }: AssetEd
                 <div className="space-y-1.5"><Label>{t("shares")}</Label><Input type="number" value={quantity} onChange={(e) => setQuantity(e.target.value)} placeholder="1000" /></div>
                 <div className="space-y-1.5"><Label>{t("avgCost")}</Label><Input type="number" value={avgCostPerShare} onChange={(e) => setAvgCostPerShare(e.target.value)} placeholder="72500" /></div>
               </div>
-              <div className="space-y-1.5"><Label>{t("purchaseDate")}</Label><Input type="date" value={purchaseDate} onChange={(e) => setPurchaseDate(e.target.value)} /></div>
+              <div className="space-y-1.5"><Label>{t("purchaseDate")}</Label><DatePicker value={purchaseDate} onChange={setPurchaseDate} clearable /></div>
             </>
           )}
 

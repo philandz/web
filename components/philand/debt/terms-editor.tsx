@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 import { AmountInput } from "@/components/ui/amount-input";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Input } from "@/components/ui/input";
@@ -77,7 +78,7 @@ export function TermsEditor({ budgetId, account, canManage }: Props) {
           >
             <div className="space-y-1">
               <Label className="text-xs">{t("effectiveFrom")}</Label>
-              <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="h-9 w-40" />
+              <DatePicker value={from} onChange={setFrom} clearable className="w-40" />
             </div>
             <div className="space-y-1">
               <Label className="text-xs">{t("rate")}</Label>
@@ -138,7 +139,7 @@ export function TermsEditor({ budgetId, account, canManage }: Props) {
           >
             <div className="space-y-1">
               <Label className="text-xs">{t("validFrom")}</Label>
-              <Input type="date" value={ruleFrom} onChange={(e) => setRuleFrom(e.target.value)} className="h-9 w-40" />
+              <DatePicker value={ruleFrom} onChange={setRuleFrom} clearable className="w-40" />
             </div>
             <div className="space-y-1">
               <Label className="text-xs">{t("allowance")}</Label>

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 import { AmountInput } from "@/components/ui/amount-input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -112,7 +113,7 @@ export function FundTransferDialog({ open, fundBudgetId, direction, onClose }: F
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="fund-date">{t("date")}</Label>
-            <Input id="fund-date" type="date" required value={date} onChange={(e) => setDate(e.target.value)} />
+            <DatePicker id="fund-date" value={date} onChange={setDate} required />
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="fund-note">{t("note")}</Label>

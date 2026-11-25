@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
 
 import { AmountInput } from "@/components/ui/amount-input";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -167,7 +168,7 @@ export function TransactionComposer({ budgetId, currency, canWrite = true }: Tra
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="composer-date">{t("date")}</Label>
-                  <Input id="composer-date" type="date" required value={date} onChange={(e) => setDate(e.target.value)} />
+                  <DatePicker id="composer-date" value={date} onChange={setDate} required />
                 </div>
               </div>
               <DialogFooter>

@@ -9,6 +9,7 @@ import { StaggerItem } from "@/components/motion/stagger-item";
 import { InlineAlert } from "@/components/state/inline-alert";
 import { SectionLoadingState } from "@/components/state/section-loading-state";
 import { EmptyState } from "@/components/ui/empty-state";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -322,22 +323,24 @@ function FilterBar({
             <label className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
               {t("filter.fromDate")}
             </label>
-            <input
-              type="date"
-              className="flex h-10 w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
+            <DatePicker
+              aria-label={t("filter.fromDate")}
               value={values.dateFrom}
-              onChange={(e) => onChange({ ...values, dateFrom: e.target.value })}
+              max={values.dateTo || undefined}
+              onChange={(v) => onChange({ ...values, dateFrom: v })}
+              clearable
             />
           </div>
           <div className="space-y-1.5">
             <label className="text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
               {t("filter.toDate")}
             </label>
-            <input
-              type="date"
-              className="flex h-10 w-full rounded-lg border border-border bg-card px-3 py-2 text-sm"
+            <DatePicker
+              aria-label={t("filter.toDate")}
               value={values.dateTo}
-              onChange={(e) => onChange({ ...values, dateTo: e.target.value })}
+              min={values.dateFrom || undefined}
+              onChange={(v) => onChange({ ...values, dateTo: v })}
+              clearable
             />
           </div>
           <div className="space-y-1.5">

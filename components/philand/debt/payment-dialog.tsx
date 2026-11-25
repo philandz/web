@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 import { AmountInput } from "@/components/ui/amount-input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -274,7 +275,7 @@ export function PaymentDialog({ open, budgetId, account, kind, onClose }: Props)
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="debt-pay-date">{t("date")}</Label>
-              <Input id="debt-pay-date" type="date" required value={paidOn} onChange={(e) => setPaidOn(e.target.value)} />
+              <DatePicker id="debt-pay-date" value={paidOn} onChange={setPaidOn} required />
             </div>
           </div>
 

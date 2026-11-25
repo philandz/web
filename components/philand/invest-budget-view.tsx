@@ -6,6 +6,7 @@ import { AlertTriangle, ChevronDown, Clock, Plus, RefreshCw, TrendingDown, Trend
 import { AssetDeleteDialog } from "@/components/invest/asset-delete-dialog";
 import { AssetEditDialog } from "@/components/invest/asset-edit-dialog";
 import { Badge } from "@/components/ui/badge";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -515,8 +516,8 @@ function AddAssetDialog({
                 </SelectNative>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5"><Label>{t("startDate")}</Label><Input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} /></div>
-                <div className="space-y-1.5"><Label>{t("maturityDate")}</Label><Input type="date" value={maturityDate} onChange={(e) => setMaturityDate(e.target.value)} /></div>
+                <div className="space-y-1.5"><Label>{t("startDate")}</Label><DatePicker value={startDate} onChange={setStartDate} clearable /></div>
+                <div className="space-y-1.5"><Label>{t("maturityDate")}</Label><DatePicker value={maturityDate} onChange={setMaturityDate} clearable /></div>
               </div>
               <div className="space-y-1.5"><Label>{t("bankName")}</Label><Input value={bankName} onChange={(e) => setBankName(e.target.value)} placeholder="ACB, Techcombank..." /></div>
             </>
@@ -536,7 +537,7 @@ function AddAssetDialog({
                 </div>
               </div>
               <div className="space-y-1.5"><Label>{t("costBasisUnit")}</Label><Input type="number" value={costBasisPerUnit} onChange={(e) => setCostBasisPerUnit(e.target.value)} placeholder="84000000" /></div>
-              <div className="space-y-1.5"><Label>{t("purchaseDate")}</Label><Input type="date" value={purchaseDate} onChange={(e) => setPurchaseDate(e.target.value)} /></div>
+              <div className="space-y-1.5"><Label>{t("purchaseDate")}</Label><DatePicker value={purchaseDate} onChange={setPurchaseDate} clearable /></div>
             </>
           )}
 
@@ -557,7 +558,7 @@ function AddAssetDialog({
                 <div className="space-y-1.5"><Label>{t("shares")}</Label><Input type="number" value={quantity} onChange={(e) => setQuantity(e.target.value)} placeholder="1000" /></div>
                 <div className="space-y-1.5"><Label>{t("avgCost")}</Label><Input type="number" value={avgCostPerShare} onChange={(e) => setAvgCostPerShare(e.target.value)} placeholder="72500" /></div>
               </div>
-              <div className="space-y-1.5"><Label>{t("purchaseDate")}</Label><Input type="date" value={purchaseDate} onChange={(e) => setPurchaseDate(e.target.value)} /></div>
+              <div className="space-y-1.5"><Label>{t("purchaseDate")}</Label><DatePicker value={purchaseDate} onChange={setPurchaseDate} clearable /></div>
             </>
           )}
 

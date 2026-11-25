@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -199,18 +200,10 @@ export function CreateEtfLotForm({ budgetId, onSuccess }: CreateEtfLotFormProps)
       </div>
       <div className="grid grid-cols-2 gap-2">
         <Field label={t("stockPurchaseDate")} required>
-          <Input
-            type="date"
-            value={purchaseDate}
-            onChange={(e) => setPurchaseDate(e.target.value)}
-          />
+          <DatePicker value={purchaseDate} onChange={setPurchaseDate} required />
         </Field>
         <Field label={t("stockSettled")}>
-          <Input
-            type="date"
-            value={settlementDate}
-            onChange={(e) => setSettlementDate(e.target.value)}
-          />
+          <DatePicker value={settlementDate} onChange={setSettlementDate} clearable />
         </Field>
       </div>
       <Field label={t("formNotes")}>
@@ -370,11 +363,7 @@ export function CreateCryptoLotForm({ budgetId, onSuccess }: CreateCryptoLotForm
         </Field>
       </div>
       <Field label={t("stockPurchaseDate")} required>
-        <Input
-          type="date"
-          value={purchaseDate}
-          onChange={(e) => setPurchaseDate(e.target.value)}
-        />
+        <DatePicker value={purchaseDate} onChange={setPurchaseDate} required />
       </Field>
       <Field label={t("formNotes")}>
         <textarea

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 import { AmountInput } from "@/components/ui/amount-input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -147,7 +148,7 @@ export function CreateAccountDialog({ open, budgetId, onClose }: Props) {
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="d-start">{t("start")}</Label>
-              <Input id="d-start" type="date" required value={start} onChange={(e) => setStart(e.target.value)} />
+              <DatePicker id="d-start" value={start} onChange={setStart} required />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="d-day">{t("dueDay")}</Label>
@@ -161,7 +162,7 @@ export function CreateAccountDialog({ open, budgetId, onClose }: Props) {
                   {termMode === "periods" ? (
                     <Input id="d-term" type="number" min={1} value={periods} onChange={(e) => setPeriods(e.target.value)} />
                   ) : (
-                    <Input id="d-term" type="date" value={maturity} onChange={(e) => setMaturity(e.target.value)} />
+                    <DatePicker id="d-term" value={maturity} onChange={setMaturity} clearable />
                   )}
                   <Button type="button" variant="outline" size="sm" onClick={() => setTermMode(termMode === "periods" ? "maturity" : "periods")}>
                     {termMode === "periods" ? t("useMaturity") : t("usePeriods")}
@@ -187,7 +188,7 @@ export function CreateAccountDialog({ open, budgetId, onClose }: Props) {
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="d-float-from">{t("floatFrom")}</Label>
-                <Input id="d-float-from" type="date" value={floatFrom} onChange={(e) => setFloatFrom(e.target.value)} />
+                <DatePicker id="d-float-from" value={floatFrom} onChange={setFloatFrom} clearable />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="d-float-rate">{t("floatRate")}</Label>

@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import { ImageIcon, Loader2, Plus, RefreshCw, Split, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SelectNative } from "@/components/ui/select";
@@ -399,12 +400,7 @@ export function TransactionFormDrawer({
             {/* Date */}
             <div className="space-y-1.5">
               <Label>{t("date")}</Label>
-              <Input
-                type="date"
-                required
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-              />
+              <DatePicker value={date} onChange={setDate} aria-label={t("date")} required />
             </div>
 
             {/* Category */}

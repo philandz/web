@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 import {
   Sheet, SheetBody, SheetClose, SheetContent,
   SheetFooter, SheetHeader, SheetTitle,
@@ -211,11 +212,12 @@ export function QuickAddDrawer({
                     >
                       {/* Date */}
                       <td className="px-2 py-1.5">
-                        <input
-                          type="date"
+                        <DatePicker
+                          size="sm"
+                          aria-label={t("colDate")}
                           value={row.date}
-                          onChange={(e) => updateRow(row.id, { date: e.target.value })}
-                          className="w-full rounded-lg border border-border/60 bg-background px-2 py-1.5 text-xs text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30"
+                          onChange={(v) => updateRow(row.id, { date: v })}
+                          required
                         />
                       </td>
 
