@@ -1,11 +1,11 @@
 import type { BudgetRole } from "@/services/budget-service";
 
 /**
- * Mirrors the entry service: owners and managers delete any transaction,
+ * Mirrors the entry service: owners and managers change any transaction,
  * contributors only the ones they recorded, viewers none. `role` is unknown on
  * cross-budget lists; the server still decides there.
  */
-export function canDeleteTransaction(
+export function canModifyTransaction(
   role: BudgetRole | undefined,
   createdBy: string | undefined,
   userId: string | undefined
@@ -20,3 +20,7 @@ export function canDeleteTransaction(
 export function canWriteTransactions(role: BudgetRole | undefined): boolean {
   return role !== "viewer";
 }
+
+/** Editing follows the same rule as deleting: contributors only touch their own entries. */
+export const canEditTransaction = canModifyTransaction;
+export const canDeleteTransaction = canModifyTransaction;

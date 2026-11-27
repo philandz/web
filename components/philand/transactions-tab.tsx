@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
-import { canDeleteTransaction, canWriteTransactions } from "@/lib/budget/permissions";
+import { canDeleteTransaction, canEditTransaction, canWriteTransactions } from "@/lib/budget/permissions";
 import type { BudgetRole } from "@/services/budget-service";
 import { useSearchParams } from "next/navigation";
 import {
@@ -116,6 +116,8 @@ export function TransactionsTab({
   const userId = useAuthStore((state) => state.profile?.id);
   const canDelete = (tx: { createdBy?: string }) =>
     !readOnly && canDeleteTransaction(myRole, tx.createdBy, userId);
+  const canEdit = (tx: { createdBy?: string }) =>
+    !readOnly && canEditTransaction(myRole, tx.createdBy, userId);
   const t = useTranslations("budget.transactions");
   const tBudget = useTranslations("budget.transactions");
   const tTransfer = useTranslations("budget.transfer");
@@ -905,6 +907,7 @@ export function TransactionsTab({
         currency={currency}
         readOnly={readOnly}
         canDelete={detailTx ? canDelete(detailTx) : false}
+        canEdit={detailTx ? canEdit(detailTx) : false}
       />
 
       <TransactionFormDrawer

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { canDeleteTransaction, canWriteTransactions } from "./permissions";
+import { canDeleteTransaction, canEditTransaction, canWriteTransactions } from "./permissions";
 
 describe("canDeleteTransaction", () => {
   it("lets owners and managers delete anything", () => {
@@ -28,5 +28,17 @@ describe("canWriteTransactions", () => {
     expect(canWriteTransactions("viewer")).toBe(false);
     expect(canWriteTransactions("contributor")).toBe(true);
     expect(canWriteTransactions(undefined)).toBe(true);
+  });
+});
+
+describe("canEditTransaction", () => {
+  it("follows the same rule as deleting", () => {
+    expect(canEditTransaction("owner", "someone", "me")).toBe(true);
+    expect(canEditTransaction("manager", "someone", "me")).toBe(true);
+    expect(canEditTransaction("contributor", "me", "me")).toBe(true);
+    expect(canEditTransaction("contributor", "someone", "me")).toBe(false);
+    expect(canEditTransaction("contributor", "me", undefined)).toBe(false);
+    expect(canEditTransaction("viewer", "me", "me")).toBe(false);
+    expect(canEditTransaction(undefined, "someone", "me")).toBe(true);
   });
 });

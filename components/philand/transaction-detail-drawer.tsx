@@ -300,6 +300,8 @@ interface TransactionDetailDrawerProps {
   readOnly?: boolean;
   /** False hides the delete button (e.g. a contributor viewing someone else's entry). */
   canDelete?: boolean;
+  /** False hides the edit button (same case: contributors only edit what they recorded). */
+  canEdit?: boolean;
 }
 
 export function TransactionDetailDrawer({
@@ -310,6 +312,7 @@ export function TransactionDetailDrawer({
   currency = "VND",
   readOnly = false,
   canDelete = true,
+  canEdit = true,
 }: TransactionDetailDrawerProps) {
   const t = useTranslations("budget.txDetail");
   const tCommon = useTranslations("common");
@@ -507,9 +510,9 @@ export function TransactionDetailDrawer({
             <CommentThread entryId={transaction.id} members={members} />
 
             {/* ── Actions ── */}
-            {readOnly ? null : (
+            {readOnly || (!canEdit && !canDelete) ? null : (
             <div className="flex gap-2 pt-1">
-              {isTransfer ? null : (
+              {isTransfer || !canEdit ? null : (
               <Button
                 variant="outline"
                 size="sm"
