@@ -42,9 +42,11 @@ export function applyUrlPatch<S extends UrlSpec>(
   current: UrlValues<S>,
   patch: Partial<UrlValues<S>>,
   pageKey = "page",
+  /** Keys that only open or close something (a detail panel, a dialog) and keep the page. */
+  keepPageKeys: readonly string[] = [],
 ): UrlValues<S> {
   const next = { ...current, ...patch } as UrlValues<S>;
-  const touchedOther = Object.keys(patch).some((k) => k !== pageKey);
+  const touchedOther = Object.keys(patch).some((k) => k !== pageKey && !keepPageKeys.includes(k));
   if (touchedOther && !(pageKey in patch) && pageKey in spec) {
     (next as UrlSpec)[pageKey] = spec[pageKey];
   }

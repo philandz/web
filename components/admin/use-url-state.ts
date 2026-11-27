@@ -12,8 +12,12 @@ import {
   type UrlValues,
 } from "@/lib/admin/url-state";
 
+// Opening a detail panel or a create dialog must not send the list back to page 1.
+const DEFAULT_KEEP_PAGE = ["new", "user", "detail"] as const;
+
 /** List-view state (filters, sort, page) kept in the address bar. */
-export function useUrlState<S extends UrlSpec>(spec: S) {
+export function useUrlState<S extends UrlSpec>(spec: S, options: { keepPage?: readonly string[] } = {}) {
+  const keepPage = options.keepPage ?? DEFAULT_KEEP_PAGE;
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -28,7 +32,7 @@ export function useUrlState<S extends UrlSpec>(spec: S) {
 
   const update = useCallback(
     (patch: Partial<UrlValues<S>>) => {
-      const next = applyUrlPatch(spec, values, patch);
+      const next = applyUrlPatch(spec, values, patch, "page", keepPage);
       const qs = buildUrlQuery(spec, next);
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
     },

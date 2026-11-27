@@ -17,13 +17,14 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { SelectNative } from "@/components/ui/select";
 import { formatDate } from "@/lib/format";
-import { adminErrorMessage } from "@/lib/admin/errors";
 import { toPositiveInt } from "@/lib/admin/url-state";
 import { useAuthStore } from "@/lib/auth-store";
-import { useAdminUsersQuery, useDeleteUserMutation, useUpdateUserMutation } from "@/modules/admin/hooks";
+import { useAdminUserQuery, useAdminUsersQuery, useDeleteUserMutation, useUpdateUserMutation } from "@/modules/admin/hooks";
+import { RelativeTime } from "@/components/admin/relative-time";
+import { notifyAdminError } from "@/lib/admin/errors";
 import type { AdminUser } from "@/services/admin-service";
 
-const SPEC = { q: "", type: "", status: "", sort: "created_at", dir: "desc", page: "1", size: "20", new: "" } as const;
+const SPEC = { q: "", type: "", status: "", sort: "created_at", dir: "desc", page: "1", size: "20", new: "", user: "" } as const;
 
 export default function AdminUsersPage() {
   const t = useTranslations("admin.users");
@@ -46,7 +47,12 @@ export default function AdminUsersPage() {
     pageSize,
   });
 
-  const [detail, setDetail] = useState<AdminUser | null>(null);
+  // The open detail lives in the URL (?user=<id>) so links from the audit log land on it.
+  const detailId = values.user;
+  const listed = query.data?.items.find((u) => u.id === detailId);
+  const fetched = useAdminUserQuery(detailId && !listed ? detailId : undefined);
+  const detail: AdminUser | null = detailId ? listed ?? fetched.data ?? null : null;
+  const setDetail = (u: AdminUser | null) => update({ user: u?.id ?? "" });
   const [editing, setEditing] = useState<AdminUser | null>(null);
   const [deleting, setDeleting] = useState<AdminUser | null>(null);
   const updateMutation = useUpdateUserMutation();
@@ -62,11 +68,10 @@ export default function AdminUsersPage() {
     updateMutation.mutate(
       { userId: user.id, input: { status: next } },
       {
-        onSuccess: (saved) => {
-          setDetail((cur) => (cur && cur.id === saved.id ? saved : cur));
+        onSuccess: () => {
           toast.success(next === "disabled" ? t("disableSuccess") : t("enableSuccess"));
         },
-        onError: () => toast.error(t("statusError")),
+        onError: (err) => notifyAdminError(toast, err, t("statusError")),
       },
     );
   }
@@ -99,6 +104,12 @@ export default function AdminUsersPage() {
       header: t("status"),
       sortKey: "status",
       cell: (u) => <StatusChip value={u.status} label={u.status === "active" ? t("statusActive") : t("statusDisabled")} />,
+    },
+    {
+      key: "lastLogin",
+      header: t("lastLogin"),
+      sortKey: "last_login_at",
+      cell: (u) => <RelativeTime value={u.lastLoginAt} fallback={t("never")} className="whitespace-nowrap text-muted-foreground" />,
     },
     {
       key: "created",
@@ -210,7 +221,7 @@ export default function AdminUsersPage() {
               setDetail(null);
               toast.success(t("deleteSuccess"));
             },
-            onError: (err) => toast.error(adminErrorMessage(err, t("deleteError"))),
+            onError: (err) => notifyAdminError(toast, err, t("deleteError")),
           });
         }}
       />

@@ -45,4 +45,12 @@ describe("toPositiveInt", () => {
     expect(toPositiveInt("-2", 1)).toBe(1);
     expect(toPositiveInt("abc", 20)).toBe(20);
   });
+
+  it("keeps the page for keys that only open a panel", () => {
+    const spec = { q: "", page: "1", user: "" } as const;
+    const next = applyUrlPatch(spec, { q: "", page: "3", user: "" }, { user: "u1" }, "page", ["user"]);
+    expect(next.page).toBe("3");
+    const filtered = applyUrlPatch(spec, { q: "", page: "3", user: "" }, { q: "x" }, "page", ["user"]);
+    expect(filtered.page).toBe("1");
+  });
 });
