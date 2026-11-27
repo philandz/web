@@ -3,6 +3,7 @@ import {
   LayoutDashboard,
   Megaphone,
   PieChart,
+  ScrollText,
   Settings as SettingsIcon,
   Share2,
   Users,
@@ -21,6 +22,7 @@ export type AdminNavKey =
   | "portfolios"
   | "sharing"
   | "notifications"
+  | "audit"
   | "settings";
 
 export type AdminNavGroupKey = "overview" | "people" | "data" | "system";
@@ -60,6 +62,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
     key: "system",
     items: [
       { key: "notifications", href: routes.adminNotifications, icon: Megaphone, flag: "notifications" },
+      { key: "audit", href: routes.adminAudit, icon: ScrollText },
       { key: "settings", href: routes.adminSettings, icon: SettingsIcon },
     ],
   },

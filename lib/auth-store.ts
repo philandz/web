@@ -1,5 +1,6 @@
 "use client";
 
+import { clearStepUpToken } from "@/lib/admin/step-up";
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 
@@ -87,6 +88,8 @@ export const useAuthStore = create<AuthState>()(
           selectedOrgId: state.selectedOrgId === orgId ? null : state.selectedOrgId
         })),
       clearAuth: () => {
+        // A password re-check must not outlive the session that made it.
+        clearStepUpToken();
         // Also purge any persisted guest session tokens. These live in
         // their own localStorage keys (per budget_id) and are not
         // part of the zustand `philandz-web-auth` blob, so we have to

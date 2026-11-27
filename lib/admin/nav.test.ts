@@ -17,6 +17,7 @@ describe("matchAdminNav", () => {
     expect(matchAdminNav("/admin/sharing")).toBe("sharing");
     expect(matchAdminNav("/admin/notifications")).toBe("notifications");
     expect(matchAdminNav("/admin/settings")).toBe("settings");
+    expect(matchAdminNav("/vi/admin/audit-logs")).toBe("audit");
   });
 
   it("keeps detail pages under their list", () => {

@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { routes } from "@/constants/routes";
 import { Link, useRouter } from "@/i18n/navigation";
-import { adminErrorMessage } from "@/lib/admin/errors";
+import { notifyAdminError } from "@/lib/admin/errors";
 import { formatDate, formatDateTime } from "@/lib/format";
 import {
   useAdminBudgetsQuery,
@@ -216,7 +216,7 @@ export default function AdminOrganizationDetailPage() {
               toast.success(t("deleteSuccess"));
               router.push(routes.adminOrgs);
             },
-            onError: (err) => toast.error(adminErrorMessage(err, t("deleteError"))),
+            onError: (err) => notifyAdminError(toast, err, t("deleteError")),
           })
         }
       />

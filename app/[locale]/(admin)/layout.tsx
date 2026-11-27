@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 
+import { StepUpProvider } from "@/components/admin/step-up-provider";
 import { AppShell } from "@/components/layout/app-shell";
 import { PageLoadingState } from "@/components/state/page-loading-state";
 import { routes } from "@/constants/routes";
@@ -76,7 +77,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       pageTitle={pageTitle}
       wide
     >
-      {children}
+      <StepUpProvider>{children}</StepUpProvider>
     </AppShell>
   );
 }

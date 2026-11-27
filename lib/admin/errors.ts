@@ -1,3 +1,4 @@
+import { isStepUpCancelled } from "@/lib/admin/step-up";
 import { ApiError } from "@/lib/http/errors";
 
 /**
@@ -10,4 +11,14 @@ export function adminErrorMessage(error: unknown, fallback: string): string {
     return error.message;
   }
   return fallback;
+}
+
+/** Show a failed admin action as a toast, staying silent when the admin cancelled a step-up. */
+export function notifyAdminError(
+  toast: { error: (message: string) => void },
+  error: unknown,
+  fallback: string,
+): void {
+  if (isStepUpCancelled(error)) return;
+  toast.error(adminErrorMessage(error, fallback));
 }

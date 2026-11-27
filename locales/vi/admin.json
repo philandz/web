@@ -88,7 +88,23 @@
     "close": "Đóng",
     "statusError": "Không đổi được trạng thái.",
     "sortName": "Tên",
-    "ownerOf": "Chủ sở hữu"
+    "ownerOf": "Chủ sở hữu",
+    "lastLogin": "Đăng nhập cuối",
+    "lastSeen": "Hoạt động cuối",
+    "never": "Chưa bao giờ",
+    "loginCount": "Số lần đăng nhập",
+    "failedLogins": "Đăng nhập sai liên tiếp",
+    "signInMethod": "Cách đăng nhập",
+    "methodPassword": "Mật khẩu",
+    "methodGoogle": "Chỉ Google",
+    "activity": "Hoạt động",
+    "memberships": "Tổ chức tham gia",
+    "noMemberships": "Không thuộc tổ chức nào.",
+    "roleOwner": "Chủ sở hữu",
+    "roleAdmin": "Quản trị viên",
+    "roleMember": "Thành viên",
+    "membershipDisabled": "Đã tắt",
+    "information": "Thông tin"
   },
   "orgs": {
     "pageTitle": "Tổ Chức",
@@ -194,7 +210,7 @@
   "portfolioDetail": {
     "title": "Chi Tiết Danh Mục",
     "subtitle": "Góc nhìn quản trị về tài sản và hoạt động của danh mục.",
-    "loading": "Đang tải danh mục…",
+    "loading": "Đang tải…",
     "notFound": "Không tìm thấy danh mục.",
     "backToPortfolios": "Quay lại Danh Mục",
     "forceClose": "Đóng Cưỡng Bức",
@@ -223,8 +239,7 @@
     "columnWhen": "Thời Gian",
     "columnType": "Loại",
     "columnActor": "Người Thực Hiện",
-    "columnDetails": "Chi Tiết",
-    "loading": "Đang tải…"
+    "columnDetails": "Chi Tiết"
   },
   "sharing": {
     "title": "Budget Chia Sẻ",
@@ -301,8 +316,15 @@
     "searchPlaceholder": "Tìm theo tên ngân sách..."
   },
   "settings": {
-    "tabs": {"email": "Email", "system": "Hệ thống", "telegram": "Telegram"},
-    "telegram": {"title": "Telegram", "comingSoon": "Sắp có — kết nối bot Philand dùng chung để gửi thông báo tới nhóm Telegram của tổ chức."},
+    "tabs": {
+      "email": "Email",
+      "system": "Hệ thống",
+      "telegram": "Telegram"
+    },
+    "telegram": {
+      "title": "Telegram",
+      "comingSoon": "Sắp có — kết nối bot Philand dùng chung để gửi thông báo tới nhóm Telegram của tổ chức."
+    },
     "title": "Cài đặt chung",
     "subtitle": "Cấu hình các tích hợp toàn nền tảng. Những cài đặt này áp dụng cho mọi không gian làm việc.",
     "badge": "Cài đặt",
@@ -412,7 +434,8 @@
       "portfolios": "Danh mục đầu tư",
       "sharing": "Chia sẻ & hoạt động",
       "notifications": "Thông báo hệ thống",
-      "settings": "Cài đặt"
+      "settings": "Cài đặt",
+      "audit": "Nhật ký thao tác"
     }
   },
   "table": {
@@ -430,5 +453,87 @@
     "noResults": "Không có tổ chức phù hợp",
     "loading": "Đang tải…",
     "clear": "Bỏ chọn tổ chức"
+  },
+  "audit": {
+    "pageTitle": "Nhật ký thao tác",
+    "pageSubtitle": "Mọi thay đổi do quản trị hệ thống thực hiện, lưu 365 ngày.",
+    "searchPlaceholder": "Tìm theo email, hành động, ID, đường dẫn…",
+    "allTypes": "Mọi đối tượng",
+    "types": {
+      "user": "Người dùng",
+      "organization": "Tổ chức",
+      "settings": "Cài đặt",
+      "broadcast": "Bản tin",
+      "budget": "Ngân sách",
+      "admin": "Bảo mật"
+    },
+    "allRanges": "Mọi thời gian",
+    "ranges": {
+      "1d": "24 giờ qua",
+      "7d": "7 ngày qua",
+      "30d": "30 ngày qua",
+      "90d": "90 ngày qua"
+    },
+    "time": "Thời gian",
+    "actor": "Người thực hiện",
+    "action": "Hành động",
+    "target": "Đối tượng",
+    "result": "Kết quả",
+    "empty": "Chưa có thao tác nào khớp bộ lọc.",
+    "emptyForTarget": "Chưa có thao tác nào trên đối tượng này.",
+    "detailTitle": "Chi tiết thao tác",
+    "request": "Yêu cầu",
+    "ip": "Địa chỉ IP",
+    "userAgent": "Trình duyệt",
+    "requestId": "Mã yêu cầu",
+    "payload": "Dữ liệu gửi lên",
+    "noPayload": "Không có dữ liệu gửi lên.",
+    "redactedNote": "Mật khẩu, token và khoá API đã được che.",
+    "recent": "Thao tác gần đây",
+    "viewAll": "Xem tất cả",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép",
+    "filterByActor": "Chỉ thao tác của người này",
+    "filterByTarget": "Chỉ thao tác trên đối tượng này",
+    "openTarget": "Mở đối tượng",
+    "actions": {
+      "user_create": "Tạo người dùng",
+      "user_update": "Sửa người dùng",
+      "user_delete": "Xoá người dùng",
+      "organization_create": "Tạo tổ chức",
+      "organization_update": "Sửa tổ chức",
+      "organization_delete": "Xoá tổ chức",
+      "organization_member_create": "Thêm thành viên",
+      "organization_member_update": "Sửa thành viên",
+      "organization_member_delete": "Gỡ thành viên",
+      "organization_member_role": "Đổi vai trò thành viên",
+      "organization_invitation_create": "Mời thành viên",
+      "organization_invitation_delete": "Huỷ lời mời",
+      "organization_transfer_owner": "Chuyển chủ sở hữu",
+      "settings_resend_update": "Đổi cấu hình email",
+      "settings_resend_test": "Gửi email thử",
+      "settings_system_update": "Đổi cấu hình hệ thống",
+      "broadcast_create": "Tạo bản tin",
+      "broadcast_update": "Sửa bản tin",
+      "broadcast_publish": "Phát bản tin",
+      "broadcast_archive": "Lưu trữ bản tin",
+      "budget_status": "Đổi trạng thái ngân sách",
+      "budget_update": "Sửa ngân sách",
+      "budget_delete": "Xoá ngân sách",
+      "admin_step_up": "Xác thực lại mật khẩu"
+    },
+    "loadError": "Không tải được nhật ký. Bấm để thử lại."
+  },
+  "stepUp": {
+    "title": "Xác nhận mật khẩu",
+    "description": "Thao tác này cần xác nhận lại mật khẩu của bạn. Bạn sẽ không bị hỏi lại trong 5 phút.",
+    "password": "Mật khẩu",
+    "confirm": "Xác nhận",
+    "checking": "Đang kiểm tra…",
+    "cancel": "Huỷ",
+    "wrongPassword": "Mật khẩu không đúng.",
+    "noPassword": "Tài khoản này chưa đặt mật khẩu. Hãy đặt mật khẩu trong Hồ sơ trước.",
+    "tooMany": "Quá nhiều lần thử. Đợi một phút rồi thử lại.",
+    "failed": "Không xác nhận được. Thử lại sau."
   }
 }

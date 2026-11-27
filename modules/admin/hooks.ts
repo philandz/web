@@ -4,6 +4,8 @@ import { adminSettingsService } from "@/services/admin-settings-service";
 import { budgetService, type AdminBudgetListParams } from "@/services/budget-service";
 import { portfolioService } from "@/services/portfolio-service";
 import { settingsKeys } from "@/lib/query-keys";
+import { useStepUp } from "@/components/admin/step-up-provider";
+import { adminAuditService, type AuditLogParams } from "@/services/admin-audit-service";
 
 // ---------------------------------------------------------------------------
 // Users
@@ -27,25 +29,31 @@ export function useAdminUserQuery(userId: string | undefined) {
 
 export function useCreateUserMutation() {
   const qc = useQueryClient();
+  const { run } = useStepUp();
   return useMutation({
-    mutationFn: adminService.createUser,
+    mutationFn: (input: Parameters<typeof adminService.createUser>[0]) => run(() => adminService.createUser(input)),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "users"] }),
   });
 }
 
 export function useUpdateUserMutation() {
   const qc = useQueryClient();
+  const { run } = useStepUp();
   return useMutation({
     mutationFn: ({ userId, input }: { userId: string; input: Parameters<typeof adminService.updateUser>[1] }) =>
-      adminService.updateUser(userId, input),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "users"] }),
+      run(() => adminService.updateUser(userId, input)),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: adminAuditKeys.all });
+      return qc.invalidateQueries({ queryKey: ["admin", "users"] });
+    },
   });
 }
 
 export function useDeleteUserMutation() {
   const qc = useQueryClient();
+  const { run } = useStepUp();
   return useMutation({
-    mutationFn: adminService.deleteUser,
+    mutationFn: (userId: string) => run(() => adminService.deleteUser(userId)),
     onSuccess: (_data, userId) => {
       // A deleted record must not be re-fetched by a screen that is still showing it.
       qc.removeQueries({ queryKey: ["admin", "users", "detail", userId] });
@@ -93,8 +101,9 @@ export function useUpdateOrgMutation() {
 
 export function useDeleteOrgMutation() {
   const qc = useQueryClient();
+  const { run } = useStepUp();
   return useMutation({
-    mutationFn: adminService.deleteOrg,
+    mutationFn: (orgId: string) => run(() => adminService.deleteOrg(orgId)),
     onSuccess: (_data, orgId) => {
       qc.removeQueries({ queryKey: ["admin", "orgs", "detail", orgId] });
       return qc.invalidateQueries({ queryKey: ["admin", "orgs"] });
@@ -115,8 +124,10 @@ export function useResendConfigQuery() {
 
 export function useUpdateResendConfigMutation() {
   const qc = useQueryClient();
+  const { run } = useStepUp();
   return useMutation({
-    mutationFn: adminSettingsService.updateResendConfig,
+    mutationFn: (input: Parameters<typeof adminSettingsService.updateResendConfig>[0]) =>
+      run(() => adminSettingsService.updateResendConfig(input)),
     onSuccess: () => qc.invalidateQueries({ queryKey: settingsKeys.all })
   });
 }
@@ -136,8 +147,10 @@ export function useSystemConfigQuery() {
 
 export function useUpdateSystemConfigMutation() {
   const qc = useQueryClient();
+  const { run } = useStepUp();
   return useMutation({
-    mutationFn: adminSettingsService.updateSystemConfig,
+    mutationFn: (input: Parameters<typeof adminSettingsService.updateSystemConfig>[0]) =>
+      run(() => adminSettingsService.updateSystemConfig(input)),
     onSuccess: () => qc.invalidateQueries({ queryKey: [...settingsKeys.all, "system"] })
   });
 }
@@ -195,4 +208,30 @@ export function useAdminUsersByIds(ids: string[]) {
     byId.set(id, { user: r.data, missing: r.isError, loading: r.isLoading });
   });
   return byId;
+}
+
+// ---------------------------------------------------------------------------
+// Audit trail and memberships
+// ---------------------------------------------------------------------------
+
+export const adminAuditKeys = {
+  all: ["admin", "audit"] as const,
+  list: (params: AuditLogParams) => [...adminAuditKeys.all, params] as const,
+};
+
+export function useAuditLogsQuery(params: AuditLogParams, options: { enabled?: boolean } = {}) {
+  return useQuery({
+    queryKey: adminAuditKeys.list(params),
+    queryFn: () => adminAuditService.listAuditLogs(params),
+    placeholderData: (prev) => prev,
+    enabled: options.enabled ?? true,
+  });
+}
+
+export function useUserMembershipsQuery(userId: string | undefined) {
+  return useQuery({
+    queryKey: ["admin", "users", "memberships", userId],
+    queryFn: () => adminAuditService.listUserMemberships(userId as string),
+    enabled: Boolean(userId),
+  });
 }

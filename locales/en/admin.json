@@ -88,7 +88,23 @@
     "close": "Close",
     "statusError": "Could not change the status.",
     "sortName": "Name",
-    "ownerOf": "Owner of"
+    "ownerOf": "Owner of",
+    "lastLogin": "Last sign-in",
+    "lastSeen": "Last active",
+    "never": "Never",
+    "loginCount": "Sign-ins",
+    "failedLogins": "Failed sign-ins in a row",
+    "signInMethod": "Sign-in method",
+    "methodPassword": "Password",
+    "methodGoogle": "Google only",
+    "activity": "Activity",
+    "memberships": "Organizations",
+    "noMemberships": "Not a member of any organization.",
+    "roleOwner": "Owner",
+    "roleAdmin": "Admin",
+    "roleMember": "Member",
+    "membershipDisabled": "Disabled",
+    "information": "Details"
   },
   "orgs": {
     "pageTitle": "Organizations",
@@ -194,7 +210,7 @@
   "portfolioDetail": {
     "title": "Portfolio Detail",
     "subtitle": "Admin view of portfolio assets and activity.",
-    "loading": "Loading portfolio…",
+    "loading": "Loading…",
     "notFound": "Portfolio not found.",
     "backToPortfolios": "Back to Portfolios",
     "forceClose": "Force Close",
@@ -223,8 +239,7 @@
     "columnWhen": "When",
     "columnType": "Type",
     "columnActor": "Actor",
-    "columnDetails": "Details",
-    "loading": "Loading…"
+    "columnDetails": "Details"
   },
   "sharing": {
     "title": "Sharing Budgets",
@@ -301,8 +316,15 @@
     "searchPlaceholder": "Search by budget name..."
   },
   "settings": {
-    "tabs": {"email": "Email", "system": "System", "telegram": "Telegram"},
-    "telegram": {"title": "Telegram", "comingSoon": "Coming soon — connect the shared Philand bot to send notifications to organization Telegram groups."},
+    "tabs": {
+      "email": "Email",
+      "system": "System",
+      "telegram": "Telegram"
+    },
+    "telegram": {
+      "title": "Telegram",
+      "comingSoon": "Coming soon — connect the shared Philand bot to send notifications to organization Telegram groups."
+    },
     "title": "Global Settings",
     "subtitle": "Configure platform-wide integrations. These settings affect every workspace.",
     "badge": "Settings",
@@ -412,7 +434,8 @@
       "portfolios": "Portfolios",
       "sharing": "Sharing & activity",
       "notifications": "Announcements",
-      "settings": "Settings"
+      "settings": "Settings",
+      "audit": "Audit log"
     }
   },
   "table": {
@@ -430,5 +453,87 @@
     "noResults": "No matching organization",
     "loading": "Loading…",
     "clear": "Clear organization"
+  },
+  "audit": {
+    "pageTitle": "Audit log",
+    "pageSubtitle": "Every change made by a platform admin, kept for 365 days.",
+    "searchPlaceholder": "Search email, action, ID, path…",
+    "allTypes": "All objects",
+    "types": {
+      "user": "Users",
+      "organization": "Organizations",
+      "settings": "Settings",
+      "broadcast": "Announcements",
+      "budget": "Budgets",
+      "admin": "Security"
+    },
+    "allRanges": "All time",
+    "ranges": {
+      "1d": "Last 24 hours",
+      "7d": "Last 7 days",
+      "30d": "Last 30 days",
+      "90d": "Last 90 days"
+    },
+    "time": "Time",
+    "actor": "Admin",
+    "action": "Action",
+    "target": "Object",
+    "result": "Result",
+    "empty": "No changes match these filters.",
+    "emptyForTarget": "No changes to this object yet.",
+    "detailTitle": "Change details",
+    "request": "Request",
+    "ip": "IP address",
+    "userAgent": "Browser",
+    "requestId": "Request ID",
+    "payload": "Submitted data",
+    "noPayload": "No data submitted.",
+    "redactedNote": "Passwords, tokens and API keys are hidden.",
+    "recent": "Recent changes",
+    "viewAll": "View all",
+    "copy": "Copy",
+    "copied": "Copied",
+    "filterByActor": "Only this admin's changes",
+    "filterByTarget": "Only changes to this object",
+    "openTarget": "Open object",
+    "actions": {
+      "user_create": "Created user",
+      "user_update": "Updated user",
+      "user_delete": "Deleted user",
+      "organization_create": "Created organization",
+      "organization_update": "Updated organization",
+      "organization_delete": "Deleted organization",
+      "organization_member_create": "Added member",
+      "organization_member_update": "Updated member",
+      "organization_member_delete": "Removed member",
+      "organization_member_role": "Changed member role",
+      "organization_invitation_create": "Invited member",
+      "organization_invitation_delete": "Revoked invitation",
+      "organization_transfer_owner": "Transferred ownership",
+      "settings_resend_update": "Changed email settings",
+      "settings_resend_test": "Sent test email",
+      "settings_system_update": "Changed system settings",
+      "broadcast_create": "Created announcement",
+      "broadcast_update": "Updated announcement",
+      "broadcast_publish": "Published announcement",
+      "broadcast_archive": "Archived announcement",
+      "budget_status": "Changed budget status",
+      "budget_update": "Updated budget",
+      "budget_delete": "Deleted budget",
+      "admin_step_up": "Re-confirmed password"
+    },
+    "loadError": "Could not load the log. Click to retry."
+  },
+  "stepUp": {
+    "title": "Confirm your password",
+    "description": "This action needs your password again. You won't be asked again for 5 minutes.",
+    "password": "Password",
+    "confirm": "Confirm",
+    "checking": "Checking…",
+    "cancel": "Cancel",
+    "wrongPassword": "Incorrect password.",
+    "noPassword": "This account has no password. Set one in your profile first.",
+    "tooMany": "Too many attempts. Wait a minute and try again.",
+    "failed": "Could not confirm. Try again later."
   }
 }

@@ -17,7 +17,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { SelectNative } from "@/components/ui/select";
 import { routes } from "@/constants/routes";
 import { useRouter } from "@/i18n/navigation";
-import { adminErrorMessage } from "@/lib/admin/errors";
+import { notifyAdminError } from "@/lib/admin/errors";
 import { toPositiveInt } from "@/lib/admin/url-state";
 import { formatDate } from "@/lib/format";
 import { useAdminOrgsQuery, useAdminUsersByIds, useDeleteOrgMutation, useUpdateOrgMutation } from "@/modules/admin/hooks";
@@ -173,7 +173,7 @@ export default function AdminOrganizationsPage() {
               setDeleting(null);
               toast.success(t("deleteSuccess"));
             },
-            onError: (err) => toast.error(adminErrorMessage(err, t("deleteError"))),
+            onError: (err) => notifyAdminError(toast, err, t("deleteError")),
           });
         }}
       />

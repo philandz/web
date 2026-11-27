@@ -14,6 +14,7 @@ export const routes = {
   adminPortfolioDetail: (id: string) => `/admin/portfolios/${id}`,
   adminSharing: "/admin/sharing",
   adminOrgDetail: (id: string) => `/admin/organizations/${id}`,
+  adminAudit: "/admin/audit-logs",
   selectOrganization: "/select-organization",
   organization: "/organization",
   acceptInvitation: "/accept-invitation",

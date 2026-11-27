@@ -28,6 +28,15 @@ async function confirmDelete(page: Page, typed: string) {
   await confirm.click();
 }
 
+/** Dangerous actions ask for the password once per five minutes (admin step-up). */
+async function confirmPassword(page: Page) {
+  const field = page.locator('#step-up-password');
+  await expect(field).toBeVisible();
+  await field.fill(PASSWORD as string);
+  await page.getByRole('dialog').last().locator('button[type="submit"]').click();
+  await expect(field).toBeHidden();
+}
+
 test.describe('Admin console', () => {
   test('user lifecycle: create, search, disable, a user who owns an organization cannot be deleted until it is', async ({ page }) => {
     test.setTimeout(120_000);
@@ -62,6 +71,7 @@ test.describe('Admin console', () => {
     // Every account owns its default organization, so the first delete is refused with a reason.
     await sheet.getByRole('button', { name: /^(Xóa|Delete)$/ }).click();
     await confirmDelete(page, email);
+    await confirmPassword(page);
     await expect(page.getByText(/owns 1 organization/)).toBeVisible();
 
     // Delete the organization from its detail page, then the user goes through.
@@ -103,5 +113,28 @@ test.describe('Admin console', () => {
     await expect(page.getByRole('tab', { name: /Telegram/ })).toHaveAttribute('aria-selected', 'true');
     await page.getByRole('tab', { name: /Email/ }).click();
     await expect(page).toHaveURL(/settings(\?tab=email)?$/);
+  });
+
+  test('admin changes are written to the audit log and open in detail', async ({ page }) => {
+    test.setTimeout(90_000);
+    await signIn(page);
+    const stamp = Date.now();
+    const email = `pw-audit-${stamp}@example.com`;
+    await page.goto('/vi/admin/users?new=1');
+    await page.locator('#cu-email').fill(email);
+    await page.locator('#cu-name').fill(`PW Audit ${stamp}`);
+    await page.locator('#cu-pass').fill('Passw0rd!123');
+    await page.getByRole('dialog').locator('button[type="submit"]').click();
+    await expect(page.locator('#cu-email')).toBeHidden();
+
+    await page.goto(`/vi/admin/audit-logs?q=${encodeURIComponent(email)}`);
+    const row = page.locator('tbody tr').first();
+    await expect(row).toContainText(/Tạo người dùng|Created user/);
+    await row.click();
+    const sheet = page.getByRole('dialog');
+    await expect(sheet.getByText(email)).toBeVisible();
+    // The password typed into the create form never reaches the log.
+    await expect(sheet.getByText('[redacted]')).toBeVisible();
+    await expect(sheet.getByText('Passw0rd!123')).toHaveCount(0);
   });
 });

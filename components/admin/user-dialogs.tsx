@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 
 import { useToast } from "@/components/state/toast-provider";
+import { notifyAdminError } from "@/lib/admin/errors";
+import { isStepUpCancelled } from "@/lib/admin/step-up";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -29,13 +31,19 @@ export function CreateUserDialog({ open, onClose }: { open: boolean; onClose: ()
   function submit(e: React.FormEvent) {
     e.preventDefault();
     mutation.mutate(
-      { email: form.email.trim(), password: form.password, displayName: form.displayName.trim(), userType: form.userType },
+      {
+        email: form.email.trim(),
+        password: form.password,
+        displayName: form.displayName.trim(),
+        // Only sent for a super admin: the gateway asks for a password re-check in that case.
+        userType: form.userType === "super_admin" ? "super_admin" : undefined,
+      },
       {
         onSuccess: () => {
           close();
           toast.success(t("createSuccess"));
         },
-        onError: () => toast.error(t("createError")),
+        onError: (err) => notifyAdminError(toast, err, t("createError")),
       },
     );
   }
@@ -65,7 +73,7 @@ export function CreateUserDialog({ open, onClose }: { open: boolean; onClose: ()
               <option value="super_admin">{t("typeSuperAdmin")}</option>
             </SelectNative>
           </div>
-          {mutation.isError ? <p role="alert" className="text-xs text-destructive">{t("createError")}</p> : null}
+          {mutation.isError && !isStepUpCancelled(mutation.error) ? <p role="alert" className="text-xs text-destructive">{t("createError")}</p> : null}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={close}>{t("cancel")}</Button>
             <Button type="submit" disabled={mutation.isPending}>{mutation.isPending ? t("creating") : t("create")}</Button>
@@ -85,13 +93,21 @@ export function EditUserDialog({ user, isSelf, onClose }: { user: AdminUser; isS
   function submit(e: React.FormEvent) {
     e.preventDefault();
     mutation.mutate(
-      { userId: user.id, input: { displayName: form.displayName.trim(), userType: form.userType, status: form.status } },
+      {
+        userId: user.id,
+        input: {
+          displayName: form.displayName.trim(),
+          // A role change needs a password re-check, so only send the type when it changed.
+          userType: form.userType !== user.userType ? form.userType : undefined,
+          status: form.status !== user.status ? form.status : undefined,
+        },
+      },
       {
         onSuccess: () => {
           onClose();
           toast.success(t("updateSuccess"));
         },
-        onError: () => toast.error(t("updateError")),
+        onError: (err) => notifyAdminError(toast, err, t("updateError")),
       },
     );
   }

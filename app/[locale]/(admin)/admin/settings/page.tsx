@@ -25,6 +25,7 @@ import {
 } from "@/modules/admin/hooks";
 import { cn } from "@/lib/utils";
 import { applyServerValidationErrors, getFormErrorMessage } from "@/lib/form-errors";
+import { isStepUpCancelled } from "@/lib/admin/step-up";
 
 const createSchema = (t: (k: string) => string) =>
   z.object({
@@ -116,6 +117,7 @@ export default function AdminSettingsPage() {
           toast.success(t("resend.saveSuccess"));
         },
         onError: (error) => {
+          if (isStepUpCancelled(error)) return;
           const applied = applyServerValidationErrors(setError, error, {
             api_key: "apiKey",
             from_address: "fromAddress",
@@ -498,6 +500,7 @@ function SystemConfigCard() {
           toast.success(t("saveSuccess"));
         },
         onError: (error) => {
+          if (isStepUpCancelled(error)) return;
           const applied = applyServerValidationErrors(setError, error, {
             app_public_base_url: "appPublicBaseUrl",
             support_email: "supportEmail",
