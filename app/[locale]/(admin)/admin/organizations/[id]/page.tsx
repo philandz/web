@@ -2,11 +2,15 @@
 
 import { useState } from "react";
 import { useParams } from "next/navigation";
-import { ArrowLeft, Building2, Pencil, Power, Trash2 } from "lucide-react";
+import { ArrowLeft, Building2, Crown, MoreHorizontal, Pencil, Power, Trash2, UserMinus, UserPlus, Users, XCircle } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { type AdminColumn, AdminTable } from "@/components/admin/admin-table";
 import { EditOrgDialog } from "@/components/admin/org-dialogs";
+import { AddOrgMemberDialog } from "@/components/admin/org-member-dialogs";
+import { AuditLogList } from "@/components/admin/audit-log-list";
+import { IdWithCopy } from "@/components/admin/copy-button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { PageHeader } from "@/components/layout/page-header";
 import { StatusChip, TypeChip } from "@/components/philand/data-table";
 import { PageErrorState } from "@/components/state/page-error-state";
@@ -22,7 +26,12 @@ import {
   useAdminBudgetsQuery,
   useAdminOrgQuery,
   useAdminUserQuery,
+  useChangeOrgMemberRoleMutation,
   useDeleteOrgMutation,
+  useOrgImpactQuery,
+  useRemoveOrgMemberMutation,
+  useRevokeInvitationMutation,
+  useTransferOwnerMutation,
   useUpdateOrgMutation,
 } from "@/modules/admin/hooks";
 import { useOrgInvitationsQuery, useOrgMembersQuery } from "@/modules/tenant/hooks";
@@ -61,8 +70,18 @@ export default function AdminOrganizationDetailPage() {
   const invitations = useOrgInvitationsQuery(id ?? null);
   const budgets = useAdminBudgetsQuery({ orgId: id, pageSize: 5 });
 
+  const ts = useTranslations("admin.orgSupport");
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [adding, setAdding] = useState(false);
+  const [removing, setRemoving] = useState<OrgMember | null>(null);
+  const [promoting, setPromoting] = useState<OrgMember | null>(null);
+  const [revoking, setRevoking] = useState<OrgInvitation | null>(null);
+  const impact = useOrgImpactQuery(id, deleting);
+  const roleMutation = useChangeOrgMemberRoleMutation(id ?? "");
+  const removeMutation = useRemoveOrgMemberMutation(id ?? "");
+  const transferMutation = useTransferOwnerMutation(id ?? "");
+  const revokeMutation = useRevokeInvitationMutation(id ?? "");
   const updateMutation = useUpdateOrgMutation();
   const deleteMutation = useDeleteOrgMutation();
 
@@ -149,12 +168,20 @@ export default function AdminOrganizationDetailPage() {
           </div>
           <div className="sm:col-span-2">
             <dt className="text-muted-foreground">{t("orgId")}</dt>
-            <dd><code className="text-xs">{org.id}</code></dd>
+            <dd><IdWithCopy id={org.id} /></dd>
           </div>
         </dl>
       </Section>
 
-      <Section title={t("members")} count={memberTotal}>
+      <Section
+        title={t("members")}
+        count={memberTotal}
+        action={(
+          <Button size="sm" variant="outline" onClick={() => setAdding(true)}>
+            <UserPlus className="mr-1.5 h-4 w-4" aria-hidden />{ts("addMember")}
+          </Button>
+        )}
+      >
         <AdminTable
           columns={memberColumns}
           rows={members.data ?? []}
@@ -163,6 +190,41 @@ export default function AdminOrganizationDetailPage() {
           error={members.isError}
           onRetry={() => members.refetch()}
           emptyMessage={t("membersEmpty")}
+          onRowClick={(m) => router.push(`${routes.adminUsers}?user=${m.userId}`)}
+          rowActions={(m) =>
+            m.role === "owner" ? null : (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="sm" className="h-8 w-8 p-0" aria-label={ts("memberActions", { name: m.displayName })}>
+                    <MoreHorizontal className="h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem
+                    onClick={() =>
+                      roleMutation.mutate(
+                        { userId: m.userId, role: m.role === "admin" ? "member" : "admin" },
+                        {
+                          onSuccess: () => toast.success(ts("roleChanged")),
+                          onError: (err) => notifyAdminError(toast, err, ts("roleError")),
+                        },
+                      )
+                    }
+                  >
+                    <Users className="mr-2 h-4 w-4" />
+                    {m.role === "admin" ? ts("makeMember") : ts("makeAdmin")}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setPromoting(m)}>
+                    <Crown className="mr-2 h-4 w-4" />{ts("makeOwner")}
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem className="text-destructive" onClick={() => setRemoving(m)}>
+                    <UserMinus className="mr-2 h-4 w-4" />{ts("removeMember")}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )
+          }
         />
       </Section>
 
@@ -175,6 +237,11 @@ export default function AdminOrganizationDetailPage() {
           error={invitations.isError}
           onRetry={() => invitations.refetch()}
           emptyMessage={t("invitationsEmpty")}
+          rowActions={(i) => (
+            <Button variant="ghost" size="sm" className="text-destructive" onClick={() => setRevoking(i)}>
+              <XCircle className="mr-1.5 h-4 w-4" aria-hidden />{ts("revoke")}
+            </Button>
+          )}
         />
       </Section>
 
@@ -197,12 +264,83 @@ export default function AdminOrganizationDetailPage() {
         />
       </Section>
 
+      <AuditLogList targetType="organization" targetId={org.id} />
+
       {editing ? <EditOrgDialog org={org} onClose={() => setEditing(false)} /> : null}
+      <AddOrgMemberDialog orgId={org.id} open={adding} onClose={() => setAdding(false)} />
+      <ConfirmDialog
+        open={Boolean(removing)}
+        onOpenChange={(open) => !open && setRemoving(null)}
+        title={ts("removeTitle")}
+        description={removing ? ts("removeDescription", { name: removing.displayName, org: org.name }) : undefined}
+        destructive
+        confirmLabel={ts("removeMember")}
+        cancelLabel={tc("cancel")}
+        loading={removeMutation.isPending}
+        onConfirm={() => {
+          if (!removing) return;
+          removeMutation.mutate(removing.userId, {
+            onSuccess: () => {
+              setRemoving(null);
+              toast.success(ts("memberRemoved"));
+            },
+            onError: (err) => notifyAdminError(toast, err, ts("removeError")),
+          });
+        }}
+      />
+      <ConfirmDialog
+        open={Boolean(promoting)}
+        onOpenChange={(open) => !open && setPromoting(null)}
+        title={ts("transferTitle")}
+        description={promoting ? ts("transferDescription", { name: promoting.displayName, owner: owner.data?.displayName ?? "—" }) : undefined}
+        confirmLabel={ts("makeOwner")}
+        cancelLabel={tc("cancel")}
+        loading={transferMutation.isPending}
+        onConfirm={() => {
+          if (!promoting) return;
+          transferMutation.mutate(promoting.userId, {
+            onSuccess: () => {
+              setPromoting(null);
+              toast.success(ts("transferred"));
+            },
+            onError: (err) => notifyAdminError(toast, err, ts("transferError")),
+          });
+        }}
+      />
+      <ConfirmDialog
+        open={Boolean(revoking)}
+        onOpenChange={(open) => !open && setRevoking(null)}
+        title={ts("revokeTitle")}
+        description={revoking ? ts("revokeDescription", { email: revoking.inviteeEmail }) : undefined}
+        destructive
+        confirmLabel={ts("revoke")}
+        cancelLabel={tc("cancel")}
+        loading={revokeMutation.isPending}
+        onConfirm={() => {
+          if (!revoking) return;
+          revokeMutation.mutate(revoking.id, {
+            onSuccess: () => {
+              setRevoking(null);
+              toast.success(ts("revoked"));
+            },
+            onError: (err) => notifyAdminError(toast, err, ts("revokeError")),
+          });
+        }}
+      />
       <ConfirmDialog
         open={deleting}
         onOpenChange={setDeleting}
         title={t("deleteTitle")}
-        description={t("deleteWarning", { budgets: budgetTotal, members: memberTotal })}
+        description={
+          impact.data
+            ? ts("deleteImpact", {
+                budgets: impact.data.budgets,
+                budgetMembers: impact.data.budgetMembers,
+                members: impact.data.activeMembers,
+                invitations: impact.data.pendingInvitations,
+              })
+            : t("deleteWarning", { budgets: budgetTotal, members: memberTotal })
+        }
         destructive
         confirmLabel={t("delete")}
         cancelLabel={tc("cancel")}
@@ -212,8 +350,9 @@ export default function AdminOrganizationDetailPage() {
         requireTextLabel={t("deleteTypeToConfirm", { name: org.name })}
         onConfirm={() =>
           deleteMutation.mutate(org.id, {
-            onSuccess: () => {
-              toast.success(t("deleteSuccess"));
+            onSuccess: (res) => {
+              if (res.cleanupFailed) toast.error(ts("cleanupFailed"));
+              else toast.success(res.budgetsDeleted > 0 ? ts("deletedWithBudgets", { count: res.budgetsDeleted }) : t("deleteSuccess"));
               router.push(routes.adminOrgs);
             },
             onError: (err) => notifyAdminError(toast, err, t("deleteError")),

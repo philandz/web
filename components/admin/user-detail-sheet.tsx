@@ -4,6 +4,7 @@ import { Pencil, Power, Trash2 } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { AuditLogList } from "@/components/admin/audit-log-list";
+import { UserSupportActions } from "@/components/admin/user-support-actions";
 import { IdWithCopy } from "@/components/admin/copy-button";
 import { RelativeTime } from "@/components/admin/relative-time";
 import { StatusChip, TypeChip } from "@/components/philand/data-table";
@@ -107,6 +108,7 @@ export function UserDetailSheet({ user, isSelf, busy, onClose, onEdit, onToggleS
                 <Row label={t("signInMethod")}>{user.hasPassword ? t("methodPassword") : t("methodGoogle")}</Row>
               </dl>
             </Section>
+            <UserSupportActions user={user} isSelf={isSelf} />
             <Section title={t("memberships")}>
               <Memberships userId={user.id} />
             </Section>

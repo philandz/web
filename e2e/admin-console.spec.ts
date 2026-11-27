@@ -137,4 +137,52 @@ test.describe('Admin console', () => {
     await expect(sheet.getByText('[redacted]')).toBeVisible();
     await expect(sheet.getByText('Passw0rd!123')).toHaveCount(0);
   });
+
+  test('organization support: add a member, promote, transfer ownership, find it with quick search', async ({ page }) => {
+    test.setTimeout(150_000);
+    await signIn(page);
+    const stamp = Date.now();
+    const ownerEmail = `pw-org-owner-${stamp}@example.com`;
+    const memberEmail = `pw-org-member-${stamp}@example.com`;
+    for (const [email, name] of [[ownerEmail, `PW Owner ${stamp}`], [memberEmail, `PW Member ${stamp}`]]) {
+      await page.goto('/vi/admin/users?new=1');
+      await page.locator('#cu-email').fill(email);
+      await page.locator('#cu-name').fill(name);
+      await page.locator('#cu-pass').fill('Passw0rd!123');
+      await page.getByRole('dialog').locator('button[type="submit"]').click();
+      await expect(page.locator('#cu-email')).toBeHidden();
+    }
+
+    // Quick search (Ctrl+K) finds the owner's default organization and opens it.
+    await page.keyboard.press('Control+k');
+    await page.getByRole('combobox', { name: /Nhập tên|Type a name/ }).fill(`PW Owner ${stamp}`);
+    const orgHit = page.getByRole('option', { name: new RegExp(`PW Owner ${stamp}'s Organization`) });
+    await expect(orgHit).toBeVisible();
+    await orgHit.click();
+    await expect(page.getByRole('heading', { name: new RegExp(`PW Owner ${stamp}`) })).toBeVisible();
+
+    // Add the second account as a member.
+    await page.getByRole('button', { name: /Thêm thành viên|Add member/ }).click();
+    const addDialog = page.getByRole('dialog').last();
+    await addDialog.locator('[aria-haspopup="listbox"]').click();
+    await page.getByPlaceholder(/Tìm|Search/).last().fill(memberEmail);
+    await page.getByRole('option', { name: new RegExp(memberEmail) }).click();
+    await addDialog.locator('button[type="submit"]').click();
+    const memberRow = page.locator('tbody tr', { hasText: memberEmail });
+    await expect(memberRow).toBeVisible();
+
+    // Promote to admin, then hand over ownership (needs the password).
+    await memberRow.getByRole('button', { name: /Thao tác|Actions/ }).click();
+    await page.getByRole('menuitem', { name: /Đặt làm quản trị viên|Make admin/ }).click();
+    await expect(memberRow.getByText(/^(Quản trị|Admin)$/)).toBeVisible();
+    await memberRow.getByRole('button', { name: /Thao tác|Actions/ }).click();
+    await page.getByRole('menuitem', { name: /Chuyển quyền chủ sở hữu|Transfer ownership/ }).click();
+    await page.getByRole('dialog').last().getByRole('button', { name: /Chuyển quyền chủ sở hữu|Transfer ownership/ }).click();
+    // Each test runs in a fresh browser, so the password is asked here.
+    await confirmPassword(page);
+    await expect(memberRow.getByText(/Chủ sở hữu|Owner/)).toBeVisible();
+
+    // The change is in the organization's history.
+    await expect(page.getByText(/Chuyển chủ sở hữu|Transferred ownership/).first()).toBeVisible();
+  });
 });

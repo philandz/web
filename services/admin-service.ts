@@ -228,7 +228,12 @@ export const adminService = {
     return mapOrg(raw.organization);
   },
 
-  async deleteOrg(orgId: string): Promise<void> {
-    await apiClient.request(`${BASE}/organizations/${orgId}`, { method: "DELETE" });
+  /** Deletes the organization; the gateway then removes its budgets. */
+  async deleteOrg(orgId: string): Promise<{ budgetsDeleted: number; cleanupFailed: boolean }> {
+    const raw = await apiClient.request<{ budgets_deleted?: number; budget_cleanup_failed?: boolean } | null>(
+      `${BASE}/organizations/${orgId}`,
+      { method: "DELETE" },
+    );
+    return { budgetsDeleted: raw?.budgets_deleted ?? 0, cleanupFailed: Boolean(raw?.budget_cleanup_failed) };
   },
 };
