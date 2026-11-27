@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 
+import { CommandPalette } from "@/components/admin/command-palette";
 import { StepUpProvider } from "@/components/admin/step-up-provider";
 import { AppShell } from "@/components/layout/app-shell";
 import { PageLoadingState } from "@/components/state/page-loading-state";
@@ -77,7 +78,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       pageTitle={pageTitle}
       wide
     >
-      <StepUpProvider>{children}</StepUpProvider>
+      <StepUpProvider>
+        <div className="mb-4 flex justify-end">
+          <CommandPalette />
+        </div>
+        {children}
+      </StepUpProvider>
     </AppShell>
   );
 }

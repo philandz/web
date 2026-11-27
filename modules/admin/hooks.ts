@@ -6,6 +6,7 @@ import { portfolioService } from "@/services/portfolio-service";
 import { settingsKeys } from "@/lib/query-keys";
 import { useStepUp } from "@/components/admin/step-up-provider";
 import { adminAuditService, type AuditLogParams } from "@/services/admin-audit-service";
+import { adminSupportService, type AssignableRole } from "@/services/admin-support-service";
 
 // ---------------------------------------------------------------------------
 // Users
@@ -233,5 +234,105 @@ export function useUserMembershipsQuery(userId: string | undefined) {
     queryKey: ["admin", "users", "memberships", userId],
     queryFn: () => adminAuditService.listUserMemberships(userId as string),
     enabled: Boolean(userId),
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Support actions (users)
+// ---------------------------------------------------------------------------
+
+function useAfterUserChange() {
+  const qc = useQueryClient();
+  return () => {
+    qc.invalidateQueries({ queryKey: adminAuditKeys.all });
+    return qc.invalidateQueries({ queryKey: ["admin", "users"] });
+  };
+}
+
+export function useForceSignOutMutation() {
+  const done = useAfterUserChange();
+  const { run } = useStepUp();
+  return useMutation({ mutationFn: (userId: string) => run(() => adminSupportService.forceSignOut(userId)), onSuccess: done });
+}
+
+export function useSendPasswordResetMutation() {
+  const done = useAfterUserChange();
+  const { run } = useStepUp();
+  return useMutation({ mutationFn: (userId: string) => run(() => adminSupportService.sendPasswordReset(userId)), onSuccess: done });
+}
+
+export function useChangeEmailMutation() {
+  const done = useAfterUserChange();
+  const { run } = useStepUp();
+  return useMutation({
+    mutationFn: ({ userId, email }: { userId: string; email: string }) => run(() => adminSupportService.changeEmail(userId, email)),
+    onSuccess: done,
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Support actions (organizations)
+// ---------------------------------------------------------------------------
+
+function useAfterOrgChange(orgId: string) {
+  const qc = useQueryClient();
+  return () => {
+    qc.invalidateQueries({ queryKey: adminAuditKeys.all });
+    qc.invalidateQueries({ queryKey: ["admin", "orgs"] });
+    qc.invalidateQueries({ queryKey: ["admin", "users"] });
+    // Members and invitations come from the tenant hooks.
+    return qc.invalidateQueries({ predicate: (q) => JSON.stringify(q.queryKey).includes(orgId) });
+  };
+}
+
+export function useOrgImpactQuery(orgId: string | undefined, enabled: boolean) {
+  return useQuery({
+    queryKey: ["admin", "orgs", "impact", orgId],
+    queryFn: () => adminSupportService.organizationImpact(orgId as string),
+    enabled: Boolean(orgId) && enabled,
+    staleTime: 0,
+  });
+}
+
+export function useTransferOwnerMutation(orgId: string) {
+  const done = useAfterOrgChange(orgId);
+  const { run } = useStepUp();
+  return useMutation({
+    mutationFn: (newOwnerUserId: string) => run(() => adminSupportService.transferOwner(orgId, newOwnerUserId)),
+    onSuccess: done,
+  });
+}
+
+export function useAddOrgMemberMutation(orgId: string) {
+  const done = useAfterOrgChange(orgId);
+  const { run } = useStepUp();
+  return useMutation({
+    mutationFn: ({ userId, role }: { userId: string; role: AssignableRole }) => run(() => adminSupportService.addMember(orgId, userId, role)),
+    onSuccess: done,
+  });
+}
+
+export function useChangeOrgMemberRoleMutation(orgId: string) {
+  const done = useAfterOrgChange(orgId);
+  const { run } = useStepUp();
+  return useMutation({
+    mutationFn: ({ userId, role }: { userId: string; role: AssignableRole }) =>
+      run(() => adminSupportService.changeMemberRole(orgId, userId, role)),
+    onSuccess: done,
+  });
+}
+
+export function useRemoveOrgMemberMutation(orgId: string) {
+  const done = useAfterOrgChange(orgId);
+  const { run } = useStepUp();
+  return useMutation({ mutationFn: (userId: string) => run(() => adminSupportService.removeMember(orgId, userId)), onSuccess: done });
+}
+
+export function useRevokeInvitationMutation(orgId: string) {
+  const done = useAfterOrgChange(orgId);
+  const { run } = useStepUp();
+  return useMutation({
+    mutationFn: (invitationId: string) => run(() => adminSupportService.revokeInvitation(orgId, invitationId)),
+    onSuccess: done,
   });
 }

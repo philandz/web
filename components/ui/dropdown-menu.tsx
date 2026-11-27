@@ -117,6 +117,7 @@ function DropdownMenuContent({
   return createPortal(
     <div
       ref={contentRef}
+      role="menu"
       style={style}
       className={cn(
         "min-w-[8rem] overflow-hidden rounded-xl border border-border bg-card p-1 shadow-float animate-fade-in-up",
@@ -133,6 +134,8 @@ function DropdownMenuItem({ className, children, onClick, ...props }: React.Butt
   const { setOpen } = React.useContext(DropdownMenuContext);
   return (
     <button
+      type="button"
+      role="menuitem"
       className={cn("flex w-full cursor-pointer items-center rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-muted focus:bg-muted focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent", className)}
       onClick={(e) => { onClick?.(e); setOpen(false); }}
       {...props}
