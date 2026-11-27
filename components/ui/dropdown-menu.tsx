@@ -133,7 +133,7 @@ function DropdownMenuItem({ className, children, onClick, ...props }: React.Butt
   const { setOpen } = React.useContext(DropdownMenuContext);
   return (
     <button
-      className={cn("flex w-full cursor-pointer items-center rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-muted focus:bg-muted focus:outline-none", className)}
+      className={cn("flex w-full cursor-pointer items-center rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-muted focus:bg-muted focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent", className)}
       onClick={(e) => { onClick?.(e); setOpen(false); }}
       {...props}
     >

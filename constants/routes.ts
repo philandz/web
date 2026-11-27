@@ -13,7 +13,6 @@ export const routes = {
   adminPortfolios: "/admin/portfolios",
   adminPortfolioDetail: (id: string) => `/admin/portfolios/${id}`,
   adminSharing: "/admin/sharing",
-  adminUserDetail: (id: string) => `/admin/users/${id}`,
   adminOrgDetail: (id: string) => `/admin/organizations/${id}`,
   selectOrganization: "/select-organization",
   organization: "/organization",

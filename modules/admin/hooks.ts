@@ -1,5 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { adminService, type ListParams } from "@/services/admin-service";
+import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/react-query";
+import { adminService, type AdminUser, type ListParams } from "@/services/admin-service";
 import { adminSettingsService } from "@/services/admin-settings-service";
 import { budgetService, type AdminBudgetListParams } from "@/services/budget-service";
 import { portfolioService } from "@/services/portfolio-service";
@@ -46,7 +46,11 @@ export function useDeleteUserMutation() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: adminService.deleteUser,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "users"] }),
+    onSuccess: (_data, userId) => {
+      // A deleted record must not be re-fetched by a screen that is still showing it.
+      qc.removeQueries({ queryKey: ["admin", "users", "detail", userId] });
+      return qc.invalidateQueries({ queryKey: ["admin", "users"] });
+    },
   });
 }
 
@@ -91,7 +95,10 @@ export function useDeleteOrgMutation() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: adminService.deleteOrg,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ["admin", "orgs"] }),
+    onSuccess: (_data, orgId) => {
+      qc.removeQueries({ queryKey: ["admin", "orgs", "detail", orgId] });
+      return qc.invalidateQueries({ queryKey: ["admin", "orgs"] });
+    },
   });
 }
 
@@ -165,4 +172,27 @@ export function useRefreshPortfolioMutation() {
       qc.invalidateQueries({ queryKey: adminBudgetKeys.all });
     },
   });
+}
+
+// ---------------------------------------------------------------------------
+// Resolving ids to names (owners of organizations)
+// ---------------------------------------------------------------------------
+
+/** Display data for a set of user ids, one cached request per id; works past any list page size. */
+export function useAdminUsersByIds(ids: string[]) {
+  const unique = Array.from(new Set(ids.filter(Boolean)));
+  const results = useQueries({
+    queries: unique.map((id) => ({
+      queryKey: ["admin", "users", "detail", id],
+      queryFn: () => adminService.getUser(id),
+      staleTime: 60_000,
+      retry: false,
+    })),
+  });
+  const byId = new Map<string, { user?: AdminUser; missing: boolean; loading: boolean }>();
+  unique.forEach((id, i) => {
+    const r = results[i];
+    byId.set(id, { user: r.data, missing: r.isError, loading: r.isLoading });
+  });
+  return byId;
 }

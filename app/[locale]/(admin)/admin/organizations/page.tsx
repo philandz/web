@@ -1,179 +1,101 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
-import { Building2, MoreHorizontal, Plus, Search, Trash2, UserCog2 } from "lucide-react";
+import { Building2, MoreHorizontal, Pencil, Plus, Power, Trash2 } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
+import { type AdminColumn, AdminTable } from "@/components/admin/admin-table";
+import { FilterBar, SearchInput } from "@/components/admin/filter-bar";
+import { CreateOrgDialog, EditOrgDialog } from "@/components/admin/org-dialogs";
+import { useUrlState } from "@/components/admin/use-url-state";
 import { PageHeader } from "@/components/layout/page-header";
-import { SectionLoadingState } from "@/components/state/section-loading-state";
+import { StatusChip } from "@/components/philand/data-table";
 import { useToast } from "@/components/state/toast-provider";
-import { FilterBadge, Pagination, SortButton, StatusChip } from "@/components/philand/data-table";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { SelectNative } from "@/components/ui/select";
-import type { AdminOrg, AdminUser, ListParams } from "@/services/admin-service";
-import {
-  useAdminOrgsQuery, useAdminUsersQuery,
-  useCreateOrgMutation, useDeleteOrgMutation, useUpdateOrgMutation,
-} from "@/modules/admin/hooks";
+import { routes } from "@/constants/routes";
+import { useRouter } from "@/i18n/navigation";
+import { adminErrorMessage } from "@/lib/admin/errors";
+import { toPositiveInt } from "@/lib/admin/url-state";
+import { formatDate } from "@/lib/format";
+import { useAdminOrgsQuery, useAdminUsersByIds, useDeleteOrgMutation, useUpdateOrgMutation } from "@/modules/admin/hooks";
+import type { AdminOrg } from "@/services/admin-service";
 
-// ---------------------------------------------------------------------------
-// Dialogs
-// ---------------------------------------------------------------------------
+const SPEC = { q: "", status: "", sort: "created_at", dir: "desc", page: "1", size: "20", new: "" } as const;
 
-function DeleteDialog({ open, title, description, onConfirm, onClose, isPending }: {
-  open: boolean; title: string; description: string;
-  onConfirm: () => void; onClose: () => void; isPending: boolean;
-}) {
-  const t = useTranslations("admin.common");
-  return (
-    <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className="sm:max-w-sm">
-        <DialogHeader><DialogTitle>{title}</DialogTitle></DialogHeader>
-        <p className="text-sm text-muted-foreground">{description}</p>
-        <DialogFooter>
-          <Button variant="outline" onClick={onClose}>{t("cancel")}</Button>
-          <Button variant="outline" className="border-destructive text-destructive hover:bg-destructive/10" onClick={onConfirm} disabled={isPending}>
-            {isPending ? t("deleting") : t("delete")}
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-function CreateOrgDialog({ open, onClose, users }: { open: boolean; onClose: () => void; users: AdminUser[] }) {
+export default function AdminOrganizationsPage() {
   const t = useTranslations("admin.orgs");
+  const tc = useTranslations("admin.common");
+  const locale = useLocale();
   const toast = useToast();
-  const mutation = useCreateOrgMutation();
-  const [form, setForm] = useState({ name: "", ownerUserId: "" });
+  const router = useRouter();
+  const { values, update, reset } = useUrlState(SPEC);
 
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    mutation.mutate(
-      { name: form.name, ownerUserId: form.ownerUserId },
-      {
-        onSuccess: () => { onClose(); setForm({ name: "", ownerUserId: "" }); toast.success(t("createSuccess")); },
-        onError: () => toast.error(t("createError")),
-      }
-    );
-  }
+  const dir = values.dir === "asc" ? "asc" : "desc";
+  const query = useAdminOrgsQuery({
+    q: values.q || undefined,
+    status: values.status || undefined,
+    sortBy: values.sort,
+    sortDir: dir,
+    page: toPositiveInt(values.page, 1),
+    pageSize: toPositiveInt(values.size, 20),
+  });
+  const rows = query.data?.items ?? [];
+  const owners = useAdminUsersByIds(rows.map((o) => o.ownerId));
 
-  return (
-    <Dialog open={open} onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader><DialogTitle>{t("createTitle")}</DialogTitle></DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4 py-2">
-          <div className="space-y-1.5">
-            <Label>{t("name")}</Label>
-            <Input required value={form.name} onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))} />
-          </div>
-          <div className="space-y-1.5">
-            <Label>{t("owner")}</Label>
-            <SelectNative value={form.ownerUserId} onValueChange={(v) => setForm((p) => ({ ...p, ownerUserId: v }))}>
-              <option value="" disabled>{t("ownerPlaceholder")}</option>
-              {users.map((u) => <option key={u.id} value={u.id}>{u.displayName} ({u.email})</option>)}
-            </SelectNative>
-          </div>
-          {mutation.isError ? <p className="text-xs text-destructive">{String(mutation.error)}</p> : null}
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>{t("cancel")}</Button>
-            <Button type="submit" disabled={mutation.isPending || !form.ownerUserId}>
-              {mutation.isPending ? t("creating") : t("create")}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-function EditOrgDialog({ org, onClose }: { org: AdminOrg; onClose: () => void }) {
-  const t = useTranslations("admin.orgs");
-  const toast = useToast();
-  const mutation = useUpdateOrgMutation();
-  const [form, setForm] = useState({ name: org.name, status: org.status });
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!org.id) { toast.error("Organization ID is missing"); return; }
-    mutation.mutate(
-      { orgId: org.id, input: { name: form.name, status: form.status } },
-      {
-        onSuccess: () => { onClose(); toast.success(t("updateSuccess")); },
-        onError: () => toast.error(t("updateError")),
-      }
-    );
-  }
-
-  return (
-    <Dialog open onOpenChange={(v) => !v && onClose()}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader><DialogTitle>{t("editTitle")}</DialogTitle></DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4 py-2">
-          <div className="space-y-1.5">
-            <Label>{t("name")}</Label>
-            <Input required value={form.name} onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))} />
-          </div>
-          <div className="space-y-1.5">
-            <Label>{t("status")}</Label>
-            <SelectNative value={form.status} onValueChange={(v) => setForm((p) => ({ ...p, status: v as "active" | "disabled" }))}>
-              <option value="active">{t("statusActive")}</option>
-              <option value="disabled">{t("statusDisabled")}</option>
-            </SelectNative>
-          </div>
-          {mutation.isError ? <p className="text-xs text-destructive">{String(mutation.error)}</p> : null}
-          <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>{t("cancel")}</Button>
-            <Button type="submit" disabled={mutation.isPending}>{mutation.isPending ? t("saving") : t("save")}</Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Page
-// ---------------------------------------------------------------------------
-
-export default function AdminOrgsPage() {
-  const t = useTranslations("admin.orgs");
-  const toast = useToast();
-
-  const [params, setParams] = useState<ListParams>({ page: 1, pageSize: 20 });
-  const [sortKey, setSortKey] = useState<string>("");
-  const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
-
-  const [showCreate, setShowCreate] = useState(false);
-  const [editOrg, setEditOrg] = useState<AdminOrg | null>(null);
-  const [deleteOrgId, setDeleteOrgId] = useState<string | null>(null);
+  const [editing, setEditing] = useState<AdminOrg | null>(null);
+  const [deleting, setDeleting] = useState<AdminOrg | null>(null);
+  const updateMutation = useUpdateOrgMutation();
   const deleteMutation = useDeleteOrgMutation();
 
-  const { data, isLoading } = useAdminOrgsQuery(params);
-  const orgs = data?.items ?? [];
-  const meta = data?.meta ?? { page: 1, pageSize: 20, totalPages: 1, totalRows: 0 };
+  const showCreate = values.new === "1";
+  const setShowCreate = (open: boolean) => update({ new: open ? "1" : "" });
 
-  // Load all users (no pagination) for the owner dropdown in create dialog
-  const { data: usersData } = useAdminUsersQuery({ pageSize: 100 });
-  const users = usersData?.items ?? [];
-  const userMap = Object.fromEntries(users.map((u) => [u.id, u]));
+  const hasFilters = Boolean(values.q || values.status);
 
-  function update(patch: Partial<ListParams>) {
-    setParams((p) => ({ ...p, ...patch, page: patch.page ?? 1 }));
+  function toggleStatus(org: AdminOrg) {
+    const next = org.status === "active" ? "disabled" : "active";
+    updateMutation.mutate(
+      { orgId: org.id, input: { status: next } },
+      {
+        onSuccess: () => toast.success(next === "disabled" ? t("disableSuccess") : t("enableSuccess")),
+        onError: () => toast.error(t("statusError")),
+      },
+    );
   }
 
-  function toggleSort(key: string) {
-    const newDir = sortKey === key && sortDir === "asc" ? "desc" : "asc";
-    setSortKey(key);
-    setSortDir(newDir);
-    update({ sortBy: key, sortDir: newDir });
-  }
-
-  const hasFilters = Boolean(params.q || params.status);
+  const columns: AdminColumn<AdminOrg>[] = [
+    { key: "name", header: t("name"), sortKey: "name", cell: (o) => <span className="font-medium text-foreground">{o.name}</span> },
+    {
+      key: "owner",
+      header: t("owner"),
+      cell: (o) => {
+        const info = owners.get(o.ownerId);
+        if (!info || info.loading) return <span className="text-muted-foreground">…</span>;
+        if (info.missing || !info.user) return <span className="text-muted-foreground">{t("ownerUnknown")}</span>;
+        return (
+          <span className="block min-w-0">
+            <span className="block truncate text-foreground">{info.user.displayName}</span>
+            <span className="block truncate text-xs text-muted-foreground">{info.user.email}</span>
+          </span>
+        );
+      },
+    },
+    {
+      key: "status",
+      header: t("status"),
+      sortKey: "status",
+      cell: (o) => <StatusChip value={o.status} label={o.status === "active" ? t("statusActive") : t("statusDisabled")} />,
+    },
+    {
+      key: "created",
+      header: t("createdAt"),
+      sortKey: "created_at",
+      cell: (o) => <span className="text-muted-foreground">{o.createdAt ? formatDate(o.createdAt, locale) : "—"}</span>,
+    },
+  ];
 
   return (
     <div className="space-y-5 animate-fade-in-up">
@@ -188,119 +110,70 @@ export default function AdminOrgsPage() {
         )}
       />
 
-      {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="relative min-w-[200px] flex-1">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-          <Input
-            value={params.q ?? ""}
-            onChange={(e) => update({ q: e.target.value || undefined })}
-            className="pl-9"
-            placeholder={t("searchPlaceholder")}
-          />
-        </div>
-        <SelectNative value={params.status ?? ""} onValueChange={(v) => update({ status: v || undefined })} className="w-32">
+      <FilterBar hasFilters={hasFilters} onClear={reset}>
+        <SearchInput value={values.q} onChange={(q) => update({ q })} placeholder={t("searchPlaceholder")} className="min-w-[200px] flex-1" />
+        <SelectNative value={values.status} onValueChange={(status) => update({ status })} aria-label={t("status")} className="w-52">
           <option value="">{t("allStatuses")}</option>
           <option value="active">{t("statusActive")}</option>
           <option value="disabled">{t("statusDisabled")}</option>
         </SelectNative>
-        {hasFilters ? (
-          <button onClick={() => update({ q: undefined, status: undefined })} className="text-xs text-muted-foreground underline hover:text-foreground">
-            {t("clearFilters")}
-          </button>
-        ) : null}
-      </div>
+      </FilterBar>
 
-      {hasFilters ? (
-        <div className="flex flex-wrap gap-1.5">
-          {params.status ? <FilterBadge label={params.status === "active" ? t("statusActive") : t("statusDisabled")} onClear={() => update({ status: undefined })} /> : null}
-        </div>
-      ) : null}
+      <AdminTable
+        columns={columns}
+        rows={rows}
+        rowKey={(o) => o.id}
+        loading={query.isLoading}
+        error={query.isError}
+        onRetry={() => query.refetch()}
+        emptyMessage={t("empty")}
+        sort={{ key: values.sort, dir }}
+        onSort={(key) => update({ sort: key, dir: values.sort === key && dir === "asc" ? "desc" : "asc" })}
+        meta={query.data?.meta}
+        onPage={(p) => update({ page: String(p) })}
+        onPageSize={(s) => update({ size: String(s), page: "1" })}
+        onRowClick={(o) => router.push(routes.adminOrgDetail(o.id))}
+        rowActions={(o) => (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="sm" className="h-8 w-8 p-0" aria-label={tc("actions")}>
+                <MoreHorizontal className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={() => setEditing(o)}><Pencil className="mr-2 h-4 w-4" />{t("edit")}</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => toggleStatus(o)}>
+                <Power className="mr-2 h-4 w-4" />{o.status === "active" ? t("disable") : t("enable")}
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem className="text-destructive" onClick={() => setDeleting(o)}><Trash2 className="mr-2 h-4 w-4" />{t("delete")}</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+      />
 
-      {/* Table */}
-      {isLoading ? <SectionLoadingState rows={5} /> : (
-        <div className="surface-panel overflow-hidden rounded-2xl">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border/60 text-left">
-                  <th className="px-4 py-3"><SortButton label={t("name")} active={sortKey === "name"} dir={sortDir} onClick={() => toggleSort("name")} /></th>
-                  <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("ownerLabel")}</th>
-                  <th className="px-4 py-3"><SortButton label={t("status")} active={sortKey === "status"} dir={sortDir} onClick={() => toggleSort("status")} /></th>
-                  <th className="w-10 px-4 py-3" />
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border/40">
-                {orgs.map((org) => {
-                  const owner = userMap[org.ownerId];
-                  return (
-                    <tr key={org.id} className="group transition-colors hover:bg-muted/40">
-                      <td className="px-4 py-3 font-medium text-foreground">{org.name}</td>
-                      <td className="px-4 py-3 text-muted-foreground">
-                        {owner ? (
-                          <span>{owner.displayName} <span className="text-xs opacity-60">({owner.email})</span></span>
-                        ) : (
-                          <span className="text-xs opacity-50">{org.ownerId}</span>
-                        )}
-                      </td>
-                      <td className="px-4 py-3">
-                        <StatusChip value={org.status} label={org.status === "active" ? t("statusActive") : t("statusDisabled")} />
-                      </td>
-                      <td className="px-4 py-3">
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="sm" className="h-7 w-7 p-0 opacity-0 group-hover:opacity-100">
-                              <MoreHorizontal className="h-4 w-4" />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
-                            {org.id ? (
-                              <>
-                                <DropdownMenuItem onClick={() => setEditOrg(org)}><UserCog2 className="mr-2 h-4 w-4" />{t("edit")}</DropdownMenuItem>
-                                <DropdownMenuSeparator />
-                                <DropdownMenuItem className="text-destructive" onClick={() => setDeleteOrgId(org.id)}><Trash2 className="mr-2 h-4 w-4" />{t("delete")}</DropdownMenuItem>
-                              </>
-                            ) : (
-                              <DropdownMenuItem className="text-muted-foreground cursor-not-allowed" disabled>{t("edit")}</DropdownMenuItem>
-                            )}
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </td>
-                    </tr>
-                  );
-                })}
-                {orgs.length === 0 ? (
-                  <tr><td colSpan={4} className="px-4 py-10 text-center text-sm text-muted-foreground">{t("empty")}</td></tr>
-                ) : null}
-              </tbody>
-            </table>
-          </div>
-          <div className="border-t border-border/40 px-4 pb-3">
-            <Pagination
-              page={meta.page}
-              totalPages={meta.totalPages}
-              totalRows={meta.totalRows}
-              pageSize={meta.pageSize}
-              onPage={(p) => update({ page: p })}
-              onPageSize={(s) => update({ pageSize: s, page: 1 })}
-            />
-          </div>
-        </div>
-      )}
-
-      {showCreate ? <CreateOrgDialog open onClose={() => setShowCreate(false)} users={users} /> : null}
-      {editOrg ? <EditOrgDialog org={editOrg} onClose={() => setEditOrg(null)} /> : null}
-      <DeleteDialog
-        open={Boolean(deleteOrgId)}
+      <CreateOrgDialog open={showCreate} onClose={() => setShowCreate(false)} />
+      {editing ? <EditOrgDialog org={editing} onClose={() => setEditing(null)} /> : null}
+      <ConfirmDialog
+        open={Boolean(deleting)}
+        onOpenChange={(open) => !open && setDeleting(null)}
         title={t("deleteTitle")}
         description={t("deleteDescription")}
-        isPending={deleteMutation.isPending}
-        onClose={() => setDeleteOrgId(null)}
+        destructive
+        confirmLabel={t("delete")}
+        cancelLabel={tc("cancel")}
+        loadingLabel={tc("deleting")}
+        loading={deleteMutation.isPending}
+        requireText={deleting?.name}
+        requireTextLabel={deleting ? t("deleteTypeToConfirm", { name: deleting.name }) : undefined}
         onConfirm={() => {
-          if (!deleteOrgId) return;
-          deleteMutation.mutate(deleteOrgId, {
-            onSuccess: () => { setDeleteOrgId(null); toast.success(t("deleteSuccess")); },
-            onError: () => toast.error(t("deleteError")),
+          if (!deleting) return;
+          deleteMutation.mutate(deleting.id, {
+            onSuccess: () => {
+              setDeleting(null);
+              toast.success(t("deleteSuccess"));
+            },
+            onError: (err) => toast.error(adminErrorMessage(err, t("deleteError"))),
           });
         }}
       />
