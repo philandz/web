@@ -6,15 +6,11 @@ import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import {
   BarChart3,
-  Building2,
   ChevronDown,
   LayoutDashboard,
-  Settings as SettingsIcon,
-  Users,
   Wallet,
   ArrowLeftRight,
   Bell,
-  Megaphone,
 } from "lucide-react";
 import { useUnreadCountQuery } from "@/modules/notification/hooks";
 
@@ -22,6 +18,7 @@ import { UserMenuContent } from "@/components/layout/user-menu-content";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routes } from "@/constants/routes";
+import { matchAdminNav, visibleAdminNav } from "@/lib/admin/nav";
 import type { AppOrgRole, AppUserType } from "@/lib/identity-normalize";
 import type { IdentityOrganization } from "@/types/identity";
 import { cn } from "@/lib/utils";
@@ -36,8 +33,8 @@ interface SidebarNavProps {
   onSelectOrganization: (orgId: string) => void;
   onNavigateDashboard: () => void;
   onNavigateOrganizations: () => void;
-  onNavigateAdminUsers?: () => void;
-  onNavigateAdminOrgs?: () => void;
+  /** Called after an admin item is chosen (phones close the drawer). */
+  onNavigateAdmin?: () => void;
   onNavigateBudgets?: () => void;
   onNavigateTransactions?: () => void;
   onSignOut: () => void;
@@ -105,13 +102,13 @@ export function SidebarNav({
   onSelectOrganization,
   onNavigateDashboard,
   onNavigateOrganizations,
-  onNavigateAdminUsers,
-  onNavigateAdminOrgs,
+  onNavigateAdmin,
   onNavigateBudgets,
   onNavigateTransactions,
   onSignOut,
 }: SidebarNavProps) {
   const tShell = useTranslations("dashboard.shell");
+  const tAdminNav = useTranslations("admin.nav");
   const tCommon = useTranslations("common");
   const router = useRouter();
   const pathname = usePathname();
@@ -131,11 +128,7 @@ export function SidebarNav({
 
   const isRoot = pathname === "/" || pathname === "" || pathname === "/admin";
   const isOrgs = pathname === "/organization" || pathname.startsWith("/organization/") || pathname.includes("select-organization");
-  const isAdminUsers = pathname.includes("admin/users");
-  const isAdminOrgs = pathname.includes("admin/organizations");
-  const isAdminSettings = pathname.includes("/admin/settings");
-  const isAdminBudgets = pathname.includes("/admin/budgets");
-  const isAdminNotifications = pathname.includes("/admin/notifications");
+  const activeAdmin = matchAdminNav(pathname);
   const isBudgets = pathname === "/budgets" || pathname.startsWith("/budgets/");
   const isTransactions = pathname === "/transactions";
   const isNotifications = pathname === "/notifications";
@@ -154,58 +147,45 @@ export function SidebarNav({
       </div>
 
       {/* Primary nav */}
-      <nav className="space-y-0.5 px-1">
-        <NavItem
-          icon={LayoutDashboard}
-          label={tShell("dashboard")}
-          active={isRoot}
-          onClick={onNavigateDashboard}
-        />
+      <nav className="space-y-0.5 px-1" aria-label={tCommon("app.name")}>
         {userType === "super_admin" ? (
-          <>
-            <NavItem
-              icon={Users}
-              label={tShell("adminUsers")}
-              active={isAdminUsers}
-              onClick={() => onNavigateAdminUsers ? onNavigateAdminUsers() : router.push(routes.adminUsers)}
-            />
-            <NavItem
-              icon={Building2}
-              label={tShell("adminOrgs")}
-              active={isAdminOrgs}
-              onClick={() => onNavigateAdminOrgs ? onNavigateAdminOrgs() : router.push(routes.adminOrgs)}
-            />
-            <NavItem
-              icon={Wallet}
-              label={tShell("adminBudgets")}
-              active={isAdminBudgets}
-              onClick={() => router.push(routes.adminBudgets)}
-            />
-            {isFeatureEnabled("notifications") ? (
-              <NavItem
-                icon={Megaphone}
-                label={tShell("adminNotifications")}
-                active={isAdminNotifications}
-                onClick={() => router.push(routes.adminNotifications)}
-              />
-            ) : null}
-            <NavItem
-              icon={SettingsIcon}
-              label={tShell("settings")}
-              active={isAdminSettings}
-              onClick={() => router.push(routes.adminSettings)}
-            />
-          </>
+          visibleAdminNav(isFeatureEnabled).map((group) => (
+            <div key={group.key} className={cn(group.key !== "overview" && "pt-3")}>
+              {group.key !== "overview" ? (
+                <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/80">
+                  {tAdminNav(`groups.${group.key}`)}
+                </p>
+              ) : null}
+              <div className="space-y-0.5">
+                {group.items.map((item) => (
+                  <NavItem
+                    key={item.key}
+                    icon={item.icon}
+                    label={tAdminNav(`items.${item.key}`)}
+                    active={activeAdmin === item.key}
+                    onClick={() => {
+                      router.push(item.href);
+                      onNavigateAdmin?.();
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          ))
         ) : (
-          <NavItem
-            icon={BarChart3}
-            label={tShell("organizationCenter")}
-            active={isOrgs}
-            onClick={onNavigateOrganizations}
-          />
-        )}
-        {userType !== "super_admin" ? (
           <>
+            <NavItem
+              icon={LayoutDashboard}
+              label={tShell("dashboard")}
+              active={isRoot}
+              onClick={onNavigateDashboard}
+            />
+            <NavItem
+              icon={BarChart3}
+              label={tShell("organizationCenter")}
+              active={isOrgs}
+              onClick={onNavigateOrganizations}
+            />
             <NavItem
               icon={Wallet}
               label={tShell("budgets")}
@@ -228,7 +208,7 @@ export function SidebarNav({
               />
             ) : null}
           </>
-        ) : null}
+        )}
       </nav>
 
       {/* User menu — bottom */}

@@ -9,6 +9,7 @@ import { routes } from "@/constants/routes";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { useAuthHydration } from "@/hooks/use-auth-hydration";
 import { useAuthStore } from "@/lib/auth-store";
+import { matchAdminNav } from "@/lib/admin/nav";
 import { getAdminRedirect } from "@/modules/auth/route-guards";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -16,8 +17,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const tAuth = useTranslations("auth.login");
   const tCommon = useTranslations("common.states");
   const tAdmin = useTranslations("admin.console");
-  const tUsers = useTranslations("admin.users");
-  const tOrgs = useTranslations("admin.orgs");
+  const tNav = useTranslations("admin.nav");
   const router = useRouter();
   const pathname = usePathname();
   const hydrated = useAuthHydration();
@@ -26,12 +26,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const profile = useAuthStore((state) => state.profile);
   const authReady = hydrated || Boolean(token && userType);
 
-  const pageTitle = (() => {
-    if (pathname === routes.admin) return tAdmin("title");
-    if (pathname.startsWith(routes.adminUsers)) return tUsers("pageTitle");
-    if (pathname.startsWith(routes.adminOrgs)) return tOrgs("pageTitle");
-    return tAdmin("title");
-  })();
+  const activeNav = matchAdminNav(pathname);
+  const pageTitle = activeNav ? tNav(`items.${activeNav}`) : tAdmin("title");
 
   useEffect(() => {
     if (!authReady) return;

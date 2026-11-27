@@ -159,8 +159,7 @@ export function AppShell({ userType, profileName, profileAvatar, pageTitle, chil
               }}
               onNavigateDashboard={() => { setMobileSidebarOpen(false); router.push(dashboardPath); }}
               onNavigateOrganizations={() => { setMobileSidebarOpen(false); router.push(secondaryPath); }}
-              onNavigateAdminUsers={() => { setMobileSidebarOpen(false); router.push(routes.adminUsers); }}
-              onNavigateAdminOrgs={() => { setMobileSidebarOpen(false); router.push(routes.adminOrgs); }}
+              onNavigateAdmin={() => setMobileSidebarOpen(false)}
               onNavigateBudgets={() => { setMobileSidebarOpen(false); router.push(routes.budgets); }}
               onNavigateTransactions={() => { setMobileSidebarOpen(false); router.push(routes.transactions); }}
               onSignOut={() => { setMobileSidebarOpen(false); clearAuth(); router.push(routes.login); }}
