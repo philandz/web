@@ -31,7 +31,7 @@ export function OrgPicker({ value, onChange, className }: OrgPickerProps) {
   }
 
   return (
-    <Popover open={open} onOpenChange={setOpen} align="start" className="w-72 p-2">
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <button
           type="button"
@@ -72,45 +72,47 @@ export function OrgPicker({ value, onChange, className }: OrgPickerProps) {
           )}
         </button>
       </PopoverTrigger>
-      <Input
-        autoFocus
-        value={q}
-        onChange={(e) => setQ(e.target.value)}
-        placeholder={t("search")}
-        aria-label={t("search")}
-        className="mb-2 h-9"
-      />
-      <ul role="listbox" className="max-h-64 space-y-0.5 overflow-y-auto">
-        <li>
-          <button
-            type="button"
-            role="option"
-            aria-selected={!value}
-            onClick={() => pick("")}
-            className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm hover:bg-muted"
-          >
-            <span className="flex-1">{t("all")}</span>
-            {!value ? <Check className="h-4 w-4 text-primary" /> : null}
-          </button>
-        </li>
-        {items.map((org) => (
-          <li key={org.id}>
+      <PopoverContent align="start" className="w-72 p-2">
+        <Input
+          autoFocus
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={t("search")}
+          aria-label={t("search")}
+          className="mb-2 h-9"
+        />
+        <ul role="listbox" className="max-h-64 space-y-0.5 overflow-y-auto">
+          <li>
             <button
               type="button"
               role="option"
-              aria-selected={org.id === value}
-              onClick={() => pick(org.id)}
+              aria-selected={!value}
+              onClick={() => pick("")}
               className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm hover:bg-muted"
             >
-              <span className="min-w-0 flex-1 truncate">{org.name}</span>
-              {org.id === value ? <Check className="h-4 w-4 text-primary" /> : null}
+              <span className="flex-1">{t("all")}</span>
+              {!value ? <Check className="h-4 w-4 text-primary" /> : null}
             </button>
           </li>
-        ))}
-        {!list.isLoading && items.length === 0 ? (
-          <li className="px-2 py-3 text-center text-xs text-muted-foreground">{t("noResults")}</li>
-        ) : null}
-      </ul>
+          {items.map((org) => (
+            <li key={org.id}>
+              <button
+                type="button"
+                role="option"
+                aria-selected={org.id === value}
+                onClick={() => pick(org.id)}
+                className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm hover:bg-muted"
+              >
+                <span className="min-w-0 flex-1 truncate">{org.name}</span>
+                {org.id === value ? <Check className="h-4 w-4 text-primary" /> : null}
+              </button>
+            </li>
+          ))}
+          {!list.isLoading && items.length === 0 ? (
+            <li className="px-2 py-3 text-center text-xs text-muted-foreground">{t("noResults")}</li>
+          ) : null}
+        </ul>
+      </PopoverContent>
     </Popover>
   );
 }

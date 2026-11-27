@@ -297,9 +297,12 @@
     "refresh": "Làm Mới",
     "refreshing": "Đang làm mới…",
     "refreshSuccess": "Đã làm mới danh mục.",
-    "refreshError": "Không thể làm mới danh mục."
+    "refreshError": "Không thể làm mới danh mục.",
+    "searchPlaceholder": "Tìm theo tên ngân sách..."
   },
   "settings": {
+    "tabs": {"email": "Email", "system": "Hệ thống", "telegram": "Telegram"},
+    "telegram": {"title": "Telegram", "comingSoon": "Sắp có — kết nối bot Philand dùng chung để gửi thông báo tới nhóm Telegram của tổ chức."},
     "title": "Cài đặt chung",
     "subtitle": "Cấu hình các tích hợp toàn nền tảng. Những cài đặt này áp dụng cho mọi không gian làm việc.",
     "badge": "Cài đặt",

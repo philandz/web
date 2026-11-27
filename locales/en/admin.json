@@ -297,9 +297,12 @@
     "refresh": "Refresh",
     "refreshing": "Refreshing…",
     "refreshSuccess": "Portfolio refreshed.",
-    "refreshError": "Failed to refresh portfolio."
+    "refreshError": "Failed to refresh portfolio.",
+    "searchPlaceholder": "Search by budget name..."
   },
   "settings": {
+    "tabs": {"email": "Email", "system": "System", "telegram": "Telegram"},
+    "telegram": {"title": "Telegram", "comingSoon": "Coming soon — connect the shared Philand bot to send notifications to organization Telegram groups."},
     "title": "Global Settings",
     "subtitle": "Configure platform-wide integrations. These settings affect every workspace.",
     "badge": "Settings",
