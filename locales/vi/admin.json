@@ -328,5 +328,39 @@
         "localeFormat": "Dùng 1-10 ký tự thường (chữ, số hoặc gạch ngang)"
       }
     }
+  },
+  "nav": {
+    "groups": {
+      "overview": "Tổng quan",
+      "people": "Người dùng & Tổ chức",
+      "data": "Dữ liệu",
+      "system": "Hệ thống"
+    },
+    "items": {
+      "overview": "Tổng quan",
+      "users": "Người dùng",
+      "orgs": "Tổ chức",
+      "budgets": "Ngân sách",
+      "portfolios": "Danh mục đầu tư",
+      "sharing": "Chia sẻ & hoạt động",
+      "notifications": "Thông báo hệ thống",
+      "settings": "Cài đặt"
+    }
+  },
+  "table": {
+    "empty": "Không có dữ liệu",
+    "loadError": "Không tải được dữ liệu",
+    "retry": "Thử lại",
+    "clearFilters": "Xoá bộ lọc",
+    "search": "Tìm kiếm",
+    "open": "Mở chi tiết",
+    "actions": "Thao tác"
+  },
+  "orgPicker": {
+    "all": "Tất cả tổ chức",
+    "search": "Tìm tổ chức…",
+    "noResults": "Không có tổ chức phù hợp",
+    "loading": "Đang tải…",
+    "clear": "Bỏ chọn tổ chức"
   }
 }

@@ -17,6 +17,14 @@ export function useAdminUsersQuery(params: ListParams = {}) {
   });
 }
 
+export function useAdminUserQuery(userId: string | undefined) {
+  return useQuery({
+    queryKey: ["admin", "users", "detail", userId],
+    queryFn: () => adminService.getUser(userId as string),
+    enabled: Boolean(userId),
+  });
+}
+
 export function useCreateUserMutation() {
   const qc = useQueryClient();
   return useMutation({
@@ -51,6 +59,14 @@ export function useAdminOrgsQuery(params: ListParams = {}) {
     queryKey: ["admin", "orgs", params],
     queryFn: () => adminService.listOrgs(params),
     placeholderData: (prev) => prev,
+  });
+}
+
+export function useAdminOrgQuery(orgId: string | undefined) {
+  return useQuery({
+    queryKey: ["admin", "orgs", "detail", orgId],
+    queryFn: () => adminService.getOrg(orgId as string),
+    enabled: Boolean(orgId),
   });
 }
 

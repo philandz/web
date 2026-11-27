@@ -186,6 +186,11 @@ export const adminService = {
     return { items: raw.organizations.map(mapOrg), meta: mapMeta(raw.meta) };
   },
 
+  async getOrg(orgId: string): Promise<AdminOrg> {
+    const raw = await apiClient.get<{ organization: RawOrg }>(`${BASE}/organizations/${orgId}/detail`);
+    return mapOrg(raw.organization);
+  },
+
   async createOrg(input: { name: string; ownerUserId: string }): Promise<AdminOrg> {
     const raw = await apiClient.post<{ organization: RawOrg }>(`${BASE}/organizations`, {
       name: input.name,

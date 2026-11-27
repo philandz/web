@@ -328,5 +328,39 @@
         "localeFormat": "Use 1-10 lowercase letters, digits or dashes"
       }
     }
+  },
+  "nav": {
+    "groups": {
+      "overview": "Overview",
+      "people": "People & organizations",
+      "data": "Data",
+      "system": "System"
+    },
+    "items": {
+      "overview": "Overview",
+      "users": "Users",
+      "orgs": "Organizations",
+      "budgets": "Budgets",
+      "portfolios": "Portfolios",
+      "sharing": "Sharing & activity",
+      "notifications": "Announcements",
+      "settings": "Settings"
+    }
+  },
+  "table": {
+    "empty": "Nothing to show",
+    "loadError": "Could not load the data",
+    "retry": "Retry",
+    "clearFilters": "Clear filters",
+    "search": "Search",
+    "open": "Open details",
+    "actions": "Actions"
+  },
+  "orgPicker": {
+    "all": "All organizations",
+    "search": "Search organizations…",
+    "noResults": "No matching organization",
+    "loading": "Loading…",
+    "clear": "Clear organization"
   }
 }
