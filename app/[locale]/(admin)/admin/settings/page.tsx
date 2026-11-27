@@ -5,14 +5,16 @@ import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, Eye, EyeOff, Mail, RefreshCw, Server, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Eye, EyeOff, Mail, RefreshCw, Send, Server, ShieldCheck } from "lucide-react";
 
 import { PageHeader } from "@/components/layout/page-header";
 import { StaggerItem } from "@/components/motion/stagger-item";
 import { FormInput } from "@/components/form/form-input";
 import { InlineAlert } from "@/components/state/inline-alert";
 import { LoadingButton } from "@/components/state/loading-button";
+import { useUrlState } from "@/components/admin/use-url-state";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/components/state/toast-provider";
 import {
   useResendConfigQuery,
@@ -45,7 +47,10 @@ const createTestSchema = (t: (k: string) => string) =>
 
 type TestFormValues = z.infer<ReturnType<typeof createTestSchema>>;
 
+const TAB_SPEC = { tab: "email" } as const;
+
 export default function AdminSettingsPage() {
+  const { values, update: setUrl } = useUrlState(TAB_SPEC);
   const t = useTranslations("admin.settings");
   const tValidation = useTranslations("admin.settings.resend");
   const toast = useToast();
@@ -161,6 +166,14 @@ export default function AdminSettingsPage() {
         />
       </StaggerItem>
 
+      <Tabs value={["email", "system", "telegram"].includes(values.tab) ? values.tab : "email"} onValueChange={(tab) => setUrl({ tab })}>
+        <TabsList className="h-auto flex-wrap">
+          <TabsTrigger value="email"><Mail className="mr-1.5 h-4 w-4" />{t("tabs.email")}</TabsTrigger>
+          <TabsTrigger value="system"><Server className="mr-1.5 h-4 w-4" />{t("tabs.system")}</TabsTrigger>
+          <TabsTrigger value="telegram"><Send className="mr-1.5 h-4 w-4" />{t("tabs.telegram")}</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="email" className="mt-5 space-y-6">
       <StaggerItem delay={40}>
         <Card className="surface-panel">
           <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0">
@@ -332,6 +345,9 @@ export default function AdminSettingsPage() {
         </Card>
       </StaggerItem>
 
+        </TabsContent>
+
+        <TabsContent value="system" className="mt-5 space-y-6">
       <StaggerItem delay={120}>
         <SystemConfigCard />
       </StaggerItem>
@@ -356,6 +372,20 @@ export default function AdminSettingsPage() {
           </CardContent>
         </Card>
       </StaggerItem>
+        </TabsContent>
+
+        <TabsContent value="telegram" className="mt-5">
+          <Card className="surface-panel">
+            <CardHeader>
+              <h2 className="flex items-center gap-2 text-base font-semibold text-foreground">
+                <Send className="h-4 w-4" />
+                {t("telegram.title")}
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">{t("telegram.comingSoon")}</p>
+            </CardHeader>
+          </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
