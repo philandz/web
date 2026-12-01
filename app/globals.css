@@ -51,6 +51,99 @@
   --info: 214 90% 66%;
 }
 
+/* ---------------------------------------------------------------------------
+ * Themes (ADR-0005). The palette comes from data-theme on <html>; light/dark is
+ * still the `dark` class from next-themes. The youthful themes use Be Vietnam Pro
+ * and rounder corners. Font size follows data-font-scale.
+ * ------------------------------------------------------------------------- */
+html[data-font-scale="sm"] { font-size: 15px; }
+html[data-font-scale="lg"] { font-size: 17px; }
+
+html[data-theme="neon-lime"] {
+  --background: 225 12% 6%;
+  --foreground: 84 24% 96%;
+  --card: 225 15% 11%;
+  --card-foreground: 84 24% 96%;
+  --primary: 75 85% 62%;
+  --primary-foreground: 75 29% 5%;
+  --secondary: 224 14% 15%;
+  --secondary-foreground: 84 21% 91%;
+  --muted: 222 15% 13%;
+  --muted-foreground: 85 9% 65%;
+  --accent: 76 67% 51%;
+  --accent-foreground: 75 29% 5%;
+  --border: 223 14% 19%;
+  --input: 223 14% 19%;
+  --ring: 75 85% 62%;
+  --highlight: 75 85% 62%;
+  --radius: 1.25rem;
+}
+
+html[data-theme="cotton-candy"] {
+  --background: 333 100% 98%;
+  --foreground: 286 35% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 286 35% 14%;
+  --primary: 338 66% 53%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 331 78% 95%;
+  --secondary-foreground: 315 36% 21%;
+  --muted: 328 68% 95%;
+  --muted-foreground: 291 17% 43%;
+  --accent: 259 71% 59%;
+  --accent-foreground: 0 0% 100%;
+  --border: 328 58% 91%;
+  --input: 328 58% 91%;
+  --ring: 338 66% 53%;
+  --highlight: 336 100% 85%;
+  --radius: 1.25rem;
+}
+
+html[data-theme="ocean"] {
+  --background: 175 48% 95%;
+  --foreground: 188 51% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 188 51% 12%;
+  --primary: 173 84% 27%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 172 48% 91%;
+  --secondary-foreground: 187 56% 16%;
+  --muted: 173 44% 92%;
+  --muted-foreground: 187 18% 38%;
+  --accent: 193 82% 31%;
+  --accent-foreground: 0 0% 100%;
+  --border: 174 43% 86%;
+  --input: 174 43% 86%;
+  --ring: 173 84% 27%;
+  --highlight: 171 64% 58%;
+  --radius: 1.25rem;
+}
+
+html[data-theme="sunset"] {
+  --background: 274 28% 10%;
+  --foreground: 28 68% 95%;
+  --card: 273 26% 14%;
+  --card-foreground: 28 68% 95%;
+  --primary: 21 100% 65%;
+  --primary-foreground: 274 28% 10%;
+  --secondary: 275 24% 18%;
+  --secondary-foreground: 26 49% 91%;
+  --muted: 273 24% 16%;
+  --muted-foreground: 306 13% 72%;
+  --accent: 346 82% 68%;
+  --accent-foreground: 274 28% 10%;
+  --border: 275 23% 22%;
+  --input: 275 23% 22%;
+  --ring: 21 100% 65%;
+  --highlight: 31 100% 71%;
+  --radius: 1.25rem;
+}
+
+html[data-theme] body {
+  background-image: none;
+  font-family: var(--font-vietnam), var(--font-body), sans-serif;
+}
+
 * {
   @apply border-border;
 }
@@ -76,6 +169,10 @@ h5,
 h6 {
   font-family: var(--font-heading), sans-serif;
   letter-spacing: -0.02em;
+}
+
+html[data-theme] :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-vietnam), var(--font-heading), sans-serif;
 }
 
 .glass-panel {
@@ -173,4 +270,22 @@ h6 {
     transform: none;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
   }
+}
+
+/* Module accent colours (ADR-0005). "Module colours" off → every module uses the theme accent. */
+:root {
+  --module-finance: 152 60% 38%;
+  --module-planner: 221 70% 52%;
+  --module-focus: 12 80% 55%;
+  --module-notes: 38 90% 48%;
+  --module-tools: 262 55% 56%;
+  --module-review: 330 65% 52%;
+}
+html[data-module-colors="off"] {
+  --module-finance: var(--primary);
+  --module-planner: var(--primary);
+  --module-focus: var(--primary);
+  --module-notes: var(--primary);
+  --module-tools: var(--primary);
+  --module-review: var(--primary);
 }

@@ -34,7 +34,11 @@
     "closeSidebar": "Đóng thanh bên",
     "budgets": "Ngân sách",
     "notifications": "Thông báo",
-    "recurring": "Khoản định kỳ"
+    "recurring": "Khoản định kỳ",
+    "financeOverview": "Tổng quan tài chính",
+    "modulesGroup": "Tiện ích",
+    "soon": "Sắp có",
+    "more": "Thêm"
   },
   "dashboard": {
     "title": "Bảng điều khiển",
@@ -127,22 +131,78 @@
       "success": "Đã cập nhật mật khẩu. Vui lòng đăng nhập lại.",
       "doneTitle": "Đã đổi mật khẩu",
       "doneDescription": "Bạn đã được đăng xuất khỏi mọi thiết bị. Đăng nhập lại bằng mật khẩu mới."
-    }
+    },
+    "timezoneUseDevice": "Dùng múi giờ của thiết bị ({zone})"
   },
   "settings": {
     "title": "Cài đặt",
     "subtitle": "Tùy chỉnh trải nghiệm không gian làm việc của bạn.",
     "appearanceTitle": "Giao diện",
-    "appearanceDescription": "Tùy chọn toàn cục được quản lý trong menu người dùng.",
+    "appearanceDescription": "Chủ đề, chế độ sáng/tối và cỡ chữ — lưu theo tài khoản của bạn.",
     "themeLabel": "Giao diện",
     "languageLabel": "Ngôn ngữ",
-    "quickHint": "Mở menu hồ sơ (góc dưới bên trái) để đổi ngôn ngữ và giao diện.",
     "preferencesTitle": "Tùy chọn",
     "preferencesDescription": "Các cấu hình khác sẽ được bổ sung trong các phiên bản tiếp theo.",
     "notificationsOpen": "Mở",
     "notificationsLink": "Cài đặt thông báo",
     "tenantContextTitle": "Ngữ cảnh tổ chức",
-    "switchOrganization": "Chuyển tổ chức"
+    "switchOrganization": "Chuyển tổ chức",
+    "appearance": {
+      "theme": "Chủ đề",
+      "themes": {
+        "light": "Mặc định",
+        "dark": "Mặc định tối",
+        "neon-lime": "Neon Lime",
+        "cotton-candy": "Kẹo bông",
+        "ocean": "Đại dương",
+        "sunset": "Hoàng hôn"
+      },
+      "modeAny": "Sáng hoặc tối",
+      "modeDark": "Nền tối",
+      "modeLight": "Nền sáng",
+      "colorMode": "Chế độ sáng/tối",
+      "colorModeFixed": "Chủ đề này có nền cố định. Chọn “Mặc định” để tự chọn sáng/tối.",
+      "modes": {
+        "system": "Theo hệ thống",
+        "light": "Sáng",
+        "dark": "Tối"
+      },
+      "fontScale": "Cỡ chữ",
+      "fontScales": {
+        "sm": "Nhỏ",
+        "md": "Vừa",
+        "lg": "Lớn"
+      },
+      "moduleColors": "Màu riêng cho từng tiện ích",
+      "moduleColorsHint": "Tắt để mọi tiện ích dùng chung màu nhấn của chủ đề.",
+      "saveError": "Không lưu được tuỳ chọn giao diện."
+    },
+    "modules": {
+      "title": "Tiện ích",
+      "subtitle": "Bật tiện ích cho cả không gian và chọn tiện ích hiện trong menu của bạn.",
+      "loading": "Đang tải…",
+      "comingSoon": "Sắp ra mắt",
+      "orgToggle": "Bật cho không gian",
+      "showInMenu": "Hiện trong menu",
+      "adminOnly": "Chỉ chủ sở hữu hoặc quản trị viên mới bật/tắt được tiện ích cho không gian.",
+      "saveError": "Không lưu được thay đổi.",
+      "names": {
+        "finance": "Tài chính",
+        "planner": "Lịch & công việc",
+        "focus": "Tập trung & thói quen",
+        "notes": "Ghi chú",
+        "tools": "Công cụ",
+        "review": "Tổng kết"
+      },
+      "descriptions": {
+        "finance": "Ngân sách, giao dịch, nợ và đầu tư. Luôn bật.",
+        "planner": "Ngày quan trọng (âm/dương), công việc, lịch.",
+        "focus": "Pomodoro và theo dõi thói quen.",
+        "notes": "Ghi chú và đồ dùng trong nhà.",
+        "tools": "Công cụ tính toán nhỏ.",
+        "review": "Tổng kết tuần/tháng."
+      }
+    }
   },
   "organization": {
     "title": "Tổ chức",
@@ -261,5 +321,29 @@
     "accepted": "Đã tham gia tổ chức",
     "declined": "Đã từ chối lời mời",
     "error": "Không xử lý được lời mời. Lời mời có thể đã hết hạn."
+  },
+  "home": {
+    "subtitle": "Hôm nay của bạn trong không gian đang chọn.",
+    "greeting": {
+      "morning": "Chào buổi sáng, {name}",
+      "afternoon": "Chào buổi chiều, {name}",
+      "evening": "Chào buổi tối, {name}"
+    },
+    "orgLine": "Không gian: {org}",
+    "quickAddTransaction": "Thêm giao dịch",
+    "openFinance": "Tổng quan tài chính",
+    "upcomingTitle": "14 ngày tới",
+    "seeAll": "Xem tất cả",
+    "loading": "Đang tải…",
+    "upcomingEmpty": "Không có khoản định kỳ hay kỳ trả nợ nào trong 14 ngày tới.",
+    "untitled": "(Không tên)",
+    "today": "Hôm nay",
+    "tomorrow": "Ngày mai",
+    "inDays": "Còn {days} ngày",
+    "overdue": "Quá hạn {days} ngày",
+    "financeEmptyTitle": "Chưa có ngân sách",
+    "financeEmptyBody": "Tạo ngân sách đầu tiên để theo dõi thu chi của không gian này.",
+    "financeEmptyAction": "Tạo ngân sách",
+    "comingSoonTitle": "Tiện ích sắp ra mắt"
   }
 }

@@ -110,3 +110,9 @@ export const notificationKeys = {
   adminBroadcasts: (params: object) => [...notificationKeys.all, "admin-broadcasts", params] as const,
   adminBroadcastsAll: () => [...notificationKeys.all, "admin-broadcasts"] as const,
 };
+
+export const workspaceKeys = {
+  all: ["workspace"] as const,
+  preferences: () => [...workspaceKeys.all, "preferences"] as const,
+  modules: (orgId: string) => [...workspaceKeys.all, "modules", orgId] as const,
+};

@@ -34,7 +34,11 @@
     "closeSidebar": "Close sidebar",
     "budgets": "Budgets",
     "notifications": "Notifications",
-    "recurring": "Recurring"
+    "recurring": "Recurring",
+    "financeOverview": "Finance overview",
+    "modulesGroup": "Modules",
+    "soon": "Soon",
+    "more": "More"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -127,22 +131,78 @@
       "success": "Password updated. Please sign in again.",
       "doneTitle": "Password updated",
       "doneDescription": "You've been signed out everywhere. Sign back in with your new password."
-    }
+    },
+    "timezoneUseDevice": "Use this device’s timezone ({zone})"
   },
   "settings": {
     "title": "Settings",
     "subtitle": "Personalize your workspace experience.",
     "appearanceTitle": "Appearance",
-    "appearanceDescription": "Global preferences are managed from your user menu.",
+    "appearanceDescription": "Theme, light/dark mode and text size — saved to your account.",
     "themeLabel": "Theme",
     "languageLabel": "Language",
-    "quickHint": "Open your profile menu (bottom-left) to update language and theme.",
     "preferencesTitle": "Preferences",
     "preferencesDescription": "More workspace settings will appear here in upcoming iterations.",
     "notificationsOpen": "Open",
     "notificationsLink": "Notification settings",
     "tenantContextTitle": "Organization context",
-    "switchOrganization": "Switch organization"
+    "switchOrganization": "Switch organization",
+    "appearance": {
+      "theme": "Theme",
+      "themes": {
+        "light": "Default",
+        "dark": "Default dark",
+        "neon-lime": "Neon Lime",
+        "cotton-candy": "Cotton Candy",
+        "ocean": "Ocean",
+        "sunset": "Sunset"
+      },
+      "modeAny": "Light or dark",
+      "modeDark": "Dark",
+      "modeLight": "Light",
+      "colorMode": "Light/dark mode",
+      "colorModeFixed": "This theme has a fixed background. Pick “Default” to choose light or dark.",
+      "modes": {
+        "system": "System",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "fontScale": "Text size",
+      "fontScales": {
+        "sm": "Small",
+        "md": "Medium",
+        "lg": "Large"
+      },
+      "moduleColors": "Colour per module",
+      "moduleColorsHint": "Turn off to use the theme accent everywhere.",
+      "saveError": "Could not save appearance settings."
+    },
+    "modules": {
+      "title": "Modules",
+      "subtitle": "Turn modules on for the whole workspace and choose which ones show in your menu.",
+      "loading": "Loading…",
+      "comingSoon": "Coming soon",
+      "orgToggle": "On for workspace",
+      "showInMenu": "Show in menu",
+      "adminOnly": "Only owners and admins can turn modules on or off for the workspace.",
+      "saveError": "Could not save the change.",
+      "names": {
+        "finance": "Finance",
+        "planner": "Planner",
+        "focus": "Focus & habits",
+        "notes": "Notes",
+        "tools": "Tools",
+        "review": "Review"
+      },
+      "descriptions": {
+        "finance": "Budgets, transactions, debts and investments. Always on.",
+        "planner": "Important dates (lunar/solar), tasks, calendar.",
+        "focus": "Pomodoro and habit tracking.",
+        "notes": "Notes and home inventory.",
+        "tools": "Small calculators.",
+        "review": "Weekly and monthly review."
+      }
+    }
   },
   "organization": {
     "title": "Organization",
@@ -261,5 +321,29 @@
     "accepted": "You joined the organization",
     "declined": "Invitation declined",
     "error": "Couldn't answer the invitation. It may have expired."
+  },
+  "home": {
+    "subtitle": "Your day in the selected workspace.",
+    "greeting": {
+      "morning": "Good morning, {name}",
+      "afternoon": "Good afternoon, {name}",
+      "evening": "Good evening, {name}"
+    },
+    "orgLine": "Workspace: {org}",
+    "quickAddTransaction": "Add transaction",
+    "openFinance": "Finance overview",
+    "upcomingTitle": "Next 14 days",
+    "seeAll": "See all",
+    "loading": "Loading…",
+    "upcomingEmpty": "No recurring items or loan payments in the next 14 days.",
+    "untitled": "(Untitled)",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "inDays": "In {days} days",
+    "overdue": "{days} days overdue",
+    "financeEmptyTitle": "No budgets yet",
+    "financeEmptyBody": "Create the first budget to track this workspace’s money.",
+    "financeEmptyAction": "Create budget",
+    "comingSoonTitle": "Coming soon"
   }
 }
