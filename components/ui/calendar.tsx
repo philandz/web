@@ -17,6 +17,7 @@ import {
   weekdayLabels,
   type Ymd,
 } from "@/lib/date/calendar";
+import { lunarCellLabel } from "@/lib/lunar";
 import { cn } from "@/lib/utils";
 
 export interface CalendarProps {
@@ -31,6 +32,8 @@ export interface CalendarProps {
   defaultMonth?: Ymd | null;
   /** Focus the selected (or today's) day when the calendar opens. */
   autoFocus?: boolean;
+  /** Show the lunar day under each day (ADR-0004). */
+  lunar?: boolean;
   className?: string;
 }
 
@@ -38,7 +41,7 @@ export interface CalendarProps {
  * Month grid, Monday first. Keyboard: arrows move a day / a week, PageUp/PageDown
  * a month (with Shift a year), Home/End the start/end of the week, Enter picks.
  */
-export function Calendar({ value, range, onSelect, min, max, defaultMonth, autoFocus, className }: CalendarProps) {
+export function Calendar({ value, range, onSelect, min, max, defaultMonth, autoFocus, lunar = false, className }: CalendarProps) {
   const locale = useLocale();
   const t = useTranslations("common.calendar");
   const today = todayYmd();
@@ -105,7 +108,7 @@ export function Calendar({ value, range, onSelect, min, max, defaultMonth, autoF
     ) >= 0;
 
   return (
-    <div className={cn("w-[17.5rem] select-none p-3", className)} data-testid="calendar">
+    <div className={cn("select-none p-3", lunar ? "w-[19.5rem]" : "w-[17.5rem]", className)} data-testid="calendar">
       <div className="mb-2 flex items-center justify-between">
         <button
           type="button"
@@ -158,7 +161,8 @@ export function Calendar({ value, range, onSelect, min, max, defaultMonth, autoF
               onClick={() => onSelect(c.ymd)}
               onFocus={() => setFocused(c.ymd)}
               className={cn(
-                "relative mx-auto flex h-9 w-9 items-center justify-center rounded-lg text-sm tabular-nums transition-colors",
+                "relative mx-auto flex items-center justify-center rounded-lg text-sm tabular-nums transition-colors",
+                lunar ? "h-11 w-10 flex-col leading-tight" : "h-9 w-9",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 c.inMonth ? "text-foreground" : "text-muted-foreground/50",
                 inRange && "rounded-none bg-primary/10",
@@ -168,8 +172,26 @@ export function Calendar({ value, range, onSelect, min, max, defaultMonth, autoF
               )}
             >
               {c.day}
+              {lunar ? (
+                <span
+                  className={cn(
+                    "text-[9px] font-normal",
+                    selected ? "text-primary-foreground/80" : "text-muted-foreground",
+                    lunarCellLabel(c.ymd).includes("/") && !selected && "font-semibold text-primary"
+                  )}
+                  aria-hidden
+                >
+                  {lunarCellLabel(c.ymd)}
+                </span>
+              ) : null}
               {isToday && !selected ? (
-                <span className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-primary" aria-hidden />
+                <span
+                  className={cn(
+                    "absolute h-1 w-1 rounded-full bg-primary",
+                    lunar ? "right-1 top-1" : "bottom-1 left-1/2 -translate-x-1/2"
+                  )}
+                  aria-hidden
+                />
               ) : null}
             </button>
           );

@@ -20,6 +20,8 @@ export interface DatePickerProps {
   clearable?: boolean;
   /** Hide the "today / yesterday" shortcuts (e.g. for far-future dates). */
   hideShortcuts?: boolean;
+  /** Show lunar days in the calendar (ADR-0004). */
+  lunar?: boolean;
   size?: "sm" | "md";
   id?: string;
   name?: string;
@@ -43,6 +45,7 @@ export const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(fu
     max,
     clearable = false,
     hideShortcuts = false,
+    lunar = false,
     size = "md",
     id,
     name,
@@ -172,7 +175,7 @@ export const DatePicker = React.forwardRef<HTMLInputElement, DatePickerProps>(fu
         </div>
       </PopoverPrimitive.Anchor>
       <PopoverContent align="start" sideOffset={6} className="p-0" onOpenAutoFocus={(e) => e.preventDefault()}>
-        <Calendar value={value || null} onSelect={pick} min={min} max={max} autoFocus />
+        <Calendar value={value || null} onSelect={pick} min={min} max={max} lunar={lunar} autoFocus />
         {shortcuts.length || clearable ? (
           <div className="flex items-center gap-1 border-t border-border px-3 py-2">
             {shortcuts.map((s) => (
