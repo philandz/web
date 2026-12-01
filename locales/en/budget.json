@@ -1185,5 +1185,44 @@
       "today": "due today",
       "inDays": "in {days} days"
     }
+  },
+  "recurring": {
+    "title": "Recurring",
+    "subtitle": "Income and expenses that repeat automatically in this organization's budgets",
+    "monthlyExpense": "Recurring expenses per month",
+    "monthlyIncome": "Recurring income per month",
+    "monthlyHint": "Average estimate, VND only",
+    "count": "Items",
+    "loading": "Loading…",
+    "loadError": "Could not load recurring items",
+    "empty": "No recurring items yet",
+    "emptyHint": "Turn on \"Repeat\" when adding a transaction to create one.",
+    "noBudgets": "This organization has no budget that takes transactions",
+    "untitled": "(no description)",
+    "noNext": "Not scheduled",
+    "today": "Today",
+    "inDays": "in {days} days",
+    "overdue": "{days} days late",
+    "stop": "Stop repeating",
+    "stopping": "Stopping…",
+    "cancel": "Cancel",
+    "stopTitle": "Stop this recurring item?",
+    "stopDescription": "\"{name}\" will stop creating transactions. Transactions already recorded stay as they are.",
+    "rule": {
+      "daily": "{interval, plural, =1 {Daily} other {Every # days}}",
+      "weekly": "{interval, plural, =1 {Weekly} other {Every # weeks}} · {weekday}",
+      "monthly": "{interval, plural, =1 {Monthly} other {Every # months}} · day {day}",
+      "yearly": "{interval, plural, =1 {Yearly} other {Every # years}} · {month}/{day}",
+      "unsupported": "Unsupported rule"
+    },
+    "weekday": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    }
   }
 }

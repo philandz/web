@@ -239,3 +239,20 @@ export function useDeleteTransferMutation() {
     onSuccess: invalidate,
   });
 }
+
+/** Recurring templates of the given budgets (plan 2026-12-01 M0.4). */
+export function useRecurringTransactionsQuery(budgetIds: string[]) {
+  return useQuery({
+    queryKey: transactionKeys.recurring(budgetIds),
+    queryFn: () => transactionService.listRecurring(budgetIds),
+    enabled: budgetIds.length > 0,
+  });
+}
+
+export function useCancelRecurrenceMutation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (entryId: string) => transactionService.cancelRecurrence(entryId),
+    onSuccess: () => qc.invalidateQueries({ queryKey: transactionKeys.all }),
+  });
+}

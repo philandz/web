@@ -33,7 +33,8 @@
     "openSidebar": "Open sidebar",
     "closeSidebar": "Close sidebar",
     "budgets": "Budgets",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "recurring": "Recurring"
   },
   "dashboard": {
     "title": "Dashboard",

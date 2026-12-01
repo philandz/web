@@ -28,6 +28,7 @@ export const transactionKeys = {
   attachments: (entryId: string) => [...transactionKeys.all, "attachments", entryId] as const,
   comments: (entryId: string) => [...transactionKeys.all, "comments", entryId] as const,
   summary: (budgetId: string) => [...transactionKeys.all, "summary", budgetId] as const,
+  recurring: (budgetIds: string[]) => [...transactionKeys.all, "recurring", budgetIds] as const,
 };
 
 export const investKeys = {

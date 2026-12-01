@@ -33,7 +33,8 @@
     "openSidebar": "Mở thanh bên",
     "closeSidebar": "Đóng thanh bên",
     "budgets": "Ngân sách",
-    "notifications": "Thông báo"
+    "notifications": "Thông báo",
+    "recurring": "Khoản định kỳ"
   },
   "dashboard": {
     "title": "Bảng điều khiển",

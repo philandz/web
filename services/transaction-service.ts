@@ -30,6 +30,9 @@ export interface Transaction {
   date: string;
   tags: string[];
   isRecurring: boolean;
+  /** Recurring templates only: RRULE subset (e.g. "FREQ=MONTHLY") and the next scheduled date. */
+  recurrenceRule?: string;
+  nextOccurrence?: string;
   hasAttachment: boolean;
   notes?: string;
   createdBy?: string;
@@ -162,6 +165,8 @@ interface RawEntry {
   entry_date: string;
   tags?: string[];
   is_recurring?: boolean;
+  recurrence_rule?: string | null;
+  next_occurrence?: string | null;
   has_attachment?: boolean;
   notes?: string;
   created_by?: string;
@@ -214,6 +219,8 @@ function mapEntry(raw: RawEntry): Transaction {
     date: raw.entry_date,
     tags: raw.tags ?? [],
     isRecurring: raw.is_recurring ?? false,
+    recurrenceRule: raw.recurrence_rule || undefined,
+    nextOccurrence: raw.next_occurrence || undefined,
     hasAttachment: raw.has_attachment ?? false,
     notes: raw.notes || undefined,
     createdBy: raw.created_by ?? raw.base?.created_by,
@@ -567,6 +574,15 @@ export const transactionService = {
       recurrence_rule: recurrenceRule,
     });
     return mapEntry(raw);
+  },
+
+  /** Recurring templates of the given budgets, soonest next occurrence first. */
+  async listRecurring(budgetIds: string[]): Promise<Transaction[]> {
+    if (budgetIds.length === 0) return [];
+    const raw = await apiClient.get<{ items?: RawEntry[] }>(
+      `${BASE}/entries/recurring?budget_ids=${budgetIds.map(encodeURIComponent).join(",")}`,
+    );
+    return (raw.items ?? []).map(mapEntry);
   },
 
   async cancelRecurrence(entryId: string): Promise<Transaction> {

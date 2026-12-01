@@ -11,6 +11,7 @@ import {
   Wallet,
   ArrowLeftRight,
   Bell,
+  Repeat,
 } from "lucide-react";
 import { useUnreadCountQuery } from "@/modules/notification/hooks";
 
@@ -33,7 +34,7 @@ interface SidebarNavProps {
   onSelectOrganization: (orgId: string) => void;
   onNavigateDashboard: () => void;
   onNavigateOrganizations: () => void;
-  /** Called after an admin item is chosen (phones close the drawer). */
+  /** Called after an admin item or a plain link item is chosen (phones close the drawer). */
   onNavigateAdmin?: () => void;
   onNavigateBudgets?: () => void;
   onNavigateTransactions?: () => void;
@@ -131,6 +132,7 @@ export function SidebarNav({
   const activeAdmin = matchAdminNav(pathname);
   const isBudgets = pathname === "/budgets" || pathname.startsWith("/budgets/");
   const isTransactions = pathname === "/transactions";
+  const isRecurring = pathname === routes.financeRecurring;
   const isNotifications = pathname === "/notifications";
   const notificationsOn = userType !== "super_admin" && isFeatureEnabled("notifications");
   const unread = useUnreadCountQuery(notificationsOn);
@@ -197,6 +199,15 @@ export function SidebarNav({
               label={tShell("transactions")}
               active={isTransactions}
               onClick={() => onNavigateTransactions ? onNavigateTransactions() : router.push(routes.transactions)}
+            />
+            <NavItem
+              icon={Repeat}
+              label={tShell("recurring")}
+              active={isRecurring}
+              onClick={() => {
+                router.push(routes.financeRecurring);
+                onNavigateAdmin?.();
+              }}
             />
             {notificationsOn ? (
               <NavItem

@@ -1185,5 +1185,44 @@
       "today": "hôm nay",
       "inDays": "còn {days} ngày"
     }
+  },
+  "recurring": {
+    "title": "Khoản định kỳ",
+    "subtitle": "Thu chi lặp lại tự động trong các ngân sách của tổ chức",
+    "monthlyExpense": "Chi định kỳ mỗi tháng",
+    "monthlyIncome": "Thu định kỳ mỗi tháng",
+    "monthlyHint": "Ước tính trung bình, chỉ tính VND",
+    "count": "Số khoản",
+    "loading": "Đang tải…",
+    "loadError": "Không tải được danh sách khoản định kỳ",
+    "empty": "Chưa có khoản định kỳ nào",
+    "emptyHint": "Khi thêm giao dịch, bật \"Lặp lại\" để tạo khoản định kỳ.",
+    "noBudgets": "Tổ chức này chưa có ngân sách nhận giao dịch",
+    "untitled": "(không có mô tả)",
+    "noNext": "Chưa lên lịch",
+    "today": "Hôm nay",
+    "inDays": "còn {days} ngày",
+    "overdue": "trễ {days} ngày",
+    "stop": "Dừng lặp",
+    "stopping": "Đang dừng…",
+    "cancel": "Huỷ",
+    "stopTitle": "Dừng khoản định kỳ?",
+    "stopDescription": "\"{name}\" sẽ không tự tạo giao dịch nữa. Các giao dịch đã ghi vẫn giữ nguyên.",
+    "rule": {
+      "daily": "{interval, plural, =1 {Hằng ngày} other {Mỗi # ngày}}",
+      "weekly": "{interval, plural, =1 {Hằng tuần} other {Mỗi # tuần}} · {weekday}",
+      "monthly": "{interval, plural, =1 {Hằng tháng} other {Mỗi # tháng}} · ngày {day}",
+      "yearly": "{interval, plural, =1 {Hằng năm} other {Mỗi # năm}} · {day}/{month}",
+      "unsupported": "Quy tắc không hỗ trợ"
+    },
+    "weekday": {
+      "0": "Chủ nhật",
+      "1": "Thứ Hai",
+      "2": "Thứ Ba",
+      "3": "Thứ Tư",
+      "4": "Thứ Năm",
+      "5": "Thứ Sáu",
+      "6": "Thứ Bảy"
+    }
   }
 }
