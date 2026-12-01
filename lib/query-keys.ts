@@ -116,3 +116,10 @@ export const workspaceKeys = {
   preferences: () => [...workspaceKeys.all, "preferences"] as const,
   modules: (orgId: string) => [...workspaceKeys.all, "modules", orgId] as const,
 };
+
+export const plannerKeys = {
+  all: ["planner"] as const,
+  dates: (orgId: string) => [...plannerKeys.all, "dates", orgId] as const,
+  occurrences: (orgId: string, from: string, to: string) => [...plannerKeys.all, "occurrences", orgId, from, to] as const,
+  contacts: (orgId: string) => [...plannerKeys.all, "contacts", orgId] as const,
+};

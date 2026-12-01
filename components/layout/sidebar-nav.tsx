@@ -13,6 +13,7 @@ import {
   Wallet,
   ArrowLeftRight,
   Bell,
+  CalendarHeart,
   Repeat,
 } from "lucide-react";
 import { MODULE_META } from "@/lib/modules";
@@ -240,6 +241,17 @@ export function SidebarNav({
               />
               <NavItem icon={Repeat} label={tShell("recurring")} active={isRecurring} onClick={() => go(routes.financeRecurring)} />
             </NavGroup>
+
+            {visibleModules.has("planner") ? (
+              <NavGroup label={tModules("names.planner")}>
+                <NavItem
+                  icon={CalendarHeart}
+                  label={tShell("dates")}
+                  active={pathname === routes.dates}
+                  onClick={() => go(routes.dates)}
+                />
+              </NavGroup>
+            ) : null}
 
             {upcomingModules.length > 0 ? (
               <NavGroup label={tShell("modulesGroup")}>

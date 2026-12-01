@@ -1,23 +1,27 @@
 "use client";
 
-import { ArrowLeftRight, Home, Menu, PieChart, Repeat } from "lucide-react";
+import { ArrowLeftRight, CalendarHeart, Home, Menu, PieChart, Repeat } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { routes } from "@/constants/routes";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
+import { useVisibleModules } from "@/modules/workspace/hooks";
 
 /** Phone bottom bar (ADR-0005): the most used screens one tap away; "More" opens the full drawer. */
 export function MobileTabBar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const t = useTranslations("dashboard.shell");
   const router = useRouter();
   const pathname = usePathname();
+  const planner = useVisibleModules().has("planner");
 
   const tabs = [
     { href: routes.root, icon: Home, label: t("home"), active: pathname === "/" || pathname === "" },
     { href: routes.finance, icon: PieChart, label: t("financeOverview"), active: pathname === routes.finance || pathname.startsWith(routes.budgets) },
     { href: routes.transactions, icon: ArrowLeftRight, label: t("transactions"), active: pathname === routes.transactions },
-    { href: routes.financeRecurring, icon: Repeat, label: t("recurring"), active: pathname === routes.financeRecurring },
+    planner
+      ? { href: routes.dates, icon: CalendarHeart, label: t("dates"), active: pathname === routes.dates }
+      : { href: routes.financeRecurring, icon: Repeat, label: t("recurring"), active: pathname === routes.financeRecurring },
   ];
 
   return (

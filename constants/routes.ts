@@ -27,6 +27,7 @@ export const routes = {
   finance: "/finance",
   financeRecurring: "/finance/recurring",
   settingsModules: "/settings/modules",
+  dates: "/dates",
   notifications: "/notifications",
   notificationSettings: "/settings/notifications",
   adminNotifications: "/admin/notifications",
