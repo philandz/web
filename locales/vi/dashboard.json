@@ -38,7 +38,8 @@
     "financeOverview": "Tổng quan tài chính",
     "modulesGroup": "Tiện ích",
     "soon": "Sắp có",
-    "more": "Thêm"
+    "more": "Thêm",
+    "dates": "Ngày quan trọng"
   },
   "dashboard": {
     "title": "Bảng điều khiển",
@@ -335,7 +336,7 @@
     "upcomingTitle": "14 ngày tới",
     "seeAll": "Xem tất cả",
     "loading": "Đang tải…",
-    "upcomingEmpty": "Không có khoản định kỳ hay kỳ trả nợ nào trong 14 ngày tới.",
+    "upcomingEmpty": "Không có khoản định kỳ, kỳ trả nợ hay ngày quan trọng nào trong 14 ngày tới.",
     "untitled": "(Không tên)",
     "today": "Hôm nay",
     "tomorrow": "Ngày mai",
@@ -344,6 +345,7 @@
     "financeEmptyTitle": "Chưa có ngân sách",
     "financeEmptyBody": "Tạo ngân sách đầu tiên để theo dõi thu chi của không gian này.",
     "financeEmptyAction": "Tạo ngân sách",
-    "comingSoonTitle": "Tiện ích sắp ra mắt"
+    "comingSoonTitle": "Tiện ích sắp ra mắt",
+    "years": "Tròn {years} năm"
   }
 }

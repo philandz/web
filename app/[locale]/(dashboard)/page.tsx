@@ -15,7 +15,10 @@ import { useAuthStore } from "@/lib/auth-store";
 import { acceptsManualEntries } from "@/lib/budget-types";
 import { todayYmd } from "@/lib/date/calendar";
 import { formatCurrency, useFormatLocale } from "@/lib/format";
-import { greetingKey, mergeUpcoming, upcomingFromDebts, upcomingFromRecurring } from "@/lib/home/upcoming";
+import { greetingKey, mergeUpcoming, upcomingFromDates, upcomingFromDebts, upcomingFromRecurring } from "@/lib/home/upcoming";
+import { KIND_ICON } from "@/lib/planner/dates";
+import { addDays } from "@/lib/date/calendar";
+import { useOccurrencesQuery } from "@/modules/planner/hooks";
 import { debtKeys } from "@/lib/query-keys";
 import { debtService } from "@/services/debt-service";
 import { MODULE_META } from "@/lib/modules";
@@ -54,7 +57,12 @@ export default function HomePage() {
   const debtAccounts = debtQueries.flatMap((q) => q.data ?? []);
 
   const today = todayYmd();
-  const upcoming = mergeUpcoming(upcomingFromRecurring(recurring, today), upcomingFromDebts(debtAccounts, today));
+  const { data: occurrences = [] } = useOccurrencesQuery(orgId || null, today, addDays(today, 14), visible.has("planner"));
+  const upcoming = mergeUpcoming(
+    upcomingFromRecurring(recurring, today),
+    upcomingFromDebts(debtAccounts, today),
+    upcomingFromDates(occurrences),
+  );
   const now = new Date();
   const dateText = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", {
     weekday: "long", day: "numeric", month: "long", year: "numeric",
@@ -118,13 +126,33 @@ export default function HomePage() {
                   <button
                     type="button"
                     className="flex w-full items-center gap-3 rounded-xl border border-border p-3 text-left hover:bg-muted/50"
-                    onClick={() => router.push(it.kind === "debt" ? routes.budgetDetail(it.budgetId) : routes.financeRecurring)}
+                    onClick={() =>
+                      router.push(
+                        it.kind === "date"
+                          ? `${routes.dates}?focus=${it.dateId}`
+                          : it.kind === "debt"
+                            ? routes.budgetDetail(it.budgetId!)
+                            : routes.financeRecurring,
+                      )
+                    }
                   >
                   <span
                     className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                    style={{ background: "hsl(var(--module-finance) / 0.15)", color: "hsl(var(--module-finance))" }}
+                    style={{
+                      background: `hsl(var(${it.kind === "date" ? "--module-planner" : "--module-finance"}) / 0.15)`,
+                      color: `hsl(var(${it.kind === "date" ? "--module-planner" : "--module-finance"}))`,
+                    }}
                   >
-                    {it.kind === "debt" ? <Landmark className="h-4 w-4" /> : <Repeat className="h-4 w-4" />}
+                    {it.kind === "date" ? (
+                      (() => {
+                        const Icon = KIND_ICON[it.dateKind ?? "other"];
+                        return <Icon className="h-4 w-4" />;
+                      })()
+                    ) : it.kind === "debt" ? (
+                      <Landmark className="h-4 w-4" />
+                    ) : (
+                      <Repeat className="h-4 w-4" />
+                    )}
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-foreground">{it.title || t("untitled")}</p>
@@ -132,10 +160,14 @@ export default function HomePage() {
                       {whenText(it.daysAway)}
                     </p>
                   </div>
-                  <span className={it.type === "income" ? "text-sm font-semibold text-emerald-600 dark:text-emerald-400" : "text-sm font-semibold text-foreground"}>
-                    {it.type === "income" ? "+" : "−"}
-                    {formatCurrency(it.amount, it.currency ?? currencyOf.get(it.budgetId) ?? "VND", locale)}
-                  </span>
+                  {it.amount !== undefined ? (
+                    <span className={it.type === "income" ? "text-sm font-semibold text-emerald-600 dark:text-emerald-400" : "text-sm font-semibold text-foreground"}>
+                      {it.type === "income" ? "+" : "−"}
+                      {formatCurrency(it.amount, it.currency ?? currencyOf.get(it.budgetId ?? "") ?? "VND", locale)}
+                    </span>
+                  ) : it.years ? (
+                    <span className="text-xs text-muted-foreground">{t("years", { years: it.years })}</span>
+                  ) : null}
                   </button>
                 </li>
               ))}

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { Transaction } from "@/services/transaction-service";
 
-import { greetingKey, mergeUpcoming, upcomingFromDebts, upcomingFromRecurring } from "./upcoming";
+import { greetingKey, mergeUpcoming, upcomingFromDates, upcomingFromDebts, upcomingFromRecurring } from "./upcoming";
 
 const tx = (id: string, next: string | undefined, description = id): Transaction => ({
   id, budgetId: "b", type: "expense", amount: 100, description, date: "2026-01-01", tags: [],
@@ -39,5 +39,16 @@ describe("upcomingFromDebts + mergeUpcoming", () => {
     const merged = mergeUpcoming(upcomingFromRecurring([tx("rent", "2026-12-03")], "2026-12-01"), debts);
     expect(merged.map((d) => d.id)).toEqual(["rent", "debt-loan"]);
     expect(merged[1]).toMatchObject({ kind: "debt", amount: 5_000_000, currency: "VND" });
+  });
+});
+
+describe("upcomingFromDates", () => {
+  it("merges important dates by countdown", () => {
+    const dates = upcomingFromDates([
+      { date_id: "g", title: "Giỗ ông", kind: "death_anniversary", calendar: "lunar", date: "2026-12-02", years: 0, days_until: 1, in_leap_month: false },
+    ]);
+    const merged = mergeUpcoming(upcomingFromRecurring([tx("rent", "2026-12-03")], "2026-12-01"), dates);
+    expect(merged.map((i) => i.kind)).toEqual(["date", "recurring"]);
+    expect(merged[0]).toMatchObject({ dateId: "g", dateKind: "death_anniversary" });
   });
 });

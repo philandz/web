@@ -38,7 +38,8 @@
     "financeOverview": "Finance overview",
     "modulesGroup": "Modules",
     "soon": "Soon",
-    "more": "More"
+    "more": "More",
+    "dates": "Important dates"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -335,7 +336,7 @@
     "upcomingTitle": "Next 14 days",
     "seeAll": "See all",
     "loading": "Loading…",
-    "upcomingEmpty": "No recurring items or loan payments in the next 14 days.",
+    "upcomingEmpty": "No recurring items, loan payments or important dates in the next 14 days.",
     "untitled": "(Untitled)",
     "today": "Today",
     "tomorrow": "Tomorrow",
@@ -344,6 +345,7 @@
     "financeEmptyTitle": "No budgets yet",
     "financeEmptyBody": "Create the first budget to track this workspace’s money.",
     "financeEmptyAction": "Create budget",
-    "comingSoonTitle": "Coming soon"
+    "comingSoonTitle": "Coming soon",
+    "years": "{years} years"
   }
 }
