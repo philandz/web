@@ -66,18 +66,15 @@ export const useAuthStore = create<AuthState>()(
       organizations: [],
       selectedOrgId: null,
       setSession: ({ token, userType, organizations }) =>
-        set((state) => ({
+        set(() => ({
           hydrated: true,
           sessionNotice: null,
           token,
           userType,
           organizations,
-          selectedOrgId:
-            userType === "super_admin"
-              ? null
-              : state.selectedOrgId && organizations.some((org) => org.id === state.selectedOrgId)
-                ? state.selectedOrgId
-                : null
+          // Every sign-in starts at the organization picker (ADR-0005): the org decides which
+          // data the user sees, so it is chosen on purpose rather than carried over.
+          selectedOrgId: null
         })),
       setProfile: (profile) => set({ profile }),
       setOrganizations: (organizations) => set({ organizations }),
