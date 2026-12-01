@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { isFeatureEnabled } from "@/lib/features";
+import { TIMEZONES } from "@/lib/timezones";
 import { useRouter } from "@/i18n/navigation";
 import { routes } from "@/constants/routes";
 import { Button } from "@/components/ui/button";
@@ -40,18 +41,6 @@ function SettingRow({
   );
 }
 
-const TIMEZONES = [
-  "Asia/Ho_Chi_Minh",
-  "Asia/Bangkok",
-  "Asia/Singapore",
-  "Asia/Tokyo",
-  "Australia/Sydney",
-  "Europe/London",
-  "Europe/Berlin",
-  "America/New_York",
-  "America/Los_Angeles",
-  "UTC",
-];
 
 // ---------------------------------------------------------------------------
 // Settings tab
