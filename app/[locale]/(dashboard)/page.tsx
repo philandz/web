@@ -1,96 +1,181 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
-import { useSearchParams } from "next/navigation";
+import { useMemo } from "react";
+import { useQueries } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { Wallet } from "lucide-react";
+import { ArrowRight, CalendarClock, Landmark, Plus, Repeat, Wallet } from "lucide-react";
 
-import { PageHeader } from "@/components/layout/page-header";
-import { OverviewTab } from "@/components/philand/overview-tab";
 import { OrgOverview } from "@/components/philand/org-overview";
 import { EmptyState } from "@/components/state/empty-state";
-import { acceptsManualEntries } from "@/lib/budget-types";
-import { SelectNative } from "@/components/ui/select";
-import { useBudgetsQuery } from "@/modules/budget/hooks";
-import { useTenantContext } from "@/modules/tenant/use-tenant-context";
-import { useRouter } from "@/i18n/navigation";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/constants/routes";
+import { useRouter } from "@/i18n/navigation";
+import { useAuthStore } from "@/lib/auth-store";
+import { acceptsManualEntries } from "@/lib/budget-types";
+import { todayYmd } from "@/lib/date/calendar";
+import { formatCurrency, useFormatLocale } from "@/lib/format";
+import { greetingKey, mergeUpcoming, upcomingFromDebts, upcomingFromRecurring } from "@/lib/home/upcoming";
+import { debtKeys } from "@/lib/query-keys";
+import { debtService } from "@/services/debt-service";
+import { MODULE_META } from "@/lib/modules";
+import { useBudgetsQuery } from "@/modules/budget/hooks";
+import { useTenantContext } from "@/modules/tenant/use-tenant-context";
+import { useRecurringTransactionsQuery } from "@/modules/transaction/hooks";
+import { MODULE_ORDER, SHIPPED_MODULES, useVisibleModules } from "@/modules/workspace/hooks";
 
-export default function DashboardPage() {
-  const t = useTranslations("dashboard.dashboard");
+/** Home of the selected org (ADR-0005, master plan M1): today, the next 14 days and a finance snapshot. */
+export default function HomePage() {
+  const t = useTranslations("dashboard.home");
   const tShell = useTranslations("dashboard.shell");
-  const tCommon = useTranslations("common.states");
-  const tenant = useTenantContext();
+  const tModules = useTranslations("dashboard.settings.modules");
+  const locale = useFormatLocale();
   const router = useRouter();
-  const searchParams = useSearchParams();
-
+  const tenant = useTenantContext();
+  const profile = useAuthStore((s) => s.profile);
   const orgId = tenant.selectedOrgId ?? "";
-  const { data: pagedBudgets, isLoading } = useBudgetsQuery({ orgId, page: 1, pageSize: 50 });
-  const budgets = pagedBudgets?.items ?? [];
-  // The overview below is an income/expense ledger: only offer budgets that have one. Funds,
-  // debt books and groups have their own tiles above and their own pages.
-  const ledgerBudgets = useMemo(() => {
-    const ledger = (pagedBudgets?.items ?? []).filter((b) => acceptsManualEntries(b.type));
-    return ledger.length > 0 ? ledger : (pagedBudgets?.items ?? []);
-  }, [pagedBudgets]);
+  const visible = useVisibleModules();
 
-  const selectedBudgetId = searchParams.get("budget") ?? "";
-  const selectedBudget = useMemo(() => {
-    if (!ledgerBudgets.length) return null;
-    return ledgerBudgets.find((b) => b.id === selectedBudgetId) ?? ledgerBudgets[0];
-  }, [ledgerBudgets, selectedBudgetId]);
+  const { data: paged, isLoading } = useBudgetsQuery({ orgId, page: 1, pageSize: 50 });
+  const budgets = useMemo(() => paged?.items ?? [], [paged]);
+  const ledgers = useMemo(() => budgets.filter((b) => acceptsManualEntries(b.type)), [budgets]);
+  const ledgerIds = useMemo(() => ledgers.map((b) => b.id), [ledgers]);
+  const currencyOf = useMemo(() => new Map(budgets.map((b) => [b.id, b.currency])), [budgets]);
+  const { data: recurring = [], isLoading: loadingRecurring } = useRecurringTransactionsQuery(ledgerIds);
 
-  // Keep the URL canonical when budgets load.
-  useEffect(() => {
-    if (!selectedBudget) return;
-    if (selectedBudgetId === selectedBudget.id) return;
-    router.replace(`/?budget=${encodeURIComponent(selectedBudget.id)}`);
-  }, [router, selectedBudget, selectedBudgetId]);
+  // Debt books are few per org; one accounts request each.
+  const debtBudgetIds = useMemo(() => budgets.filter((b) => b.type === "debt").map((b) => b.id), [budgets]);
+  const debtQueries = useQueries({
+    queries: debtBudgetIds.map((id) => ({
+      queryKey: debtKeys.accounts(id),
+      queryFn: () => debtService.listAccounts(id, true),
+    })),
+  });
+  const debtAccounts = debtQueries.flatMap((q) => q.data ?? []);
+
+  const today = todayYmd();
+  const upcoming = mergeUpcoming(upcomingFromRecurring(recurring, today), upcomingFromDebts(debtAccounts, today));
+  const now = new Date();
+  const dateText = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", {
+    weekday: "long", day: "numeric", month: "long", year: "numeric",
+  }).format(now);
 
   if (!orgId) {
-    return (
-      <EmptyState
-        title={tShell("noOrganization")}
-        description={t("subtitle")}
-      />
-    );
+    return <EmptyState title={tShell("noOrganization")} description={t("subtitle")} />;
   }
+
+  const comingSoon = MODULE_ORDER.filter((m) => visible.has(m) && !SHIPPED_MODULES.includes(m));
+
+  const whenText = (days: number) => {
+    if (days < 0) return t("overdue", { days: -days });
+    if (days === 0) return t("today");
+    if (days === 1) return t("tomorrow");
+    return t("inDays", { days });
+  };
 
   return (
     <div className="animate-fade-in-up space-y-5">
-      <PageHeader
-        title={t("title")}
-        description={t("subtitle")}
-        icon={<Wallet className="h-5 w-5" />}
-        actions={ledgerBudgets.length > 1 ? (
-          <SelectNative
-            value={selectedBudget?.id ?? ""}
-            onValueChange={(id) => router.replace(`/?budget=${encodeURIComponent(id)}`)}
-            className="w-full sm:w-72"
-          >
-            {ledgerBudgets.map((b) => (
-              <option key={b.id} value={b.id}>{b.name}</option>
-            ))}
-          </SelectNative>
-        ) : null}
-      />
-
-      {!isLoading && budgets.length > 0 ? <OrgOverview budgets={budgets} /> : null}
-
-      {isLoading ? (
-        <div className="surface-panel rounded-2xl p-6">
-          <p className="text-sm text-muted-foreground">{tCommon("loading")}</p>
+      <header className="surface-panel rounded-2xl p-5 md:p-6">
+        <p className="text-sm capitalize text-muted-foreground">{dateText}</p>
+        <h1 className="mt-1 text-2xl font-semibold text-foreground md:text-3xl">
+          {t(`greeting.${greetingKey(now.getHours())}`, { name: profile?.displayName ?? "" })}
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {t("orgLine", { org: tenant.selectedOrganization?.name ?? "" })}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button size="sm" onClick={() => router.push(ledgers.length === 1 ? routes.budgetDetail(ledgers[0].id) : routes.finance)}>
+            <Plus className="mr-1 h-4 w-4" />
+            {t("quickAddTransaction")}
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => router.push(routes.finance)}>
+            <Wallet className="mr-1 h-4 w-4" />
+            {t("openFinance")}
+          </Button>
         </div>
-      ) : selectedBudget ? (
-        <OverviewTab budget={selectedBudget} />
-      ) : (
-        <EmptyState
-          title={t("emptyTitle")}
-          description={t("emptyBody")}
-          action={<Button onClick={() => router.push(`${routes.budgets}?create=1`)}>{t("emptyAction")}</Button>}
-        />
-      )}
+      </header>
+
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+        <section className="surface-panel rounded-2xl p-5">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 text-base font-semibold text-foreground">
+              <CalendarClock className="h-4 w-4" />
+              {t("upcomingTitle")}
+            </h2>
+            <Button size="sm" variant="ghost" onClick={() => router.push(routes.financeRecurring)}>
+              {t("seeAll")}
+              <ArrowRight className="ml-1 h-4 w-4" />
+            </Button>
+          </div>
+          {loadingRecurring && ledgerIds.length > 0 ? (
+            <p className="text-sm text-muted-foreground">{t("loading")}</p>
+          ) : upcoming.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{t("upcomingEmpty")}</p>
+          ) : (
+            <ul className="space-y-2">
+              {upcoming.slice(0, 8).map((it) => (
+                <li key={it.id}>
+                  <button
+                    type="button"
+                    className="flex w-full items-center gap-3 rounded-xl border border-border p-3 text-left hover:bg-muted/50"
+                    onClick={() => router.push(it.kind === "debt" ? routes.budgetDetail(it.budgetId) : routes.financeRecurring)}
+                  >
+                  <span
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+                    style={{ background: "hsl(var(--module-finance) / 0.15)", color: "hsl(var(--module-finance))" }}
+                  >
+                    {it.kind === "debt" ? <Landmark className="h-4 w-4" /> : <Repeat className="h-4 w-4" />}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-foreground">{it.title || t("untitled")}</p>
+                    <p className={it.daysAway < 0 ? "text-xs text-destructive" : "text-xs text-muted-foreground"}>
+                      {whenText(it.daysAway)}
+                    </p>
+                  </div>
+                  <span className={it.type === "income" ? "text-sm font-semibold text-emerald-600 dark:text-emerald-400" : "text-sm font-semibold text-foreground"}>
+                    {it.type === "income" ? "+" : "−"}
+                    {formatCurrency(it.amount, it.currency ?? currencyOf.get(it.budgetId) ?? "VND", locale)}
+                  </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <section className="space-y-3">
+          {isLoading ? (
+            <div className="surface-panel rounded-2xl p-6">
+              <p className="text-sm text-muted-foreground">{t("loading")}</p>
+            </div>
+          ) : budgets.length > 0 ? (
+            <OrgOverview budgets={budgets} />
+          ) : (
+            <EmptyState
+              title={t("financeEmptyTitle")}
+              description={t("financeEmptyBody")}
+              action={<Button onClick={() => router.push(`${routes.budgets}?create=1`)}>{t("financeEmptyAction")}</Button>}
+            />
+          )}
+        </section>
+      </div>
+
+      {comingSoon.length > 0 ? (
+        <section className="surface-panel rounded-2xl p-5">
+          <h2 className="mb-3 text-base font-semibold text-foreground">{t("comingSoonTitle")}</h2>
+          <div className="flex flex-wrap gap-2">
+            {comingSoon.map((m) => {
+              const Icon = MODULE_META[m].icon;
+              return (
+                <Badge key={m} variant="secondary" className="gap-1.5 py-1">
+                  <Icon className="h-3.5 w-3.5" style={{ color: `hsl(var(${MODULE_META[m].colorVar}))` }} />
+                  {tModules(`names.${m}`)}
+                </Badge>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

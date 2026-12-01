@@ -7,12 +7,16 @@ import Image from "next/image";
 import {
   BarChart3,
   ChevronDown,
+  Home,
   LayoutDashboard,
+  PieChart,
   Wallet,
   ArrowLeftRight,
   Bell,
   Repeat,
 } from "lucide-react";
+import { MODULE_META } from "@/lib/modules";
+import { MODULE_ORDER, SHIPPED_MODULES, useVisibleModules } from "@/modules/workspace/hooks";
 import { useUnreadCountQuery } from "@/modules/notification/hooks";
 
 import { UserMenuContent } from "@/components/layout/user-menu-content";
@@ -57,6 +61,7 @@ function NavItem({
   /** Unread count shown as a pill; 0 or undefined hides it. */
   badge?: number;
 }) {
+  const soonLabel = useTranslations("dashboard.shell")("soon");
   return (
     <button
       onClick={onClick}
@@ -76,7 +81,7 @@ function NavItem({
       <span className="flex-1 text-left">{label}</span>
       {soon ? (
         <span className="rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-          Soon
+          {soonLabel}
         </span>
       ) : null}
       {badge ? (
@@ -90,6 +95,15 @@ function NavItem({
         <span className="h-1.5 w-1.5 rounded-full bg-primary" />
       ) : null}
     </button>
+  );
+}
+
+function NavGroup({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="pt-3">
+      <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/80">{label}</p>
+      <div className="space-y-0.5">{children}</div>
+    </div>
   );
 }
 
@@ -128,6 +142,14 @@ export function SidebarNav({
   }, []);
 
   const isRoot = pathname === "/" || pathname === "" || pathname === "/admin";
+  const isFinance = pathname === routes.finance;
+  const tModules = useTranslations("dashboard.settings.modules");
+  const visibleModules = useVisibleModules();
+  const upcomingModules = MODULE_ORDER.filter((m) => visibleModules.has(m) && !SHIPPED_MODULES.includes(m));
+  const go = (href: string) => {
+    router.push(href);
+    onNavigateAdmin?.();
+  };
   const isOrgs = pathname === "/organization" || pathname.startsWith("/organization/") || pathname.includes("select-organization");
   const activeAdmin = matchAdminNav(pathname);
   const isBudgets = pathname === "/budgets" || pathname.startsWith("/budgets/");
@@ -176,48 +198,77 @@ export function SidebarNav({
           ))
         ) : (
           <>
-            <NavItem
-              icon={LayoutDashboard}
-              label={tShell("dashboard")}
-              active={isRoot}
-              onClick={onNavigateDashboard}
-            />
-            <NavItem
-              icon={BarChart3}
-              label={tShell("organizationCenter")}
-              active={isOrgs}
-              onClick={onNavigateOrganizations}
-            />
-            <NavItem
-              icon={Wallet}
-              label={tShell("budgets")}
-              active={isBudgets}
-              onClick={() => onNavigateBudgets ? onNavigateBudgets() : router.push(routes.budgets)}
-            />
-            <NavItem
-              icon={ArrowLeftRight}
-              label={tShell("transactions")}
-              active={isTransactions}
-              onClick={() => onNavigateTransactions ? onNavigateTransactions() : router.push(routes.transactions)}
-            />
-            <NavItem
-              icon={Repeat}
-              label={tShell("recurring")}
-              active={isRecurring}
-              onClick={() => {
-                router.push(routes.financeRecurring);
-                onNavigateAdmin?.();
-              }}
-            />
+            {/* Org switcher (ADR-0005): everything below belongs to the selected org. */}
+            {organizations.length > 1 ? (
+              <label className="mb-2 block px-1">
+                <span className="sr-only">{tShell("workspace")}</span>
+                <select
+                  value={selectedOrgId ?? ""}
+                  onChange={(e) => onSelectOrganization(e.target.value)}
+                  className="h-9 w-full truncate rounded-xl border border-border bg-card px-2.5 text-sm font-medium text-foreground"
+                >
+                  {organizations.map((o) => (
+                    <option key={o.id} value={o.id}>{o.name}</option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
+            <NavItem icon={Home} label={tShell("home")} active={isRoot} onClick={onNavigateDashboard} />
             {notificationsOn ? (
               <NavItem
                 icon={Bell}
                 label={tShell("notifications")}
                 active={isNotifications}
                 badge={unread.data?.total}
-                onClick={() => router.push(routes.notifications)}
+                onClick={() => go(routes.notifications)}
               />
             ) : null}
+
+            <NavGroup label={tModules("names.finance")}>
+              <NavItem icon={PieChart} label={tShell("financeOverview")} active={isFinance} onClick={() => go(routes.finance)} />
+              <NavItem
+                icon={Wallet}
+                label={tShell("budgets")}
+                active={isBudgets}
+                onClick={() => onNavigateBudgets ? onNavigateBudgets() : router.push(routes.budgets)}
+              />
+              <NavItem
+                icon={ArrowLeftRight}
+                label={tShell("transactions")}
+                active={isTransactions}
+                onClick={() => onNavigateTransactions ? onNavigateTransactions() : router.push(routes.transactions)}
+              />
+              <NavItem icon={Repeat} label={tShell("recurring")} active={isRecurring} onClick={() => go(routes.financeRecurring)} />
+            </NavGroup>
+
+            {upcomingModules.length > 0 ? (
+              <NavGroup label={tShell("modulesGroup")}>
+                {upcomingModules.map((m) => (
+                  <NavItem
+                    key={m}
+                    icon={MODULE_META[m].icon}
+                    label={tModules(`names.${m}`)}
+                    soon
+                    onClick={() => go(routes.settingsModules)}
+                  />
+                ))}
+              </NavGroup>
+            ) : null}
+
+            <NavGroup label={tShell("workspace")}>
+              <NavItem
+                icon={BarChart3}
+                label={tShell("organizationCenter")}
+                active={isOrgs}
+                onClick={onNavigateOrganizations}
+              />
+              <NavItem
+                icon={LayoutDashboard}
+                label={tModules("title")}
+                active={pathname === routes.settingsModules}
+                onClick={() => go(routes.settingsModules)}
+              />
+            </NavGroup>
           </>
         )}
       </nav>

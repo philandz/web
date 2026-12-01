@@ -8,6 +8,7 @@ import { BannerStrip } from "@/components/notification/banner-strip";
 import { PendingInvitations } from "@/components/tenant/pending-invitations";
 import { NotificationBell } from "@/components/notification/notification-bell";
 import { Feature } from "@/components/ui/feature";
+import { MobileTabBar } from "@/components/layout/mobile-tab-bar";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
 import { UserMenuContent } from "@/components/layout/user-menu-content";
 import { UserAvatar } from "@/components/ui/user-avatar";
@@ -136,6 +137,8 @@ export function AppShell({ userType, profileName, profileAvatar, pageTitle, chil
           </Feature>
         ) : null}
       </header>
+
+      {userType !== "super_admin" ? <MobileTabBar onOpenMenu={() => setMobileSidebarOpen(true)} /> : null}
 
       {/* Mobile: sidebar drawer (all user types) */}
       {mobileSidebarOpen ? (
