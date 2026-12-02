@@ -40,7 +40,10 @@
     "soon": "Sắp có",
     "more": "Thêm",
     "dates": "Ngày quan trọng",
-    "tasks": "Công việc"
+    "tasks": "Công việc",
+    "calendar": "Lịch",
+    "review": "Tổng kết",
+    "tools": "Công cụ"
   },
   "dashboard": {
     "title": "Bảng điều khiển",
@@ -351,5 +354,30 @@
     "todayTasks": "Việc hôm nay",
     "todayTasksEmpty": "Không có việc nào đến hạn hôm nay.",
     "allTasks": "Tất cả việc"
+  },
+  "review": {
+    "title": "Tổng kết",
+    "subtitle": "Nhìn lại tuần hoặc tháng: tiền, việc đã xong, ngày sắp tới.",
+    "week": "Tuần",
+    "month": "Tháng",
+    "previous": "Kỳ trước",
+    "next": "Kỳ sau",
+    "money": "Tiền",
+    "noBudgets": "Không gian này chưa có sổ thu chi.",
+    "loading": "Đang tải…",
+    "expense": "Chi",
+    "income": "Thu",
+    "net": "Chênh lệch",
+    "vsPrevious": "{pct} so với kỳ trước",
+    "entries": "{count} giao dịch",
+    "topExpenses": "Khoản chi lớn nhất",
+    "planVsActual": "Kế hoạch so với thực tế (theo kỳ của từng ngân sách)",
+    "tasksDone": "{count} việc đã xong",
+    "overdue": "{count} việc đang quá hạn",
+    "noTasksDone": "Chưa có việc nào xong trong kỳ.",
+    "doneCap": "Chỉ tính 100 việc xong gần nhất.",
+    "upcomingDates": "Ngày quan trọng 30 ngày tới",
+    "noUpcoming": "Không có ngày quan trọng nào sắp tới.",
+    "focusSoon": "Phút tập trung và thói quen sẽ có ở đây khi tiện ích Tập trung ra mắt."
   }
 }

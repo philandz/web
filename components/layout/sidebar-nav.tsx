@@ -13,10 +13,14 @@ import {
   Wallet,
   ArrowLeftRight,
   Bell,
+  CalendarDays,
   CalendarHeart,
+  ClipboardCheck,
   ListTodo,
+  Wrench,
   Repeat,
 } from "lucide-react";
+import { PaletteTrigger } from "@/components/layout/user-command-palette";
 import { MODULE_META } from "@/lib/modules";
 import { MODULE_ORDER, SHIPPED_MODULES, useVisibleModules } from "@/modules/workspace/hooks";
 import { useUnreadCountQuery } from "@/modules/notification/hooks";
@@ -215,6 +219,7 @@ export function SidebarNav({
                 </select>
               </label>
             ) : null}
+            <PaletteTrigger />
             <NavItem icon={Home} label={tShell("home")} active={isRoot} onClick={onNavigateDashboard} />
             {notificationsOn ? (
               <NavItem
@@ -246,6 +251,12 @@ export function SidebarNav({
             {visibleModules.has("planner") ? (
               <NavGroup label={tModules("names.planner")}>
                 <NavItem
+                  icon={CalendarDays}
+                  label={tShell("calendar")}
+                  active={pathname === routes.calendar}
+                  onClick={() => go(routes.calendar)}
+                />
+                <NavItem
                   icon={ListTodo}
                   label={tShell("tasks")}
                   active={pathname === routes.tasks}
@@ -257,6 +268,27 @@ export function SidebarNav({
                   active={pathname === routes.dates}
                   onClick={() => go(routes.dates)}
                 />
+              </NavGroup>
+            ) : null}
+
+            {visibleModules.has("review") || visibleModules.has("tools") ? (
+              <NavGroup label={tShell("more")}>
+                {visibleModules.has("review") ? (
+                  <NavItem
+                    icon={ClipboardCheck}
+                    label={tShell("review")}
+                    active={pathname === routes.review}
+                    onClick={() => go(routes.review)}
+                  />
+                ) : null}
+                {visibleModules.has("tools") ? (
+                  <NavItem
+                    icon={Wrench}
+                    label={tShell("tools")}
+                    active={pathname.startsWith(routes.tools)}
+                    onClick={() => go(routes.tools)}
+                  />
+                ) : null}
               </NavGroup>
             ) : null}
 

@@ -40,7 +40,10 @@
     "soon": "Soon",
     "more": "More",
     "dates": "Important dates",
-    "tasks": "Tasks"
+    "tasks": "Tasks",
+    "calendar": "Calendar",
+    "review": "Review",
+    "tools": "Tools"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -351,5 +354,30 @@
     "todayTasks": "Today's tasks",
     "todayTasksEmpty": "Nothing due today.",
     "allTasks": "All tasks"
+  },
+  "review": {
+    "title": "Review",
+    "subtitle": "Look back at a week or a month: money, tasks done, dates coming up.",
+    "week": "Week",
+    "month": "Month",
+    "previous": "Previous",
+    "next": "Next",
+    "money": "Money",
+    "noBudgets": "This workspace has no ledgers yet.",
+    "loading": "Loading…",
+    "expense": "Spent",
+    "income": "Income",
+    "net": "Net",
+    "vsPrevious": "{pct} vs previous",
+    "entries": "{count, plural, one {# transaction} other {# transactions}}",
+    "topExpenses": "Biggest expenses",
+    "planVsActual": "Plan vs actual (each budget's own period)",
+    "tasksDone": "{count, plural, one {# task done} other {# tasks done}}",
+    "overdue": "{count, plural, one {# task overdue} other {# tasks overdue}}",
+    "noTasksDone": "No tasks done in this period.",
+    "doneCap": "Counts the last 100 tasks done only.",
+    "upcomingDates": "Important dates, next 30 days",
+    "noUpcoming": "No important dates coming up.",
+    "focusSoon": "Focus minutes and habits will show here once the Focus module ships."
   }
 }

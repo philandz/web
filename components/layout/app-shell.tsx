@@ -9,6 +9,7 @@ import { PendingInvitations } from "@/components/tenant/pending-invitations";
 import { NotificationBell } from "@/components/notification/notification-bell";
 import { Feature } from "@/components/ui/feature";
 import { MobileTabBar } from "@/components/layout/mobile-tab-bar";
+import { PaletteTrigger, UserCommandPalette } from "@/components/layout/user-command-palette";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
 import { UserMenuContent } from "@/components/layout/user-menu-content";
 import { UserAvatar } from "@/components/ui/user-avatar";
@@ -131,6 +132,7 @@ export function AppShell({ userType, profileName, profileAvatar, pageTitle, chil
             )}
           </div>
         </button>
+        {userType !== "super_admin" ? <PaletteTrigger compact /> : null}
         {userType !== "super_admin" ? (
           <Feature flag="notifications">
             <NotificationBell />
@@ -139,6 +141,7 @@ export function AppShell({ userType, profileName, profileAvatar, pageTitle, chil
       </header>
 
       {userType !== "super_admin" ? <MobileTabBar onOpenMenu={() => setMobileSidebarOpen(true)} /> : null}
+      {userType !== "super_admin" ? <UserCommandPalette /> : null}
 
       {/* Mobile: sidebar drawer (all user types) */}
       {mobileSidebarOpen ? (
