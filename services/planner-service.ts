@@ -130,3 +130,114 @@ export const plannerService = {
   deleteContact: (id: string) =>
     apiClient.request<{ deleted: boolean }>(`${BASE}/contacts/${encodeURIComponent(id)}`, { method: "DELETE" }),
 };
+
+// ---------------------------------------------------------------------------
+// Tasks and projects (Life OS M3)
+// ---------------------------------------------------------------------------
+
+export type TaskView = "inbox" | "today" | "upcoming" | "project" | "done" | "all" | "date";
+
+export interface Task {
+  id: string;
+  org_id: string;
+  project_id: string;
+  parent_id: string;
+  title: string;
+  note: string;
+  status: "open" | "done";
+  priority: 0 | 1 | 2 | 3;
+  due_date: string;
+  due_time: string;
+  tz: string;
+  repeat: string;
+  estimate_minutes: number;
+  date_id: string;
+  budget_id: string;
+  assignee_user_id: string;
+  remind_days_before: number[];
+  sort_order: number;
+  completed_at: number;
+  completed_by: string;
+  created_by: string;
+  created_at: number;
+  updated_at: number;
+  subtask_count: number;
+  subtask_done: number;
+}
+
+export interface TaskInput {
+  title: string;
+  note?: string;
+  project_id?: string;
+  parent_id?: string;
+  priority?: number;
+  due_date?: string;
+  due_time?: string;
+  repeat?: string;
+  estimate_minutes?: number;
+  date_id?: string;
+  budget_id?: string;
+  assignee_user_id?: string;
+  remind_days_before?: number[];
+}
+
+export interface Project {
+  id: string;
+  org_id: string;
+  name: string;
+  color: string;
+  note: string;
+  budget_id: string;
+  archived: boolean;
+  open_count: number;
+  done_count: number;
+  created_by: string;
+  created_at: number;
+  updated_at: number;
+}
+
+export interface ProjectInput {
+  name: string;
+  color?: string;
+  note?: string;
+  budget_id?: string;
+  archived?: boolean;
+}
+
+export interface TaskQuery {
+  view?: TaskView;
+  projectId?: string;
+  parentId?: string;
+  dateId?: string;
+}
+
+export const taskService = {
+  async list(orgId: string, q: TaskQuery): Promise<Task[]> {
+    const qs = new URLSearchParams();
+    if (q.view) qs.set("view", q.view);
+    if (q.projectId) qs.set("project_id", q.projectId);
+    if (q.parentId) qs.set("parent_id", q.parentId);
+    if (q.dateId) qs.set("date_id", q.dateId);
+    const res = await apiClient.get<{ tasks?: Task[] }>(`${org(orgId)}/tasks?${qs}`);
+    return res.tasks ?? [];
+  },
+  create: (orgId: string, input: TaskInput) => apiClient.post<Task>(`${org(orgId)}/tasks`, input),
+  update: (id: string, input: TaskInput) => apiClient.put<Task>(`${BASE}/tasks/${encodeURIComponent(id)}`, input),
+  complete: (id: string, done: boolean) =>
+    apiClient.post<{ task?: Task; next?: Task | null }>(`${BASE}/tasks/${encodeURIComponent(id)}/complete`, { done }),
+  remove: (id: string) =>
+    apiClient.request<{ deleted: boolean }>(`${BASE}/tasks/${encodeURIComponent(id)}`, { method: "DELETE" }),
+  reorder: (orgId: string, taskIds: string[]) =>
+    apiClient.post<{ updated: number }>(`${org(orgId)}/tasks/reorder`, { task_ids: taskIds }),
+  async listProjects(orgId: string, includeArchived = false): Promise<Project[]> {
+    const res = await apiClient.get<{ projects?: Project[] }>(
+      `${org(orgId)}/projects${includeArchived ? "?include_archived=true" : ""}`,
+    );
+    return res.projects ?? [];
+  },
+  createProject: (orgId: string, input: ProjectInput) => apiClient.post<Project>(`${org(orgId)}/projects`, input),
+  updateProject: (id: string, input: ProjectInput) =>
+    apiClient.put<Project>(`${BASE}/projects/${encodeURIComponent(id)}`, input),
+  removeProject: (id: string) =>
+    apiClient.request<{ deleted: boolean }>(`${BASE}/projects/${encodeURIComponent(id)}`, { method: "DELETE" }),
+};

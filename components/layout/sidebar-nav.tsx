@@ -14,6 +14,7 @@ import {
   ArrowLeftRight,
   Bell,
   CalendarHeart,
+  ListTodo,
   Repeat,
 } from "lucide-react";
 import { MODULE_META } from "@/lib/modules";
@@ -244,6 +245,12 @@ export function SidebarNav({
 
             {visibleModules.has("planner") ? (
               <NavGroup label={tModules("names.planner")}>
+                <NavItem
+                  icon={ListTodo}
+                  label={tShell("tasks")}
+                  active={pathname === routes.tasks}
+                  onClick={() => go(routes.tasks)}
+                />
                 <NavItem
                   icon={CalendarHeart}
                   label={tShell("dates")}

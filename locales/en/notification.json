@@ -38,7 +38,7 @@
     },
     "reminder": {
       "label": "Reminders",
-      "hint": "Debt payments due and upcoming important dates."
+      "hint": "Debt payments, important dates and tasks coming due."
     },
     "alert": {
       "label": "Alerts",
@@ -100,6 +100,10 @@
     "planner_date_upcoming": {
       "title": "{days, plural, =0 {Today: {title}} =1 {Tomorrow: {title}} other {In # days: {title}}}",
       "body": "On {date}"
+    },
+    "planner_task_due": {
+      "title": "{days, plural, =0 {Due today: {title}} =1 {Due tomorrow: {title}} other {Due in # days: {title}}}",
+      "body": "Due {date} {time}"
     }
   },
   "admin": {

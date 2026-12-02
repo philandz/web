@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftRight, CalendarHeart, Home, Menu, PieChart, Repeat } from "lucide-react";
+import { ArrowLeftRight, Home, ListTodo, Menu, PieChart, Repeat } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { routes } from "@/constants/routes";
@@ -20,7 +20,7 @@ export function MobileTabBar({ onOpenMenu }: { onOpenMenu: () => void }) {
     { href: routes.finance, icon: PieChart, label: t("financeOverview"), active: pathname === routes.finance || pathname.startsWith(routes.budgets) },
     { href: routes.transactions, icon: ArrowLeftRight, label: t("transactions"), active: pathname === routes.transactions },
     planner
-      ? { href: routes.dates, icon: CalendarHeart, label: t("dates"), active: pathname === routes.dates }
+      ? { href: routes.tasks, icon: ListTodo, label: t("tasks"), active: pathname === routes.tasks }
       : { href: routes.financeRecurring, icon: Repeat, label: t("recurring"), active: pathname === routes.financeRecurring },
   ];
 

@@ -114,6 +114,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     if (pathname === routes.finance) return tShell("financeOverview");
     if (pathname.startsWith(routes.financeRecurring)) return tShell("recurring");
     if (pathname.startsWith(routes.dates)) return tShell("dates");
+    if (pathname.startsWith(routes.tasks)) return tShell("tasks");
     if (pathname.startsWith(routes.budgets)) return tShell("budgets");
     if (pathname.startsWith(routes.transactions)) return tShell("transactions");
     if (pathname.startsWith(routes.organization)) return tShell("organizationCenter");

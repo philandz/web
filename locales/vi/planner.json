@@ -94,5 +94,117 @@
       "lunarYearNeeded": "Ngày âm chỉ diễn ra một lần cần có năm.",
       "lunarNotExist": "Ngày âm này không có trong năm đã chọn (kiểm tra tháng nhuận hoặc ngày 30)."
     }
+  },
+  "tasks": {
+    "title": "Công việc",
+    "subtitle": "Việc cần làm của không gian này: hôm nay, sắp tới, theo dự án.",
+    "views": {
+      "today": "Hôm nay",
+      "upcoming": "Sắp tới",
+      "inbox": "Hộp thư",
+      "done": "Đã xong"
+    },
+    "projects": "Dự án",
+    "newProject": "Dự án mới",
+    "noProjects": "Chưa có dự án.",
+    "quickAddPlaceholder": "Thêm việc… (Enter để lưu)",
+    "quickAdd": "Thêm",
+    "due": {
+      "none": "Không hạn",
+      "today": "Hôm nay",
+      "tomorrow": "Ngày mai",
+      "nextWeek": "Tuần sau",
+      "yesterday": "Hôm qua",
+      "overdue": "Quá {days} ngày",
+      "inDays": "{days} ngày nữa"
+    },
+    "empty": {
+      "today": "Không có việc nào cho hôm nay. 🎉",
+      "upcoming": "Chưa có việc nào sắp tới.",
+      "inbox": "Hộp thư trống. Việc không hạn, không dự án sẽ nằm ở đây.",
+      "project": "Dự án chưa có việc nào.",
+      "done": "Chưa có việc nào xong."
+    },
+    "loading": "Đang tải…",
+    "loadError": "Không tải được danh sách việc.",
+    "moduleOffTitle": "Tiện ích Lịch & công việc đang tắt",
+    "moduleOffBody": "Chủ sở hữu hoặc quản trị viên có thể bật trong Cài đặt › Tiện ích.",
+    "moduleOffAction": "Mở Tiện ích",
+    "subtasks": "{done}/{count}",
+    "repeats": "Lặp lại",
+    "reminders": "Có nhắc",
+    "menu": {
+      "edit": "Sửa",
+      "moveUp": "Lên trên",
+      "moveDown": "Xuống dưới",
+      "delete": "Xoá",
+      "reopen": "Mở lại"
+    },
+    "deleteTitle": "Xoá “{title}”?",
+    "deleteBody": "Việc này và các việc con sẽ bị xoá cho mọi người trong không gian.",
+    "deleted": "Đã xoá.",
+    "deleteError": "Không xoá được.",
+    "completed": "Đã xong “{title}”.",
+    "nextOpened": "Đã mở lần tiếp theo: {date}.",
+    "completeError": "Không cập nhật được.",
+    "priority": {
+      "0": "Không",
+      "1": "Thấp",
+      "2": "Vừa",
+      "3": "Cao"
+    },
+    "form": {
+      "createTitle": "Thêm việc",
+      "editTitle": "Sửa việc",
+      "title": "Việc cần làm",
+      "note": "Ghi chú",
+      "project": "Dự án",
+      "noProject": "Hộp thư (không dự án)",
+      "priority": "Ưu tiên",
+      "dueDate": "Hạn",
+      "dueTime": "Giờ",
+      "repeat": "Lặp lại",
+      "repeatNone": "Không lặp",
+      "repeatEvery": "Mỗi",
+      "repeatFreq": {
+        "FREQ=DAILY": "Hằng ngày",
+        "FREQ=WEEKLY": "Hằng tuần",
+        "FREQ=MONTHLY": "Hằng tháng",
+        "FREQ=YEARLY": "Hằng năm"
+      },
+      "repeatHint": "Xong việc thì lần tiếp theo tự mở, tính từ hạn đầu tiên.",
+      "estimate": "Ước lượng (phút)",
+      "reminders": "Nhắc",
+      "reminderSameDay": "Đúng hạn",
+      "reminderDays": "Trước {days} ngày",
+      "subtasks": "Việc con",
+      "addSubtask": "Thêm việc con…",
+      "subtasksAfterSave": "Lưu việc trước rồi thêm việc con.",
+      "forDate": "Chuẩn bị cho: {title}",
+      "cancel": "Huỷ",
+      "save": "Lưu",
+      "saved": "Đã lưu.",
+      "saveError": "Không lưu được.",
+      "errors": {
+        "title": "Nhập tên việc.",
+        "needsDue": "Giờ, lặp lại và nhắc cần có hạn.",
+        "estimate": "Ước lượng là số phút từ 0 đến 10000."
+      }
+    },
+    "project": {
+      "createTitle": "Dự án mới",
+      "editTitle": "Sửa dự án",
+      "name": "Tên dự án",
+      "color": "Màu",
+      "note": "Ghi chú",
+      "archived": "Lưu trữ (ẩn khỏi danh sách)",
+      "edit": "Sửa dự án",
+      "delete": "Xoá dự án",
+      "deleteTitle": "Xoá dự án “{name}”?",
+      "deleteBody": "Các việc của dự án sẽ chuyển về Hộp thư."
+    },
+    "prepTask": "Thêm việc chuẩn bị",
+    "prepTitle": "Chuẩn bị: {title}",
+    "linkedTasks": "{count} việc chuẩn bị"
   }
 }

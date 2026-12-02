@@ -73,7 +73,7 @@
     "previewSolar": "Solar: {date}",
     "previewNext": "Next: {date}",
     "reminders": "Remind me",
-    "reminderDays": "{days} days before",
+    "reminderDays": "{days, plural, one {# day before} other {# days before}}",
     "reminderSameDay": "On the day",
     "remindersHint": "Sent as notifications to the person in charge (you, by default).",
     "contact": "Person",
@@ -94,5 +94,117 @@
       "lunarYearNeeded": "A one-off lunar date needs its year.",
       "lunarNotExist": "That lunar day does not exist in that year (check the leap month or day 30)."
     }
+  },
+  "tasks": {
+    "title": "Tasks",
+    "subtitle": "What this workspace needs to get done: today, upcoming, by project.",
+    "views": {
+      "today": "Today",
+      "upcoming": "Upcoming",
+      "inbox": "Inbox",
+      "done": "Done"
+    },
+    "projects": "Projects",
+    "newProject": "New project",
+    "noProjects": "No projects yet.",
+    "quickAddPlaceholder": "Add a task… (Enter to save)",
+    "quickAdd": "Add",
+    "due": {
+      "none": "No date",
+      "today": "Today",
+      "tomorrow": "Tomorrow",
+      "nextWeek": "Next week",
+      "yesterday": "Yesterday",
+      "overdue": "{days, plural, one {# day late} other {# days late}}",
+      "inDays": "{days, plural, one {In # day} other {In # days}}"
+    },
+    "empty": {
+      "today": "Nothing for today. 🎉",
+      "upcoming": "Nothing coming up.",
+      "inbox": "Inbox is empty. Tasks without a date or project land here.",
+      "project": "No tasks in this project yet.",
+      "done": "Nothing done yet."
+    },
+    "loading": "Loading…",
+    "loadError": "Could not load the tasks.",
+    "moduleOffTitle": "The Planner module is off",
+    "moduleOffBody": "An owner or admin can turn it on in Settings › Modules.",
+    "moduleOffAction": "Open Modules",
+    "subtasks": "{done}/{count}",
+    "repeats": "Repeats",
+    "reminders": "Reminder set",
+    "menu": {
+      "edit": "Edit",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "delete": "Delete",
+      "reopen": "Reopen"
+    },
+    "deleteTitle": "Delete “{title}”?",
+    "deleteBody": "The task and its subtasks are removed for everyone in the workspace.",
+    "deleted": "Deleted.",
+    "deleteError": "Could not delete.",
+    "completed": "Done: “{title}”.",
+    "nextOpened": "Next one opened for {date}.",
+    "completeError": "Could not update.",
+    "priority": {
+      "0": "None",
+      "1": "Low",
+      "2": "Medium",
+      "3": "High"
+    },
+    "form": {
+      "createTitle": "Add task",
+      "editTitle": "Edit task",
+      "title": "Task",
+      "note": "Note",
+      "project": "Project",
+      "noProject": "Inbox (no project)",
+      "priority": "Priority",
+      "dueDate": "Due",
+      "dueTime": "Time",
+      "repeat": "Repeat",
+      "repeatNone": "Doesn't repeat",
+      "repeatEvery": "Every",
+      "repeatFreq": {
+        "FREQ=DAILY": "Daily",
+        "FREQ=WEEKLY": "Weekly",
+        "FREQ=MONTHLY": "Monthly",
+        "FREQ=YEARLY": "Yearly"
+      },
+      "repeatHint": "When it is done the next one opens, counted from the first due date.",
+      "estimate": "Estimate (minutes)",
+      "reminders": "Remind",
+      "reminderSameDay": "On the day",
+      "reminderDays": "{days, plural, one {# day before} other {# days before}}",
+      "subtasks": "Subtasks",
+      "addSubtask": "Add a subtask…",
+      "subtasksAfterSave": "Save the task first, then add subtasks.",
+      "forDate": "Preparing for: {title}",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "Saved.",
+      "saveError": "Could not save.",
+      "errors": {
+        "title": "Enter a task name.",
+        "needsDue": "Time, repeat and reminders need a due date.",
+        "estimate": "Estimate is a number of minutes, 0 to 10000."
+      }
+    },
+    "project": {
+      "createTitle": "New project",
+      "editTitle": "Edit project",
+      "name": "Project name",
+      "color": "Colour",
+      "note": "Note",
+      "archived": "Archived (hidden from the list)",
+      "edit": "Edit project",
+      "delete": "Delete project",
+      "deleteTitle": "Delete the project “{name}”?",
+      "deleteBody": "Its tasks move to the Inbox."
+    },
+    "prepTask": "Add a preparation task",
+    "prepTitle": "Prepare: {title}",
+    "linkedTasks": "{count, plural, one {# preparation task} other {# preparation tasks}}"
   }
 }
