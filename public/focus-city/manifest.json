@@ -1,5 +1,822 @@
 {
   "version": 1,
   "lotPx": 128,
-  "assets": {}
+  "assets": {
+    "apartment": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "apartment-a.webp",
+          "width": 128,
+          "height": 135
+        },
+        "b": {
+          "file": "apartment-b.webp",
+          "width": 128,
+          "height": 135
+        },
+        "c": {
+          "file": "apartment-c.webp",
+          "width": 128,
+          "height": 135
+        }
+      }
+    },
+    "big_tree": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "big_tree-a.webp",
+          "width": 128,
+          "height": 129
+        },
+        "b": {
+          "file": "big_tree-b.webp",
+          "width": 128,
+          "height": 129
+        },
+        "c": {
+          "file": "big_tree-c.webp",
+          "width": 128,
+          "height": 129
+        }
+      }
+    },
+    "bookshop": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "bookshop-a.webp",
+          "width": 128,
+          "height": 130
+        },
+        "b": {
+          "file": "bookshop-b.webp",
+          "width": 128,
+          "height": 130
+        },
+        "c": {
+          "file": "bookshop-c.webp",
+          "width": 128,
+          "height": 130
+        }
+      }
+    },
+    "bookstall": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "bookstall-a.webp",
+          "width": 128,
+          "height": 130
+        },
+        "b": {
+          "file": "bookstall-b.webp",
+          "width": 128,
+          "height": 130
+        },
+        "c": {
+          "file": "bookstall-c.webp",
+          "width": 128,
+          "height": 130
+        }
+      }
+    },
+    "botanical_garden": {
+      "w": 2,
+      "d": 2,
+      "variants": {
+        "a": {
+          "file": "botanical_garden-a.webp",
+          "width": 256,
+          "height": 236
+        },
+        "b": {
+          "file": "botanical_garden-b.webp",
+          "width": 256,
+          "height": 236
+        },
+        "c": {
+          "file": "botanical_garden-c.webp",
+          "width": 256,
+          "height": 236
+        }
+      }
+    },
+    "cafe": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "cafe-a.webp",
+          "width": 128,
+          "height": 129
+        },
+        "b": {
+          "file": "cafe-b.webp",
+          "width": 128,
+          "height": 129
+        },
+        "c": {
+          "file": "cafe-c.webp",
+          "width": 128,
+          "height": 129
+        }
+      }
+    },
+    "cinema": {
+      "w": 2,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "cinema-a.webp",
+          "width": 192,
+          "height": 213
+        },
+        "b": {
+          "file": "cinema-b.webp",
+          "width": 192,
+          "height": 213
+        },
+        "c": {
+          "file": "cinema-c.webp",
+          "width": 192,
+          "height": 213
+        }
+      }
+    },
+    "clinic": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "clinic-a.webp",
+          "width": 128,
+          "height": 64
+        },
+        "b": {
+          "file": "clinic-b.webp",
+          "width": 128,
+          "height": 64
+        },
+        "c": {
+          "file": "clinic-c.webp",
+          "width": 128,
+          "height": 64
+        }
+      }
+    },
+    "condo": {
+      "w": 2,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "condo-a.webp",
+          "width": 192,
+          "height": 256
+        },
+        "b": {
+          "file": "condo-b.webp",
+          "width": 192,
+          "height": 256
+        },
+        "c": {
+          "file": "condo-c.webp",
+          "width": 192,
+          "height": 256
+        }
+      }
+    },
+    "flower_garden": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "flower_garden-a.webp",
+          "width": 128,
+          "height": 119
+        },
+        "b": {
+          "file": "flower_garden-b.webp",
+          "width": 128,
+          "height": 119
+        },
+        "c": {
+          "file": "flower_garden-c.webp",
+          "width": 128,
+          "height": 119
+        }
+      }
+    },
+    "food_cart": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "food_cart-a.webp",
+          "width": 128,
+          "height": 131
+        },
+        "b": {
+          "file": "food_cart-b.webp",
+          "width": 128,
+          "height": 131
+        },
+        "c": {
+          "file": "food_cart-c.webp",
+          "width": 128,
+          "height": 131
+        }
+      }
+    },
+    "ground-grass": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "default": {
+          "file": "ground-grass.webp",
+          "width": 128,
+          "height": 64
+        }
+      }
+    },
+    "health_center": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "health_center-a.webp",
+          "width": 128,
+          "height": 130
+        },
+        "b": {
+          "file": "health_center-b.webp",
+          "width": 128,
+          "height": 130
+        },
+        "c": {
+          "file": "health_center-c.webp",
+          "width": 128,
+          "height": 130
+        }
+      }
+    },
+    "hospital": {
+      "w": 2,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "hospital-a.webp",
+          "width": 192,
+          "height": 256
+        },
+        "b": {
+          "file": "hospital-b.webp",
+          "width": 192,
+          "height": 256
+        },
+        "c": {
+          "file": "hospital-c.webp",
+          "width": 192,
+          "height": 256
+        }
+      }
+    },
+    "hut": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "hut-a.webp",
+          "width": 128,
+          "height": 138
+        },
+        "b": {
+          "file": "hut-b.webp",
+          "width": 128,
+          "height": 138
+        },
+        "c": {
+          "file": "hut-c.webp",
+          "width": 128,
+          "height": 138
+        }
+      }
+    },
+    "kindergarten": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "kindergarten-a.webp",
+          "width": 128,
+          "height": 64
+        },
+        "b": {
+          "file": "kindergarten-b.webp",
+          "width": 128,
+          "height": 64
+        },
+        "c": {
+          "file": "kindergarten-c.webp",
+          "width": 128,
+          "height": 64
+        }
+      }
+    },
+    "lake_park": {
+      "w": 2,
+      "d": 2,
+      "variants": {
+        "a": {
+          "file": "lake_park-a.webp",
+          "width": 256,
+          "height": 128
+        },
+        "b": {
+          "file": "lake_park-b.webp",
+          "width": 256,
+          "height": 128
+        },
+        "c": {
+          "file": "lake_park-c.webp",
+          "width": 256,
+          "height": 128
+        }
+      }
+    },
+    "library": {
+      "w": 2,
+      "d": 2,
+      "variants": {
+        "a": {
+          "file": "library-a.webp",
+          "width": 256,
+          "height": 128
+        },
+        "b": {
+          "file": "library-b.webp",
+          "width": 256,
+          "height": 128
+        },
+        "c": {
+          "file": "library-c.webp",
+          "width": 256,
+          "height": 128
+        }
+      }
+    },
+    "market": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "market-a.webp",
+          "width": 128,
+          "height": 114
+        },
+        "b": {
+          "file": "market-b.webp",
+          "width": 128,
+          "height": 114
+        },
+        "c": {
+          "file": "market-c.webp",
+          "width": 128,
+          "height": 114
+        }
+      }
+    },
+    "medical_center": {
+      "w": 2,
+      "d": 2,
+      "variants": {
+        "a": {
+          "file": "medical_center-a.webp",
+          "width": 256,
+          "height": 281
+        },
+        "b": {
+          "file": "medical_center-b.webp",
+          "width": 256,
+          "height": 281
+        },
+        "c": {
+          "file": "medical_center-c.webp",
+          "width": 256,
+          "height": 281
+        }
+      }
+    },
+    "park": {
+      "w": 2,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "park-a.webp",
+          "width": 192,
+          "height": 227
+        },
+        "b": {
+          "file": "park-b.webp",
+          "width": 192,
+          "height": 227
+        },
+        "c": {
+          "file": "park-c.webp",
+          "width": 192,
+          "height": 227
+        }
+      }
+    },
+    "pharmacy": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "pharmacy-a.webp",
+          "width": 128,
+          "height": 130
+        },
+        "b": {
+          "file": "pharmacy-b.webp",
+          "width": 128,
+          "height": 130
+        },
+        "c": {
+          "file": "pharmacy-c.webp",
+          "width": 128,
+          "height": 130
+        }
+      }
+    },
+    "pond": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "pond-a.webp",
+          "width": 128,
+          "height": 64
+        },
+        "b": {
+          "file": "pond-b.webp",
+          "width": 128,
+          "height": 64
+        },
+        "c": {
+          "file": "pond-c.webp",
+          "width": 128,
+          "height": 64
+        }
+      }
+    },
+    "research_institute": {
+      "w": 2,
+      "d": 2,
+      "variants": {
+        "a": {
+          "file": "research_institute-a.webp",
+          "width": 256,
+          "height": 129
+        },
+        "b": {
+          "file": "research_institute-b.webp",
+          "width": 256,
+          "height": 129
+        },
+        "c": {
+          "file": "research_institute-c.webp",
+          "width": 256,
+          "height": 129
+        }
+      }
+    },
+    "road-cross": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "default": {
+          "file": "road-cross.webp",
+          "width": 128,
+          "height": 64
+        }
+      }
+    },
+    "road-ew": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "default": {
+          "file": "road-ew.webp",
+          "width": 128,
+          "height": 64
+        }
+      }
+    },
+    "road-ns": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "default": {
+          "file": "road-ns.webp",
+          "width": 128,
+          "height": 64
+        }
+      }
+    },
+    "ruin": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "ruin-a.webp",
+          "width": 128,
+          "height": 119
+        },
+        "b": {
+          "file": "ruin-b.webp",
+          "width": 128,
+          "height": 100
+        }
+      }
+    },
+    "school": {
+      "w": 2,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "school-a.webp",
+          "width": 192,
+          "height": 256
+        },
+        "b": {
+          "file": "school-b.webp",
+          "width": 192,
+          "height": 256
+        },
+        "c": {
+          "file": "school-c.webp",
+          "width": 192,
+          "height": 256
+        }
+      }
+    },
+    "site-1x1": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "1": {
+          "file": "site-1x1-1.webp",
+          "width": 128,
+          "height": 87
+        },
+        "2": {
+          "file": "site-1x1-2.webp",
+          "width": 128,
+          "height": 120
+        },
+        "3": {
+          "file": "site-1x1-3.webp",
+          "width": 128,
+          "height": 130
+        }
+      }
+    },
+    "site-2x1": {
+      "w": 2,
+      "d": 1,
+      "variants": {
+        "1": {
+          "file": "site-2x1-1.webp",
+          "width": 192,
+          "height": 180
+        },
+        "2": {
+          "file": "site-2x1-2.webp",
+          "width": 192,
+          "height": 256
+        },
+        "3": {
+          "file": "site-2x1-3.webp",
+          "width": 192,
+          "height": 256
+        }
+      }
+    },
+    "site-2x2": {
+      "w": 2,
+      "d": 2,
+      "variants": {
+        "1": {
+          "file": "site-2x2-1.webp",
+          "width": 256,
+          "height": 238
+        },
+        "2": {
+          "file": "site-2x2-2.webp",
+          "width": 256,
+          "height": 128
+        },
+        "3": {
+          "file": "site-2x2-3.webp",
+          "width": 256,
+          "height": 262
+        }
+      }
+    },
+    "skyscraper": {
+      "w": 2,
+      "d": 2,
+      "variants": {
+        "a": {
+          "file": "skyscraper-a.webp",
+          "width": 256,
+          "height": 281
+        },
+        "b": {
+          "file": "skyscraper-b.webp",
+          "width": 256,
+          "height": 281
+        },
+        "c": {
+          "file": "skyscraper-c.webp",
+          "width": 256,
+          "height": 281
+        }
+      }
+    },
+    "sprout-1x1": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "1": {
+          "file": "sprout-1x1-1.webp",
+          "width": 128,
+          "height": 75
+        },
+        "2": {
+          "file": "sprout-1x1-2.webp",
+          "width": 128,
+          "height": 112
+        },
+        "3": {
+          "file": "sprout-1x1-3.webp",
+          "width": 128,
+          "height": 116
+        }
+      }
+    },
+    "sprout-2x1": {
+      "w": 2,
+      "d": 1,
+      "variants": {
+        "1": {
+          "file": "sprout-2x1-1.webp",
+          "width": 192,
+          "height": 135
+        },
+        "2": {
+          "file": "sprout-2x1-2.webp",
+          "width": 192,
+          "height": 210
+        },
+        "3": {
+          "file": "sprout-2x1-3.webp",
+          "width": 192,
+          "height": 206
+        }
+      }
+    },
+    "sprout-2x2": {
+      "w": 2,
+      "d": 2,
+      "variants": {
+        "1": {
+          "file": "sprout-2x2-1.webp",
+          "width": 256,
+          "height": 193
+        },
+        "2": {
+          "file": "sprout-2x2-2.webp",
+          "width": 256,
+          "height": 219
+        },
+        "3": {
+          "file": "sprout-2x2-3.webp",
+          "width": 256,
+          "height": 235
+        }
+      }
+    },
+    "stadium": {
+      "w": 2,
+      "d": 2,
+      "variants": {
+        "a": {
+          "file": "stadium-a.webp",
+          "width": 256,
+          "height": 211
+        },
+        "b": {
+          "file": "stadium-b.webp",
+          "width": 256,
+          "height": 211
+        },
+        "c": {
+          "file": "stadium-c.webp",
+          "width": 256,
+          "height": 211
+        }
+      }
+    },
+    "theatre": {
+      "w": 2,
+      "d": 2,
+      "variants": {
+        "a": {
+          "file": "theatre-a.webp",
+          "width": 256,
+          "height": 128
+        },
+        "b": {
+          "file": "theatre-b.webp",
+          "width": 256,
+          "height": 128
+        },
+        "c": {
+          "file": "theatre-c.webp",
+          "width": 256,
+          "height": 128
+        }
+      }
+    },
+    "tower": {
+      "w": 2,
+      "d": 2,
+      "variants": {
+        "a": {
+          "file": "tower-a.webp",
+          "width": 256,
+          "height": 280
+        },
+        "b": {
+          "file": "tower-b.webp",
+          "width": 256,
+          "height": 280
+        },
+        "c": {
+          "file": "tower-c.webp",
+          "width": 256,
+          "height": 280
+        }
+      }
+    },
+    "townhouse": {
+      "w": 1,
+      "d": 1,
+      "variants": {
+        "a": {
+          "file": "townhouse-a.webp",
+          "width": 128,
+          "height": 140
+        },
+        "b": {
+          "file": "townhouse-b.webp",
+          "width": 128,
+          "height": 140
+        },
+        "c": {
+          "file": "townhouse-c.webp",
+          "width": 128,
+          "height": 140
+        }
+      }
+    },
+    "university": {
+      "w": 2,
+      "d": 2,
+      "variants": {
+        "a": {
+          "file": "university-a.webp",
+          "width": 256,
+          "height": 128
+        },
+        "b": {
+          "file": "university-b.webp",
+          "width": 256,
+          "height": 128
+        },
+        "c": {
+          "file": "university-c.webp",
+          "width": 256,
+          "height": 128
+        }
+      }
+    }
+  }
 }
