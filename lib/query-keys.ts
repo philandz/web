@@ -124,4 +124,7 @@ export const plannerKeys = {
   contacts: (orgId: string) => [...plannerKeys.all, "contacts", orgId] as const,
   tasks: (orgId: string, q: Record<string, string | undefined>) => [...plannerKeys.all, "tasks", orgId, q] as const,
   projects: (orgId: string, archived: boolean) => [...plannerKeys.all, "projects", orgId, archived] as const,
+  calendars: (orgId: string) => [...plannerKeys.all, "calendars", orgId] as const,
+  agenda: (orgId: string, from: string, to: string) => [...plannerKeys.all, "agenda", orgId, from, to] as const,
+  icsTokens: (orgId: string) => [...plannerKeys.all, "ics-tokens", orgId] as const,
 };

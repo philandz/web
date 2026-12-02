@@ -206,5 +206,104 @@
     "prepTask": "Thêm việc chuẩn bị",
     "prepTitle": "Chuẩn bị: {title}",
     "linkedTasks": "{count} việc chuẩn bị"
+  },
+  "calendar": {
+    "title": "Lịch",
+    "subtitle": "Sự kiện, việc có hạn, ngày quan trọng và các khoản tài chính đến hạn.",
+    "views": {
+      "dayGridMonth": "Tháng",
+      "timeGridWeek": "Tuần",
+      "timeGridDay": "Ngày",
+      "listMonth": "Danh sách"
+    },
+    "today": "Hôm nay",
+    "add": "Thêm sự kiện",
+    "sync": "Đồng bộ",
+    "layers": "Hiển thị",
+    "calendars": "Lịch",
+    "layer": {
+      "event": "Sự kiện",
+      "task": "Công việc",
+      "date": "Ngày quan trọng",
+      "finance": "Tài chính"
+    },
+    "newCalendar": "Lịch mới",
+    "allDay": "Cả ngày",
+    "loading": "Đang tải…",
+    "loadError": "Không tải được lịch.",
+    "moduleOffTitle": "Tiện ích Lịch & công việc đang tắt",
+    "moduleOffBody": "Chủ sở hữu hoặc quản trị viên có thể bật trong Cài đặt › Tiện ích.",
+    "moduleOffAction": "Mở Tiện ích",
+    "moved": "Đã dời.",
+    "moveError": "Không dời được.",
+    "financeReadOnly": "Khoản tài chính chỉ xem; mở ngân sách để sửa.",
+    "scope": {
+      "title": "Áp dụng cho",
+      "this": "Chỉ lần này",
+      "following": "Lần này và các lần sau",
+      "all": "Tất cả các lần",
+      "cancel": "Huỷ"
+    },
+    "event": {
+      "createTitle": "Thêm sự kiện",
+      "editTitle": "Sửa sự kiện",
+      "title": "Tên sự kiện",
+      "calendar": "Lịch",
+      "allDay": "Cả ngày",
+      "start": "Bắt đầu",
+      "end": "Kết thúc",
+      "repeat": "Lặp lại",
+      "repeatNone": "Không lặp",
+      "repeatEvery": "Mỗi",
+      "repeatUntil": "Đến ngày (không bắt buộc)",
+      "location": "Địa điểm",
+      "note": "Ghi chú",
+      "delete": "Xoá",
+      "cancel": "Huỷ",
+      "save": "Lưu",
+      "saved": "Đã lưu.",
+      "saveError": "Không lưu được.",
+      "deleted": "Đã xoá.",
+      "deleteError": "Không xoá được.",
+      "occurrenceHint": "Đây là một lần của sự kiện lặp lại.",
+      "repeatFreq": {
+        "FREQ=DAILY": "Hằng ngày",
+        "FREQ=WEEKLY": "Hằng tuần",
+        "FREQ=MONTHLY": "Hằng tháng",
+        "FREQ=YEARLY": "Hằng năm"
+      },
+      "errors": {
+        "title": "Nhập tên sự kiện.",
+        "start": "Chọn ngày bắt đầu.",
+        "end": "Kết thúc phải sau bắt đầu."
+      }
+    },
+    "calendarForm": {
+      "createTitle": "Lịch mới",
+      "editTitle": "Sửa lịch",
+      "name": "Tên lịch",
+      "color": "Màu",
+      "delete": "Xoá lịch",
+      "deleteBody": "Sự kiện của lịch này sẽ chuyển sang lịch mặc định.",
+      "defaultHint": "Lịch mặc định không xoá được."
+    },
+    "ics": {
+      "title": "Đồng bộ với Google / Apple Calendar",
+      "body": "Tạo một đường link bí mật rồi thêm vào ứng dụng lịch (Google Calendar: Thêm lịch › Từ URL; iPhone: Cài đặt › Lịch › Tài khoản › Thêm lịch đã đăng ký). Lịch chỉ xem, cập nhật vài giờ một lần.",
+      "warning": "Ai có link đều xem được lịch của không gian này. Thu hồi link khi không dùng nữa.",
+      "label": "Tên link (VD: iPhone)",
+      "create": "Tạo link",
+      "copy": "Sao chép",
+      "copied": "Đã sao chép.",
+      "newLink": "Link mới (chỉ hiện một lần):",
+      "links": "Link đang dùng",
+      "none": "Chưa có link nào.",
+      "lastUsed": "Dùng lần cuối {date}",
+      "neverUsed": "Chưa dùng",
+      "revoke": "Thu hồi",
+      "revoked": "Đã thu hồi.",
+      "error": "Không thực hiện được.",
+      "close": "Đóng"
+    }
   }
 }

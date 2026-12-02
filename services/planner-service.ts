@@ -212,6 +212,7 @@ export interface TaskQuery {
 }
 
 export const taskService = {
+  get: (id: string) => apiClient.get<Task>(`${BASE}/tasks/${encodeURIComponent(id)}`),
   async list(orgId: string, q: TaskQuery): Promise<Task[]> {
     const qs = new URLSearchParams();
     if (q.view) qs.set("view", q.view);
@@ -241,3 +242,124 @@ export const taskService = {
   removeProject: (id: string) =>
     apiClient.request<{ deleted: boolean }>(`${BASE}/projects/${encodeURIComponent(id)}`, { method: "DELETE" }),
 };
+
+// ---------------------------------------------------------------------------
+// Calendar (Life OS M4)
+// ---------------------------------------------------------------------------
+
+export interface Calendar {
+  id: string;
+  org_id: string;
+  name: string;
+  color: string;
+  is_default: boolean;
+  created_by: string;
+  created_at: number;
+  updated_at: number;
+}
+
+export interface CalendarEvent {
+  id: string;
+  org_id: string;
+  calendar_id: string;
+  title: string;
+  note: string;
+  location: string;
+  all_day: boolean;
+  start_date: string;
+  end_date: string;
+  start_time: string;
+  end_time: string;
+  tz: string;
+  repeat: string;
+  repeat_until: string;
+  created_by: string;
+  created_at: number;
+  updated_at: number;
+}
+
+export interface EventInput {
+  calendar_id?: string;
+  title: string;
+  note?: string;
+  location?: string;
+  all_day: boolean;
+  start_date: string;
+  end_date?: string;
+  start_time?: string;
+  end_time?: string;
+  repeat?: string;
+  repeat_until?: string;
+}
+
+export type EventScope = "all" | "this" | "following";
+
+export interface AgendaItem {
+  kind: "event" | "task" | "date";
+  id: string;
+  occurrence_date: string;
+  title: string;
+  calendar_id: string;
+  color: string;
+  all_day: boolean;
+  start_date: string;
+  end_date: string;
+  start_time: string;
+  end_time: string;
+  repeating: boolean;
+  done: boolean;
+  date_kind: string;
+  location: string;
+  is_exception: boolean;
+}
+
+export interface IcsToken {
+  id: string;
+  org_id: string;
+  label: string;
+  created_at: number;
+  last_used_at: number;
+}
+
+export const calendarService = {
+  async listCalendars(orgId: string): Promise<Calendar[]> {
+    const res = await apiClient.get<{ calendars?: Calendar[] }>(`${org(orgId)}/calendars`);
+    return res.calendars ?? [];
+  },
+  createCalendar: (orgId: string, input: { name: string; color: string }) =>
+    apiClient.post<Calendar>(`${org(orgId)}/calendars`, input),
+  updateCalendar: (id: string, input: { name: string; color: string }) =>
+    apiClient.put<Calendar>(`${BASE}/calendars/${encodeURIComponent(id)}`, input),
+  deleteCalendar: (id: string) =>
+    apiClient.request<{ deleted: boolean }>(`${BASE}/calendars/${encodeURIComponent(id)}`, { method: "DELETE" }),
+  getEvent: (id: string) => apiClient.get<CalendarEvent>(`${BASE}/events/${encodeURIComponent(id)}`),
+  createEvent: (orgId: string, input: EventInput) => apiClient.post<CalendarEvent>(`${org(orgId)}/events`, input),
+  updateEvent: (id: string, input: EventInput, scope: EventScope = "all", occurrenceDate = "") =>
+    apiClient.put<CalendarEvent>(`${BASE}/events/${encodeURIComponent(id)}`, {
+      event: input,
+      scope,
+      occurrence_date: occurrenceDate,
+    }),
+  deleteEvent: (id: string, scope: EventScope = "all", occurrenceDate = "") =>
+    apiClient.request<{ deleted: boolean }>(
+      `${BASE}/events/${encodeURIComponent(id)}?scope=${scope}&occurrence_date=${occurrenceDate}`,
+      { method: "DELETE" },
+    ),
+  async agenda(orgId: string, from: string, to: string): Promise<AgendaItem[]> {
+    const res = await apiClient.get<{ items?: AgendaItem[] }>(`${org(orgId)}/agenda?from=${from}&to=${to}`);
+    return res.items ?? [];
+  },
+  async listIcsTokens(orgId: string): Promise<IcsToken[]> {
+    const res = await apiClient.get<{ tokens?: IcsToken[] }>(`${org(orgId)}/ics-tokens`);
+    return res.tokens ?? [];
+  },
+  createIcsToken: (orgId: string, label: string) =>
+    apiClient.post<{ info?: IcsToken; token: string }>(`${org(orgId)}/ics-tokens`, { label }),
+  revokeIcsToken: (id: string) =>
+    apiClient.request<{ revoked: boolean }>(`${BASE}/ics-tokens/${encodeURIComponent(id)}`, { method: "DELETE" }),
+};
+
+/** Absolute feed URL for calendar apps (they call the gateway directly, without a login). */
+export function icsFeedUrl(token: string, apiBase: string): string {
+  return `${apiBase.replace(/\/$/, "")}${BASE}/ics/${token}.ics`;
+}

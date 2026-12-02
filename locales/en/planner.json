@@ -206,5 +206,104 @@
     "prepTask": "Add a preparation task",
     "prepTitle": "Prepare: {title}",
     "linkedTasks": "{count, plural, one {# preparation task} other {# preparation tasks}}"
+  },
+  "calendar": {
+    "title": "Calendar",
+    "subtitle": "Events, tasks with a due date, important dates and money coming due.",
+    "views": {
+      "dayGridMonth": "Month",
+      "timeGridWeek": "Week",
+      "timeGridDay": "Day",
+      "listMonth": "List"
+    },
+    "today": "Today",
+    "add": "Add event",
+    "sync": "Sync",
+    "layers": "Show",
+    "calendars": "Calendars",
+    "layer": {
+      "event": "Events",
+      "task": "Tasks",
+      "date": "Important dates",
+      "finance": "Finance"
+    },
+    "newCalendar": "New calendar",
+    "allDay": "All day",
+    "loading": "Loading…",
+    "loadError": "Could not load the calendar.",
+    "moduleOffTitle": "The Planner module is off",
+    "moduleOffBody": "An owner or admin can turn it on in Settings › Modules.",
+    "moduleOffAction": "Open Modules",
+    "moved": "Moved.",
+    "moveError": "Could not move it.",
+    "financeReadOnly": "Finance items are read-only; open the budget to change them.",
+    "scope": {
+      "title": "Apply to",
+      "this": "This occurrence",
+      "following": "This and following",
+      "all": "All occurrences",
+      "cancel": "Cancel"
+    },
+    "event": {
+      "createTitle": "Add event",
+      "editTitle": "Edit event",
+      "title": "Event name",
+      "calendar": "Calendar",
+      "allDay": "All day",
+      "start": "Start",
+      "end": "End",
+      "repeat": "Repeat",
+      "repeatNone": "Doesn't repeat",
+      "repeatEvery": "Every",
+      "repeatUntil": "Until (optional)",
+      "location": "Location",
+      "note": "Note",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "Saved.",
+      "saveError": "Could not save.",
+      "deleted": "Deleted.",
+      "deleteError": "Could not delete.",
+      "occurrenceHint": "This is one occurrence of a repeating event.",
+      "repeatFreq": {
+        "FREQ=DAILY": "Daily",
+        "FREQ=WEEKLY": "Weekly",
+        "FREQ=MONTHLY": "Monthly",
+        "FREQ=YEARLY": "Yearly"
+      },
+      "errors": {
+        "title": "Enter an event name.",
+        "start": "Pick a start date.",
+        "end": "The end must be after the start."
+      }
+    },
+    "calendarForm": {
+      "createTitle": "New calendar",
+      "editTitle": "Edit calendar",
+      "name": "Calendar name",
+      "color": "Colour",
+      "delete": "Delete calendar",
+      "deleteBody": "Its events move to the default calendar.",
+      "defaultHint": "The default calendar cannot be deleted."
+    },
+    "ics": {
+      "title": "Sync with Google / Apple Calendar",
+      "body": "Create a secret link and add it to your calendar app (Google Calendar: Add calendar › From URL; iPhone: Settings › Calendar › Accounts › Add subscribed calendar). It is read-only and refreshes every few hours.",
+      "warning": "Anyone with the link can see this workspace's calendar. Revoke links you no longer use.",
+      "label": "Link name (e.g. iPhone)",
+      "create": "Create link",
+      "copy": "Copy",
+      "copied": "Copied.",
+      "newLink": "New link (shown once):",
+      "links": "Active links",
+      "none": "No links yet.",
+      "lastUsed": "Last used {date}",
+      "neverUsed": "Never used",
+      "revoke": "Revoke",
+      "revoked": "Revoked.",
+      "error": "Something went wrong.",
+      "close": "Close"
+    }
   }
 }

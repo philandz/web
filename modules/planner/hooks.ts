@@ -2,8 +2,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { plannerKeys } from "@/lib/query-keys";
 import {
+  calendarService,
   plannerService,
   taskService,
+  type EventInput,
+  type EventScope,
   type ContactInput,
   type ImportantDateInput,
   type ProjectInput,
@@ -128,4 +131,91 @@ export function useSaveProjectMutation(orgId: string) {
 export function useDeleteProjectMutation() {
   const invalidate = useInvalidatePlanner();
   return useMutation({ mutationFn: (id: string) => taskService.removeProject(id), onSuccess: invalidate });
+}
+
+// -- calendar (M4) ---------------------------------------------------------------------------
+
+export function useCalendarsQuery(orgId: string | null, enabled = true) {
+  return useQuery({
+    queryKey: plannerKeys.calendars(orgId ?? ""),
+    queryFn: () => calendarService.listCalendars(orgId!),
+    enabled: Boolean(orgId) && enabled,
+  });
+}
+
+export function useAgendaQuery(orgId: string | null, from: string, to: string, enabled = true) {
+  return useQuery({
+    queryKey: plannerKeys.agenda(orgId ?? "", from, to),
+    queryFn: () => calendarService.agenda(orgId!, from, to),
+    enabled: Boolean(orgId) && Boolean(from) && Boolean(to) && enabled,
+    placeholderData: (prev) => prev,
+  });
+}
+
+export function useSaveEventMutation(orgId: string) {
+  const invalidate = useInvalidatePlanner();
+  return useMutation({
+    mutationFn: ({
+      id,
+      input,
+      scope,
+      occurrenceDate,
+    }: {
+      id?: string;
+      input: EventInput;
+      scope?: EventScope;
+      occurrenceDate?: string;
+    }) =>
+      id
+        ? calendarService.updateEvent(id, input, scope ?? "all", occurrenceDate ?? "")
+        : calendarService.createEvent(orgId, input),
+    onSuccess: invalidate,
+  });
+}
+
+export function useDeleteEventMutation() {
+  const invalidate = useInvalidatePlanner();
+  return useMutation({
+    mutationFn: ({ id, scope, occurrenceDate }: { id: string; scope?: EventScope; occurrenceDate?: string }) =>
+      calendarService.deleteEvent(id, scope ?? "all", occurrenceDate ?? ""),
+    onSuccess: invalidate,
+  });
+}
+
+export function useSaveCalendarMutation(orgId: string) {
+  const invalidate = useInvalidatePlanner();
+  return useMutation({
+    mutationFn: ({ id, input }: { id?: string; input: { name: string; color: string } }) =>
+      id ? calendarService.updateCalendar(id, input) : calendarService.createCalendar(orgId, input),
+    onSuccess: invalidate,
+  });
+}
+
+export function useDeleteCalendarMutation() {
+  const invalidate = useInvalidatePlanner();
+  return useMutation({ mutationFn: (id: string) => calendarService.deleteCalendar(id), onSuccess: invalidate });
+}
+
+export function useIcsTokensQuery(orgId: string | null, enabled = true) {
+  return useQuery({
+    queryKey: plannerKeys.icsTokens(orgId ?? ""),
+    queryFn: () => calendarService.listIcsTokens(orgId!),
+    enabled: Boolean(orgId) && enabled,
+  });
+}
+
+export function useCreateIcsTokenMutation(orgId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (label: string) => calendarService.createIcsToken(orgId, label),
+    onSuccess: () => qc.invalidateQueries({ queryKey: plannerKeys.icsTokens(orgId) }),
+  });
+}
+
+export function useRevokeIcsTokenMutation(orgId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => calendarService.revokeIcsToken(id),
+    onSuccess: () => qc.invalidateQueries({ queryKey: plannerKeys.icsTokens(orgId) }),
+  });
 }

@@ -289,3 +289,41 @@ html[data-module-colors="off"] {
   --module-tools: var(--primary);
   --module-review: var(--primary);
 }
+
+/* FullCalendar on the app theme (Life OS M4). */
+.philandz-calendar {
+  --fc-border-color: hsl(var(--border));
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: hsl(var(--muted));
+  --fc-list-event-hover-bg-color: hsl(var(--muted));
+  --fc-today-bg-color: hsl(var(--primary) / 0.08);
+  --fc-now-indicator-color: hsl(var(--destructive));
+  --fc-event-bg-color: hsl(var(--module-planner));
+  --fc-event-border-color: hsl(var(--module-planner));
+  --fc-highlight-color: hsl(var(--primary) / 0.15);
+  font-size: 0.8125rem;
+  color: hsl(var(--foreground));
+}
+.philandz-calendar .fc-col-header-cell-cushion,
+.philandz-calendar .fc-daygrid-day-number {
+  color: hsl(var(--foreground));
+  text-decoration: none;
+}
+.philandz-calendar .fc-daygrid-day-top {
+  flex-direction: row;
+  padding: 0 4px;
+}
+.philandz-calendar .fc-daygrid-day-number {
+  width: 100%;
+}
+.philandz-calendar .fc-event {
+  border-radius: 6px;
+  padding: 0 2px;
+}
+.philandz-calendar .cal-done .fc-event-title {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+.philandz-calendar .fc-list-day-cushion {
+  background: hsl(var(--muted));
+}
