@@ -14,6 +14,7 @@ vi.mock("@/modules/planner/hooks", () => ({
   useContactsQuery: () => ({ data: [{ id: "c1", name: "Bà nội", relation: "Bà" }] }),
   useCreateContactMutation: () => ({ mutate: vi.fn(), isPending: false }),
 }));
+vi.mock("@/components/notes/related-notes", () => ({ RelatedNotes: () => null }));
 vi.mock("@/components/state/toast-provider", () => ({ useToast: () => ({ success: vi.fn(), error: vi.fn() }) }));
 
 function ui() {

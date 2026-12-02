@@ -7,6 +7,7 @@ import { Plus } from "lucide-react";
 import { useToast } from "@/components/state/toast-provider";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
+import { RelatedNotes } from "@/components/notes/related-notes";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -297,6 +298,8 @@ export function TaskDialog({
               )}
             </div>
           ) : null}
+
+          {task?.id ? <RelatedNotes orgId={orgId} kind="task" refId={task.id} title={task.title} /> : null}
 
           {error ? <p className="text-sm text-destructive">{tf(`errors.${error}`)}</p> : null}
 

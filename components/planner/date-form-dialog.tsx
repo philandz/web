@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useToast } from "@/components/state/toast-provider";
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "@/components/ui/date-picker";
+import { RelatedNotes } from "@/components/notes/related-notes";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -343,6 +344,7 @@ export function DateFormDialog({
 
           {error ? <p className="text-sm text-destructive">{t(`errors.${error}`)}</p> : null}
 
+          {date?.id ? <RelatedNotes orgId={orgId} kind="date" refId={date.id} title={date.title} /> : null}
           <DialogFooter>
             <Button type="button" variant="outline" onClick={onClose}>
               {t("cancel")}

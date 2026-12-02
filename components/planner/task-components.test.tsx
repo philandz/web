@@ -17,6 +17,7 @@ vi.mock("@/modules/planner/hooks", () => ({
   useProjectsQuery: () => ({ data: [{ id: "p1", name: "Sửa nhà", color: "" }] }),
   useTasksQuery: () => ({ data: [] }),
 }));
+vi.mock("@/components/notes/related-notes", () => ({ RelatedNotes: () => null }));
 vi.mock("@/components/state/toast-provider", () => ({ useToast: () => ({ success: vi.fn(), error: vi.fn() }) }));
 
 const wrap = (ui: React.ReactNode) =>
