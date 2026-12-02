@@ -387,6 +387,7 @@
     "focusNone": "No focus sessions in this period.",
     "habitsTitle": "Your habits",
     "habitsNone": "You have no habits yet.",
-    "habitRate": "{percent}% of days"
+    "habitRate": "{percent}% of days",
+    "cityTitle": "Built in this period"
   }
 }

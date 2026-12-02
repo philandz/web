@@ -4,6 +4,7 @@ import { useQueries } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { Repeat2, Timer } from "lucide-react";
 
+import { CityCard } from "@/components/focus/city/city-card";
 import { habitIcon } from "@/components/focus/habit-icons";
 import { useAuthStore } from "@/lib/auth-store";
 import { todayYmd } from "@/lib/date/calendar";
@@ -89,6 +90,9 @@ export function ReviewFocus({ orgId, from, to }: { orgId: string; from: string; 
           </ul>
         )}
       </section>
+      <div className="lg:col-span-2">
+        <CityCard orgId={orgId} from={from} to={end >= from ? end : from} title={t("cityTitle")} />
+      </div>
     </div>
   );
 }

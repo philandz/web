@@ -387,6 +387,7 @@
     "focusNone": "Chưa có phiên tập trung nào trong kỳ này.",
     "habitsTitle": "Thói quen của bạn",
     "habitsNone": "Bạn chưa có thói quen nào.",
-    "habitRate": "{percent}% số ngày"
+    "habitRate": "{percent}% số ngày",
+    "cityTitle": "Công trình trong kỳ"
   }
 }

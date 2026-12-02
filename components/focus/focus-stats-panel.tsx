@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Coffee, Flame, ListChecks, Sofa, Target, Timer } from "lucide-react";
 
+import { CityCard } from "@/components/focus/city/city-card";
 import { addDays, todayYmd } from "@/lib/date/calendar";
 import { formatMinutes } from "@/lib/focus/timer";
 import { cn } from "@/lib/utils";
@@ -28,6 +29,7 @@ export function FocusStatsPanel({ orgId }: { orgId: string }) {
 
   return (
     <div className="space-y-5">
+      <CityCard orgId={orgId} />
       <section className="surface-panel grid grid-cols-3 gap-3 rounded-2xl p-5">
         <Stat icon={<Timer className="h-4 w-4" />} label={t("today")} value={fm(todayMin)} />
         <Stat icon={<Target className="h-4 w-4" />} label={t("week")} value={fm(stats?.total_minutes ?? 0)} />
