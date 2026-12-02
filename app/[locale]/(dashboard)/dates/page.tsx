@@ -3,10 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Bell, CalendarHeart, MoreHorizontal, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { Bell, CalendarHeart, ListPlus, MoreHorizontal, Pencil, Plus, Search, Trash2 } from "lucide-react";
 
 import { PageHeader } from "@/components/layout/page-header";
 import { DateFormDialog } from "@/components/planner/date-form-dialog";
+import { TaskDialog } from "@/components/planner/task-dialog";
 import { EmptyState } from "@/components/state/empty-state";
 import { useToast } from "@/components/state/toast-provider";
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Input } from "@/components/ui/input";
 import { routes } from "@/constants/routes";
 import { useRouter } from "@/i18n/navigation";
-import { formatDmy } from "@/lib/date/calendar";
+import { addDays, formatDmy, todayYmd } from "@/lib/date/calendar";
 import { formatLunar } from "@/lib/lunar";
 import { bucketOf, KIND_ICON, monthKey, type Bucket } from "@/lib/planner/dates";
 import { cn } from "@/lib/utils";
@@ -45,6 +46,8 @@ export default function DatesPage() {
   const [editing, setEditing] = useState<ImportantDate | null>(null);
   const [creating, setCreating] = useState(false);
   const [deleting, setDeleting] = useState<ImportantDate | null>(null);
+  const [preparing, setPreparing] = useState<ImportantDate | null>(null);
+  const tTasks = useTranslations("planner.tasks");
   const focus = searchParams.get("focus");
 
   useEffect(() => {
@@ -97,6 +100,7 @@ export default function DatesPage() {
       highlighted={d.id === focus}
       onEdit={() => setEditing(d)}
       onDelete={() => setDeleting(d)}
+      onPrepare={() => setPreparing(d)}
     />
   );
 
@@ -183,6 +187,25 @@ export default function DatesPage() {
           setEditing(null);
         }}
       />
+      <TaskDialog
+        open={Boolean(preparing)}
+        orgId={orgId}
+        dateTitle={preparing?.title}
+        defaults={
+          preparing
+            ? {
+                title: tTasks("prepTitle", { title: preparing.title }),
+                dateId: preparing.id,
+                // Three days ahead of the next occurrence, never in the past.
+                dueDate: preparing.next
+                  ? [addDays(preparing.next.date, -3), todayYmd()].sort().reverse()[0]
+                  : "",
+                reminders: preparing.next ? [0] : [],
+              }
+            : undefined
+        }
+        onClose={() => setPreparing(null)}
+      />
       <ConfirmDialog
         open={Boolean(deleting)}
         onOpenChange={(v) => !v && setDeleting(null)}
@@ -211,12 +234,15 @@ function DateCard({
   highlighted,
   onEdit,
   onDelete,
+  onPrepare,
 }: {
   date: ImportantDate;
   highlighted: boolean;
   onEdit: () => void;
   onDelete: () => void;
+  onPrepare: () => void;
 }) {
+  const tTasks = useTranslations("planner.tasks");
   const t = useTranslations("planner.dates");
   const Icon = KIND_ICON[d.kind] ?? KIND_ICON.other;
   const next = d.next;
@@ -290,6 +316,10 @@ function DateCard({
           <DropdownMenuItem onClick={onEdit}>
             <Pencil className="mr-2 h-4 w-4" />
             {t("edit")}
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={onPrepare}>
+            <ListPlus className="mr-2 h-4 w-4" />
+            {tTasks("prepTask")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={onDelete} className="text-destructive">
             <Trash2 className="mr-2 h-4 w-4" />

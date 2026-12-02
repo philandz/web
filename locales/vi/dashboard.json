@@ -39,7 +39,8 @@
     "modulesGroup": "Tiện ích",
     "soon": "Sắp có",
     "more": "Thêm",
-    "dates": "Ngày quan trọng"
+    "dates": "Ngày quan trọng",
+    "tasks": "Công việc"
   },
   "dashboard": {
     "title": "Bảng điều khiển",
@@ -346,6 +347,9 @@
     "financeEmptyBody": "Tạo ngân sách đầu tiên để theo dõi thu chi của không gian này.",
     "financeEmptyAction": "Tạo ngân sách",
     "comingSoonTitle": "Tiện ích sắp ra mắt",
-    "years": "Tròn {years} năm"
+    "years": "Tròn {years} năm",
+    "todayTasks": "Việc hôm nay",
+    "todayTasksEmpty": "Không có việc nào đến hạn hôm nay.",
+    "allTasks": "Tất cả việc"
   }
 }

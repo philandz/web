@@ -39,7 +39,8 @@
     "modulesGroup": "Modules",
     "soon": "Soon",
     "more": "More",
-    "dates": "Important dates"
+    "dates": "Important dates",
+    "tasks": "Tasks"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -346,6 +347,9 @@
     "financeEmptyBody": "Create the first budget to track this workspace’s money.",
     "financeEmptyAction": "Create budget",
     "comingSoonTitle": "Coming soon",
-    "years": "{years} years"
+    "years": "{years} years",
+    "todayTasks": "Today's tasks",
+    "todayTasksEmpty": "Nothing due today.",
+    "allTasks": "All tasks"
   }
 }
