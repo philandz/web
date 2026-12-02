@@ -1,0 +1,205 @@
+{
+  "loading": "Loading…",
+  "moduleOffTitle": "The Focus & habits module is off",
+  "moduleOffBody": "An owner or admin can turn it on in Settings › Modules.",
+  "moduleOffAction": "Open Modules",
+  "pomodoro": {
+    "title": "Pomodoro",
+    "subtitle": "Focus one session at a time, with short breaks in between. The timer runs on the server: reloading or switching devices keeps it right.",
+    "modeLabel": "Session type",
+    "kinds": {
+      "focus": "Focus",
+      "short_break": "Short break",
+      "long_break": "Long break"
+    },
+    "paused": "Paused",
+    "running": "Running",
+    "ready": "Ready · {minutes} min",
+    "cycle": "{done} of {total} sessions before a long break",
+    "doneToday": "{count, plural, one {# session} other {# sessions}} today",
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "finishEarly": "Done early",
+    "endBreak": "End break",
+    "cancel": "Discard this session",
+    "spaceHint": "Space: start / pause",
+    "otherOrg": "This session runs in another workspace. You can still control it from here.",
+    "workingOn": "Working on:",
+    "pickTask": "Pick a task",
+    "noTask": "— No task —",
+    "labelPlaceholder": "What will you work on? (optional)",
+    "breakTip": {
+      "short_break": "Stand up, drink some water, look far away.",
+      "long_break": "Take a real break: walk, snack, rest your eyes."
+    },
+    "skipBreak": "Skip, keep focusing",
+    "startError": "Couldn't start the session. Another one may be running.",
+    "endFocusTitle": "Focus session done 🎉",
+    "endFocusBody": "Time for a short break.",
+    "endBreakTitle": "Break is over",
+    "endBreakBody": "Ready for the next session?",
+    "openTimer": "Open Pomodoro",
+    "settings": {
+      "title": "Pomodoro settings",
+      "presets": {
+        "classic": "Classic {focus}/{shortBreak}",
+        "deep": "Deep {focus}/{shortBreak}",
+        "short": "Short {focus}/{shortBreak}"
+      },
+      "focus": "Focus",
+      "shortBreak": "Short break",
+      "longBreak": "Long break",
+      "minutesHint": "In minutes.",
+      "longEvery": "Long break after every … focus sessions",
+      "autoStartBreaks": "Start breaks automatically",
+      "autoStartFocus": "Start focus automatically after a break",
+      "sound": "Chime when time is up",
+      "notifyOn": "System notifications are on.",
+      "notifyBlocked": "The browser blocks notifications for this site.",
+      "notifyAsk": "Get notified when time is up, even in another tab.",
+      "notifyAllow": "Allow",
+      "cancel": "Cancel",
+      "save": "Save"
+    }
+  },
+  "stats": {
+    "today": "Today",
+    "week": "7 days",
+    "streak": "Streak",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "h": "h",
+    "m": "min",
+    "last7": "Last 7 days",
+    "topTasks": "Time went to",
+    "untitled": "(untitled)",
+    "todaySessions": "Today's sessions",
+    "noSessions": "No sessions yet today.",
+    "status": {
+      "running": "running",
+      "paused": "paused",
+      "done": "done",
+      "cancelled": "discarded"
+    }
+  },
+  "habits": {
+    "title": "Habits",
+    "subtitle": "Track small things every day. Rest days never break a streak.",
+    "summary": "{done} of {total} habits done today",
+    "add": "Add habit",
+    "mine": "Mine",
+    "all": "Everyone",
+    "showArchived": "Show archived",
+    "loading": "Loading…",
+    "emptyTitle": "No habits yet",
+    "emptyBody": "Start tiny: drink water, read 10 minutes, take a walk.",
+    "checkinError": "Couldn't save. Please try again.",
+    "deleteTitle": "Delete habit?",
+    "deleteBody": "“{name}” and its whole history will be deleted.",
+    "delete": "Delete",
+    "deleteError": "Couldn't delete.",
+    "history": "History",
+    "bestStreak": "Best streak: {count}",
+    "streakDays": "{count, plural, one {# day} other {# days}}",
+    "streakWeeks": "{count, plural, one {# week} other {# weeks}}",
+    "restToday": "rest day",
+    "undoToday": "Unmark today",
+    "doneToday": "Mark done today",
+    "less": "Less",
+    "more": "More",
+    "minShort": "min",
+    "actions": "Actions",
+    "edit": "Edit",
+    "goalDone": "Goal met ✓",
+    "thisWeek": "This week {value}/{target}",
+    "todayProgress": "Today {value}/{target}",
+    "last7": "Last 7 days",
+    "goal": {
+      "times": "times",
+      "check_day": "Every day",
+      "check_week": "{target} times / week",
+      "count_day": "{target} {unit} / day",
+      "count_week": "{target} {unit} / week",
+      "duration_day": "{target} min / day",
+      "duration_week": "{target} min / week"
+    },
+    "form": {
+      "createTitle": "New habit",
+      "editTitle": "Edit habit",
+      "templates": {
+        "water": {
+          "name": "Drink water",
+          "unit": "glasses"
+        },
+        "read": {
+          "name": "Read",
+          "unit": ""
+        },
+        "gym": {
+          "name": "Gym",
+          "unit": ""
+        },
+        "walk": {
+          "name": "Walk",
+          "unit": "steps"
+        },
+        "sleep": {
+          "name": "In bed by 11 pm",
+          "unit": ""
+        },
+        "journal": {
+          "name": "Journal",
+          "unit": ""
+        }
+      },
+      "name": "Name",
+      "kind": "Track as",
+      "kinds": {
+        "check": "Yes/no",
+        "count": "Count",
+        "duration": "Time"
+      },
+      "period": "Goal per",
+      "periods": {
+        "day": "Day",
+        "week": "Week"
+      },
+      "timesPerWeek": "Days per week",
+      "target": "Goal",
+      "unit": "Unit",
+      "unitPlaceholder": "glasses, pages, steps…",
+      "minutes": "minutes",
+      "restDays": "Rest days",
+      "restHint": "Tap to strike out days you skip: streaks ignore them.",
+      "look": "Colour & icon",
+      "archived": "Archived (hidden from the list)",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "Habit saved",
+      "saveError": "Couldn't save the habit."
+    },
+    "historyDialog": {
+      "current": "Current streak",
+      "best": "Best",
+      "rate30": "Last 30 days",
+      "loading": "Loading…",
+      "tapHint": "Tap a day to change it (up to a year back).",
+      "readOnly": "Only its creator and admins can change it.",
+      "valueOn": "Value on {date}",
+      "save": "Save",
+      "clear": "Clear this day",
+      "saveError": "Couldn't save."
+    }
+  },
+  "home": {
+    "title": "Focus & habits",
+    "allHabits": "Habits",
+    "focusedToday": "Focused today",
+    "startFocus": "Start focusing",
+    "habitsLeft": "{count} of {total} habits left today",
+    "habitsAllDone": "All habits done today 🎉",
+    "noHabits": "You have no habits yet.",
+    "addHabit": "Add a habit",
+    "checkinError": "Couldn't save."
+  }
+}

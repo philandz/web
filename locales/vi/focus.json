@@ -1,0 +1,205 @@
+{
+  "loading": "Đang tải…",
+  "moduleOffTitle": "Tiện ích Tập trung & thói quen đang tắt",
+  "moduleOffBody": "Chủ sở hữu hoặc quản trị viên có thể bật trong Cài đặt › Tiện ích.",
+  "moduleOffAction": "Mở Tiện ích",
+  "pomodoro": {
+    "title": "Pomodoro",
+    "subtitle": "Tập trung từng phiên, nghỉ ngắn giữa các phiên. Đồng hồ chạy trên máy chủ: tải lại trang hay đổi máy vẫn đúng.",
+    "modeLabel": "Loại phiên",
+    "kinds": {
+      "focus": "Tập trung",
+      "short_break": "Nghỉ ngắn",
+      "long_break": "Nghỉ dài"
+    },
+    "paused": "Đang tạm dừng",
+    "running": "Đang chạy",
+    "ready": "Sẵn sàng · {minutes} phút",
+    "cycle": "Đã xong {done}/{total} phiên trước khi nghỉ dài",
+    "doneToday": "{count} phiên hôm nay",
+    "start": "Bắt đầu",
+    "pause": "Tạm dừng",
+    "resume": "Tiếp tục",
+    "finishEarly": "Xong sớm",
+    "endBreak": "Kết thúc nghỉ",
+    "cancel": "Bỏ phiên này",
+    "spaceHint": "Phím cách: bắt đầu / tạm dừng",
+    "otherOrg": "Phiên này đang chạy ở một không gian khác. Bạn vẫn điều khiển được từ đây.",
+    "workingOn": "Đang làm:",
+    "pickTask": "Chọn công việc",
+    "noTask": "— Không gắn công việc —",
+    "labelPlaceholder": "Bạn sẽ làm gì? (không bắt buộc)",
+    "breakTip": {
+      "short_break": "Đứng dậy, uống nước, nhìn xa một chút.",
+      "long_break": "Nghỉ hẳn một lúc: đi lại, ăn nhẹ, thư giãn mắt."
+    },
+    "skipBreak": "Bỏ qua, tập trung tiếp",
+    "startError": "Không bắt đầu được phiên. Có thể một phiên khác đang chạy.",
+    "endFocusTitle": "Hết phiên tập trung 🎉",
+    "endFocusBody": "Nghỉ một chút đã nhé.",
+    "endBreakTitle": "Hết giờ nghỉ",
+    "endBreakBody": "Sẵn sàng cho phiên tiếp theo?",
+    "openTimer": "Mở Pomodoro",
+    "settings": {
+      "title": "Cài đặt Pomodoro",
+      "presets": {
+        "classic": "Cổ điển {focus}/{shortBreak}",
+        "deep": "Sâu {focus}/{shortBreak}",
+        "short": "Ngắn {focus}/{shortBreak}"
+      },
+      "focus": "Tập trung",
+      "shortBreak": "Nghỉ ngắn",
+      "longBreak": "Nghỉ dài",
+      "minutesHint": "Đơn vị: phút.",
+      "longEvery": "Nghỉ dài sau mỗi … phiên tập trung",
+      "autoStartBreaks": "Tự bắt đầu giờ nghỉ",
+      "autoStartFocus": "Tự bắt đầu phiên tập trung sau giờ nghỉ",
+      "sound": "Chuông khi hết giờ",
+      "notifyOn": "Thông báo hệ thống đã bật.",
+      "notifyBlocked": "Trình duyệt đang chặn thông báo của trang này.",
+      "notifyAsk": "Nhận thông báo khi hết giờ, kể cả khi đang ở tab khác.",
+      "notifyAllow": "Cho phép",
+      "cancel": "Hủy",
+      "save": "Lưu"
+    }
+  },
+  "stats": {
+    "today": "Hôm nay",
+    "week": "7 ngày",
+    "streak": "Chuỗi ngày",
+    "days": "{count} ngày",
+    "h": "giờ",
+    "m": "phút",
+    "last7": "7 ngày qua",
+    "topTasks": "Thời gian dành cho",
+    "untitled": "(không tên)",
+    "todaySessions": "Phiên hôm nay",
+    "noSessions": "Chưa có phiên nào hôm nay.",
+    "status": {
+      "running": "đang chạy",
+      "paused": "tạm dừng",
+      "done": "xong",
+      "cancelled": "đã bỏ"
+    }
+  },
+  "habits": {
+    "title": "Thói quen",
+    "subtitle": "Theo dõi việc nhỏ mỗi ngày. Ngày nghỉ không làm đứt chuỗi.",
+    "summary": "Hôm nay xong {done}/{total} thói quen",
+    "add": "Thêm thói quen",
+    "mine": "Của tôi",
+    "all": "Cả nhóm",
+    "showArchived": "Hiện đã lưu trữ",
+    "loading": "Đang tải…",
+    "emptyTitle": "Chưa có thói quen",
+    "emptyBody": "Bắt đầu bằng một việc thật nhỏ: uống nước, đọc 10 phút, đi bộ.",
+    "checkinError": "Không lưu được. Thử lại nhé.",
+    "deleteTitle": "Xóa thói quen?",
+    "deleteBody": "“{name}” và toàn bộ lịch sử của nó sẽ bị xóa.",
+    "delete": "Xóa",
+    "deleteError": "Không xóa được.",
+    "history": "Lịch sử",
+    "bestStreak": "Chuỗi dài nhất: {count}",
+    "streakDays": "{count} ngày",
+    "streakWeeks": "{count} tuần",
+    "restToday": "hôm nay nghỉ",
+    "undoToday": "Bỏ đánh dấu hôm nay",
+    "doneToday": "Đánh dấu đã làm hôm nay",
+    "less": "Bớt",
+    "more": "Thêm",
+    "minShort": "phút",
+    "actions": "Thao tác",
+    "edit": "Sửa",
+    "goalDone": "Đạt mục tiêu ✓",
+    "thisWeek": "Tuần này {value}/{target}",
+    "todayProgress": "Hôm nay {value}/{target}",
+    "last7": "7 ngày qua",
+    "goal": {
+      "times": "lần",
+      "check_day": "Mỗi ngày",
+      "check_week": "{target} lần / tuần",
+      "count_day": "{target} {unit} / ngày",
+      "count_week": "{target} {unit} / tuần",
+      "duration_day": "{target} phút / ngày",
+      "duration_week": "{target} phút / tuần"
+    },
+    "form": {
+      "createTitle": "Thói quen mới",
+      "editTitle": "Sửa thói quen",
+      "templates": {
+        "water": {
+          "name": "Uống nước",
+          "unit": "ly"
+        },
+        "read": {
+          "name": "Đọc sách",
+          "unit": ""
+        },
+        "gym": {
+          "name": "Tập gym",
+          "unit": ""
+        },
+        "walk": {
+          "name": "Đi bộ",
+          "unit": "bước"
+        },
+        "sleep": {
+          "name": "Ngủ trước 23h",
+          "unit": ""
+        },
+        "journal": {
+          "name": "Viết nhật ký",
+          "unit": ""
+        }
+      },
+      "name": "Tên",
+      "kind": "Cách ghi",
+      "kinds": {
+        "check": "Có/không",
+        "count": "Đếm",
+        "duration": "Thời gian"
+      },
+      "period": "Mục tiêu theo",
+      "periods": {
+        "day": "Ngày",
+        "week": "Tuần"
+      },
+      "timesPerWeek": "Số ngày mỗi tuần",
+      "target": "Mục tiêu",
+      "unit": "Đơn vị",
+      "unitPlaceholder": "ly, trang, bước…",
+      "minutes": "phút",
+      "restDays": "Ngày nghỉ",
+      "restHint": "Bấm để gạch những ngày không cần làm: chuỗi sẽ bỏ qua các ngày này.",
+      "look": "Màu & biểu tượng",
+      "archived": "Lưu trữ (ẩn khỏi danh sách)",
+      "cancel": "Hủy",
+      "save": "Lưu",
+      "saved": "Đã lưu thói quen",
+      "saveError": "Không lưu được thói quen."
+    },
+    "historyDialog": {
+      "current": "Chuỗi hiện tại",
+      "best": "Dài nhất",
+      "rate30": "30 ngày qua",
+      "loading": "Đang tải…",
+      "tapHint": "Bấm vào một ngày để sửa (ghi bù tối đa 1 năm).",
+      "readOnly": "Chỉ người tạo và quản trị viên sửa được.",
+      "valueOn": "Giá trị ngày {date}",
+      "save": "Lưu",
+      "clear": "Xóa ngày này",
+      "saveError": "Không lưu được."
+    }
+  },
+  "home": {
+    "title": "Tập trung & thói quen",
+    "allHabits": "Thói quen",
+    "focusedToday": "Hôm nay đã tập trung",
+    "startFocus": "Bắt đầu tập trung",
+    "habitsLeft": "Còn {count}/{total} thói quen hôm nay",
+    "habitsAllDone": "Xong hết thói quen hôm nay 🎉",
+    "noHabits": "Bạn chưa có thói quen nào.",
+    "addHabit": "Thêm thói quen",
+    "checkinError": "Không lưu được."
+  }
+}

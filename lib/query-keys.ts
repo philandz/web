@@ -128,3 +128,12 @@ export const plannerKeys = {
   agenda: (orgId: string, from: string, to: string) => [...plannerKeys.all, "agenda", orgId, from, to] as const,
   icsTokens: (orgId: string) => [...plannerKeys.all, "ics-tokens", orgId] as const,
 };
+
+export const focusKeys = {
+  all: ["focus"] as const,
+  current: () => [...focusKeys.all, "current"] as const,
+  sessions: (orgId: string, from: string, to: string) => [...focusKeys.all, "sessions", orgId, from, to] as const,
+  stats: (orgId: string, from: string, to: string) => [...focusKeys.all, "stats", orgId, from, to] as const,
+  habits: (orgId: string, archived: boolean) => [...focusKeys.all, "habits", orgId, archived] as const,
+  history: (id: string, from: string, to: string) => [...focusKeys.all, "history", id, from, to] as const,
+};
