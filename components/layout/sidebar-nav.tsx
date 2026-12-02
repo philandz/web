@@ -19,6 +19,7 @@ import {
   ListTodo,
   Wrench,
   Repeat,
+  NotebookPen,
   Repeat2,
   Timer,
 } from "lucide-react";
@@ -286,6 +287,17 @@ export function SidebarNav({
                   label={tShell("habits")}
                   active={pathname === routes.habits}
                   onClick={() => go(routes.habits)}
+                />
+              </NavGroup>
+            ) : null}
+
+            {visibleModules.has("notes") ? (
+              <NavGroup label={tModules("names.notes")}>
+                <NavItem
+                  icon={NotebookPen}
+                  label={tShell("notes")}
+                  active={pathname === routes.notes}
+                  onClick={() => go(routes.notes)}
                 />
               </NavGroup>
             ) : null}

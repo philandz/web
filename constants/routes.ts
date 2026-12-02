@@ -33,6 +33,7 @@ export const routes = {
   review: "/review",
   pomodoro: "/pomodoro",
   habits: "/habits",
+  notes: "/notes",
   tools: "/tools",
   notifications: "/notifications",
   notificationSettings: "/settings/notifications",

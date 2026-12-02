@@ -125,6 +125,7 @@ export function UserCommandPalette() {
       ["dates", routes.dates, visible.has("planner")],
       ["pomodoro", routes.pomodoro, visible.has("focus")],
       ["habits", routes.habits, visible.has("focus")],
+      ["notes", routes.notes, visible.has("notes")],
       ["review", routes.review, visible.has("review")],
       ["tools", routes.tools, visible.has("tools")],
       ["notifications", routes.notifications, true],
