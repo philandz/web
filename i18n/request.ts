@@ -3,7 +3,7 @@ import { getRequestConfig } from "next-intl/server";
 import { isAppLocale, routing } from "@/i18n/routing";
 
 async function loadMessages(locale: string) {
-  const [common, auth, dashboard, admin, budget, sharing, notification, planner] = await Promise.all([
+  const [common, auth, dashboard, admin, budget, sharing, notification, planner, tools] = await Promise.all([
     import(`@/locales/${locale}/common.json`).then((mod) => mod.default),
     import(`@/locales/${locale}/auth.json`).then((mod) => mod.default),
     import(`@/locales/${locale}/dashboard.json`).then((mod) => mod.default),
@@ -12,6 +12,7 @@ async function loadMessages(locale: string) {
     import(`@/locales/${locale}/sharing.json`).then((mod) => mod.default),
     import(`@/locales/${locale}/notification.json`).then((mod) => mod.default),
     import(`@/locales/${locale}/planner.json`).then((mod) => mod.default),
+    import(`@/locales/${locale}/tools.json`).then((mod) => mod.default),
   ]);
 
   return {
@@ -23,6 +24,7 @@ async function loadMessages(locale: string) {
     sharing,
     notification,
     planner,
+    tools,
   };
 }
 
