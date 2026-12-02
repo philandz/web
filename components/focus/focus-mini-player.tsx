@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Coffee, Pause, Play, Sofa, Target } from "lucide-react";
 
 import { notify, playChime } from "@/components/focus/alarm";
+import { useStrictGuard } from "@/components/focus/city/city-pomodoro";
 import { useNow } from "@/components/focus/use-now";
 import { routes } from "@/constants/routes";
 import { usePathname, useRouter } from "@/i18n/navigation";
@@ -28,6 +29,8 @@ export function FocusMiniPlayer() {
   const now = useNow(1000, running);
   const onPage = pathname === routes.pomodoro;
   const remaining = current ? remainingAt(current, now) : 0;
+  // Strict mode is watched on every page (this component is always mounted).
+  useStrictGuard(current);
 
   const ended = useRef<string | null>(null);
   useEffect(() => {

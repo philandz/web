@@ -10,7 +10,8 @@ export type FeatureFlag =
   | "sharingV2"
   | "debtV2"
   | "uiRefresh"
-  | "notifications";
+  | "notifications"
+  | "focusCity";
 
 // Literal `process.env.X` accesses are required so Next can inline them.
 const RAW: Record<FeatureFlag, string | undefined> = {
@@ -21,6 +22,7 @@ const RAW: Record<FeatureFlag, string | undefined> = {
   debtV2: process.env.NEXT_PUBLIC_FEATURE_DEBT_V2,
   uiRefresh: process.env.NEXT_PUBLIC_FEATURE_UI_REFRESH,
   notifications: process.env.NEXT_PUBLIC_FEATURE_NOTIFICATIONS,
+  focusCity: process.env.NEXT_PUBLIC_FEATURE_FOCUS_CITY,
 };
 
 export function parseFlag(v: string | undefined): boolean {

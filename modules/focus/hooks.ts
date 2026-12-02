@@ -1,9 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { isFeatureEnabled } from "@/lib/features";
 import { focusKeys } from "@/lib/query-keys";
 import {
   focusService,
   habitService,
+  type FocusPrefs,
   type Habit,
   type HabitInput,
   type LiveSession,
@@ -48,7 +50,7 @@ export function useSessionActionMutation() {
     mutationFn: (
       a:
         | { action: "start"; orgId: string; input: StartSessionInput }
-        | { action: "pause" | "resume" | "cancel"; id: string }
+        | { action: "pause" | "resume" | "cancel" | "abandon"; id: string }
         | { action: "finish"; id: string; note?: string },
     ): Promise<LiveSession> => {
       switch (a.action) {
@@ -60,6 +62,8 @@ export function useSessionActionMutation() {
           return focusService.resume(a.id);
         case "cancel":
           return focusService.cancel(a.id);
+        case "abandon":
+          return focusService.abandon(a.id);
         case "finish":
           return focusService.finish(a.id, a.note);
       }
@@ -124,5 +128,58 @@ export function useCheckinMutation(orgId: string) {
       }
     },
     onSettled: invalidate,
+  });
+}
+
+/** Focus City is on when the build flag is set and the server says so. */
+export function useFocusPrefsQuery(enabled = true) {
+  return useQuery({ queryKey: focusKeys.prefs(), queryFn: () => focusService.prefs(), enabled, staleTime: 60_000 });
+}
+
+export function useCityEnabled(): boolean {
+  const flag = isFeatureEnabled("focusCity");
+  const { data } = useFocusPrefsQuery(flag);
+  return flag && Boolean(data?.city_enabled);
+}
+
+export function useUpdatePrefsMutation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (p: Pick<FocusPrefs, "strict_mode" | "default_group">) => focusService.updatePrefs(p),
+    onSuccess: (p) => qc.setQueryData(focusKeys.prefs(), { ...p, city_enabled: p.city_enabled ?? true }),
+  });
+}
+
+export function useCatalogQuery(orgId: string | null, enabled = true) {
+  return useQuery({
+    queryKey: focusKeys.catalog(orgId ?? ""),
+    queryFn: () => focusService.catalog(orgId!),
+    enabled: Boolean(orgId) && enabled,
+    staleTime: 60_000,
+  });
+}
+
+export function useCityQuery(orgId: string | null, q: { userId?: string; from?: string; to?: string }, enabled = true) {
+  return useQuery({
+    queryKey: focusKeys.city(orgId ?? "", q.userId ?? "", q.from ?? "", q.to ?? ""),
+    queryFn: () => focusService.city(orgId!, q),
+    enabled: Boolean(orgId) && enabled,
+    placeholderData: (prev) => prev,
+  });
+}
+
+export function useMoveBuildingMutation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, x, y }: { id: string; x: number; y: number }) => focusService.moveBuilding(id, x, y),
+    onSuccess: () => qc.invalidateQueries({ queryKey: [...focusKeys.all, "city"] }),
+  });
+}
+
+export function useClearRuinMutation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => focusService.clearRuin(id),
+    onSuccess: () => qc.invalidateQueries({ queryKey: [...focusKeys.all, "city"] }),
   });
 }

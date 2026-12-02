@@ -14,7 +14,26 @@ import { PomodoroTimer } from "./pomodoro-view";
 const save = vi.fn();
 const act = vi.fn();
 let current: LiveSession | null = null;
+let cityOn = false;
+const catalog = {
+  version: 1,
+  total_minutes: 0,
+  block: 3,
+  min_minutes: 10,
+  groups: ["home", "learning", "health", "culture", "nature"],
+  templates: [
+    { key: "hut", group_key: "home", tier: 1, min_minutes: 10, width: 1, depth: 1, unlock_minutes: 0, unlocked: true },
+    { key: "townhouse", group_key: "home", tier: 2, min_minutes: 25, width: 1, depth: 1, unlock_minutes: 0, unlocked: true },
+    { key: "big_tree", group_key: "nature", tier: 1, min_minutes: 10, width: 1, depth: 1, unlock_minutes: 0, unlocked: true },
+    { key: "flower_garden", group_key: "nature", tier: 2, min_minutes: 25, width: 1, depth: 1, unlock_minutes: 0, unlocked: true },
+  ],
+};
+vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }));
 vi.mock("@/modules/focus/hooks", () => ({
+  useCityEnabled: () => cityOn,
+  useFocusPrefsQuery: () => ({ data: { strict_mode: false, default_group: "home", city_enabled: cityOn } }),
+  useCatalogQuery: () => ({ data: catalog }),
+  useUpdatePrefsMutation: () => ({ mutate: vi.fn() }),
   useSaveHabitMutation: () => ({ mutate: save, isPending: false }),
   useCurrentSessionQuery: () => ({ data: current, refetch: vi.fn(() => Promise.resolve()) }),
   useSessionsQuery: () => ({ data: [] }),
@@ -36,6 +55,7 @@ beforeEach(() => {
   save.mockReset();
   act.mockReset();
   current = null;
+  cityOn = false;
 });
 afterEach(cleanup);
 
@@ -66,6 +86,48 @@ describe("PomodoroTimer", () => {
     expect(screen.getByText("15:00")).toBeTruthy();
     fireEvent.click(screen.getByText("Resume"));
     expect(act.mock.calls[0][0]).toEqual({ action: "resume", id: "s1" });
+  });
+});
+
+describe("PomodoroTimer with Focus City", () => {
+  const running = (over: Partial<LiveSession> = {}): LiveSession => ({
+    id: "s1", org_id: "o1", user_id: "u", kind: "focus", planned_minutes: 25, started_at: 0, paused_at: 0,
+    paused_seconds: 0, ended_at: 0, status: "running", task_id: "", label: "", note: "",
+    elapsed_seconds: 600, remaining_seconds: 900, server_now: 600, fetched_at: Date.now(), group_key: "home", ...over,
+  });
+
+  it("picks a group and a duration, previews the building and sends the group", () => {
+    cityOn = true;
+    wrap(<PomodoroTimer orgId="o1" />);
+    expect(screen.getByText("Builds: Townhouse · 25 min")).toBeTruthy();
+    fireEvent.click(screen.getByRole("radio", { name: /Nature/ }));
+    fireEvent.click(screen.getByRole("radio", { name: "10′" }));
+    expect(screen.getByText("Builds: Old tree · 10 min")).toBeTruthy();
+    fireEvent.click(screen.getByText("Start"));
+    expect(act.mock.calls[0][0]).toMatchObject({ action: "start", input: { kind: "focus", planned_minutes: 10, group_key: "nature" } });
+  });
+
+  it("has no early finish for focus, and asks before leaving a ruin", () => {
+    cityOn = true;
+    current = running();
+    wrap(<PomodoroTimer orgId="o1" />);
+    expect(screen.queryByText("Done early")).toBeNull();
+    fireEvent.click(screen.getByLabelText("Discard this session"));
+    expect(act).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText("Give up"));
+    expect(act.mock.calls[0][0]).toEqual({ action: "cancel", id: "s1" });
+  });
+
+  it("gives up without asking in the first minute (no ruin), and breaks can still end early", () => {
+    cityOn = true;
+    current = running({ elapsed_seconds: 20 });
+    wrap(<PomodoroTimer orgId="o1" />);
+    fireEvent.click(screen.getByLabelText("Discard this session"));
+    expect(act.mock.calls[0][0]).toEqual({ action: "cancel", id: "s1" });
+    cleanup();
+    current = running({ kind: "short_break", planned_minutes: 5 });
+    wrap(<PomodoroTimer orgId="o1" />);
+    expect(screen.getByText("End break")).toBeTruthy();
   });
 });
 

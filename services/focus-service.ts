@@ -25,6 +25,11 @@ export interface FocusSession {
   elapsed_seconds: number;
   remaining_seconds: number;
   server_now: number;
+  /** Focus City (M6b). */
+  group_key?: string;
+  strict?: boolean;
+  end_reason?: string;
+  building?: Building | null;
 }
 
 /** A session as read by this browser: `fetched_at` (client ms) lets the countdown run locally. */
@@ -35,6 +40,68 @@ export interface StartSessionInput {
   planned_minutes: number;
   task_id?: string;
   label?: string;
+  /** Focus City: building group ("" = the person's default). */
+  group_key?: string;
+  /** 0 = the person's setting, 1 = on, 2 = off. */
+  strict?: 0 | 1 | 2;
+}
+
+// ---------------------------------------------------------------------------
+// Focus City (Life OS M6b)
+// ---------------------------------------------------------------------------
+
+export interface Building {
+  id: string;
+  org_id: string;
+  user_id: string;
+  session_id: string;
+  template_key: string;
+  group_key: string;
+  /** 0 = ruin. */
+  tier: number;
+  seed: number;
+  x: number;
+  y: number;
+  width: number;
+  depth: number;
+  minutes: number;
+  built_at: number;
+  date: string;
+  label: string;
+  task_id: string;
+}
+
+export interface CatalogTemplate {
+  key: string;
+  group_key: string;
+  tier: number;
+  min_minutes: number;
+  width: number;
+  depth: number;
+  unlock_minutes: number;
+  unlocked: boolean;
+}
+
+export interface CityCatalog {
+  version: number;
+  total_minutes: number;
+  block: number;
+  min_minutes: number;
+  groups: string[];
+  templates: CatalogTemplate[];
+}
+
+export interface City {
+  buildings: Building[];
+  minutes: number;
+  count: number;
+  ruins: number;
+}
+
+export interface FocusPrefs {
+  strict_mode: boolean;
+  default_group: string;
+  city_enabled: boolean;
 }
 
 export interface DayStat {
@@ -115,6 +182,39 @@ export const focusService = {
   finish: (id: string, note = "") =>
     apiClient.post<FocusSession>(`${BASE}/sessions/${enc(id)}/finish`, { note }).then(live),
   cancel: (id: string) => apiClient.post<FocusSession>(`${BASE}/sessions/${enc(id)}/cancel`, {}).then(live),
+  /** Strict mode: the tab was left too long. */
+  abandon: (id: string) => apiClient.post<FocusSession>(`${BASE}/sessions/${enc(id)}/abandon`, {}).then(live),
+  async catalog(orgId: string): Promise<CityCatalog> {
+    const res = await apiClient.get<Partial<CityCatalog>>(`${org(orgId)}/city/catalog`);
+    return {
+      version: res.version ?? 0,
+      total_minutes: res.total_minutes ?? 0,
+      block: res.block ?? 3,
+      min_minutes: res.min_minutes ?? 10,
+      groups: res.groups ?? [],
+      templates: res.templates ?? [],
+    };
+  },
+  async city(orgId: string, q: { userId?: string; from?: string; to?: string } = {}): Promise<City> {
+    const qs = new URLSearchParams();
+    if (q.userId) qs.set("user_id", q.userId);
+    if (q.from && q.to) {
+      qs.set("from", q.from);
+      qs.set("to", q.to);
+    }
+    const res = await apiClient.get<Partial<City>>(`${org(orgId)}/city?${qs}`);
+    return { buildings: res.buildings ?? [], minutes: res.minutes ?? 0, count: res.count ?? 0, ruins: res.ruins ?? 0 };
+  },
+  moveBuilding: (id: string, x: number, y: number) =>
+    apiClient.put<Building>(`${BASE}/buildings/${enc(id)}/plot`, { x, y }),
+  clearRuin: (id: string) =>
+    apiClient.request<{ cleared: boolean }>(`${BASE}/buildings/${enc(id)}`, { method: "DELETE" }),
+  async prefs(): Promise<FocusPrefs> {
+    const res = await apiClient.get<Partial<FocusPrefs>>(`${BASE}/prefs`);
+    return { strict_mode: res.strict_mode ?? false, default_group: res.default_group || "home", city_enabled: res.city_enabled ?? false };
+  },
+  updatePrefs: (p: Pick<FocusPrefs, "strict_mode" | "default_group">) =>
+    apiClient.put<FocusPrefs>(`${BASE}/prefs`, p),
   async list(orgId: string, from: string, to: string): Promise<FocusSession[]> {
     const res = await apiClient.get<{ sessions?: FocusSession[] }>(`${org(orgId)}/sessions?from=${from}&to=${to}`);
     return res.sessions ?? [];

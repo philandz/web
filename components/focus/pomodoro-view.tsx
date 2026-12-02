@@ -6,6 +6,8 @@ import { useTranslations } from "next-intl";
 import { Coffee, Flag, Pause, Play, RotateCcw, Settings2, Sofa, Square, Target, X } from "lucide-react";
 
 import { notify, playChime, unlockAudio } from "@/components/focus/alarm";
+import { BuildingSvg } from "@/components/focus/city/building-svg";
+import { CelebrationDialog, CityPlanner, GiveUpDialog, specFor } from "@/components/focus/city/city-pomodoro";
 import { PomodoroSettingsDialog } from "@/components/focus/pomodoro-settings-dialog";
 import { TimerRing } from "@/components/focus/timer-ring";
 import { useNow } from "@/components/focus/use-now";
@@ -17,10 +19,18 @@ import { usePomodoroSettings } from "@/lib/focus/settings-store";
 import { focusDone, formatClock, minutesOf, nextKind, progressAt, remainingAt } from "@/lib/focus/timer";
 import { todayYmd } from "@/lib/date/calendar";
 import { cn } from "@/lib/utils";
-import { useCurrentSessionQuery, useSessionActionMutation, useSessionsQuery } from "@/modules/focus/hooks";
+import {
+  useCatalogQuery,
+  useCityEnabled,
+  useCurrentSessionQuery,
+  useFocusPrefsQuery,
+  useSessionActionMutation,
+  useSessionsQuery,
+  useUpdatePrefsMutation,
+} from "@/modules/focus/hooks";
 import { useTaskQuery, useTasksQuery } from "@/modules/planner/hooks";
 import { useVisibleModules } from "@/modules/workspace/hooks";
-import type { SessionKind } from "@/services/focus-service";
+import { focusService, type Building, type SessionKind } from "@/services/focus-service";
 
 const KIND_ICON = {
   focus: Target,
@@ -45,13 +55,25 @@ export function PomodoroTimer({ orgId }: { orgId: string }) {
   const act = useSessionActionMutation();
 
   const [mode, setMode] = useState<SessionKind>("focus");
+
+  // Focus City (M6b): group, duration, strict mode, the building of the session.
+  const city = useCityEnabled();
+  const { data: prefs } = useFocusPrefsQuery(city);
+  const { data: catalog } = useCatalogQuery(orgId, city);
+  const savePrefs = useUpdatePrefsMutation();
+  const [group, setGroup] = useState<string | null>(null);
+  const groupKey = group ?? prefs?.default_group ?? "home";
+  const [cityMinutes, setCityMinutes] = useState<number | null>(null);
+  const [celebrate, setCelebrate] = useState<Building | null>(null);
+  const [givingUp, setGivingUp] = useState(false);
+  const plannedOf = (k: SessionKind) => (city && k === "focus" && cityMinutes ? cityMinutes : minutesOf(k, settings));
   const [taskId, setTaskId] = useState(searchParams.get("task") ?? "");
   const [label, setLabel] = useState(searchParams.get("label") ?? "");
 
   const running = current?.status === "running";
   const now = useNow(1000, running);
   const kind = current?.kind ?? mode;
-  const total = (current?.planned_minutes ?? minutesOf(mode, settings)) * 60;
+  const total = (current?.planned_minutes ?? plannedOf(mode)) * 60;
   const remaining = current ? remainingAt(current, now) : total;
   const progress = current ? progressAt(current, now) : 0;
   const doneToday = focusDone(todaySessions);
@@ -76,9 +98,10 @@ export function PomodoroTimer({ orgId }: { orgId: string }) {
         orgId,
         input: {
           kind: k,
-          planned_minutes: minutesOf(k, settings),
+          planned_minutes: plannedOf(k),
           task_id: k === "focus" ? taskId : "",
           label: k === "focus" ? (taskTitle || label).trim() : "",
+          group_key: city && k === "focus" ? groupKey : undefined,
         },
       },
       { onError: () => toast.error(t("startError")) },
@@ -102,7 +125,15 @@ export function PomodoroTimer({ orgId }: { orgId: string }) {
     const next = nextKind(current.kind, doneToday + (finishedFocus ? 1 : 0), s);
     setMode(next);
     // The server closes it at its planned length; reading it again gets the final state.
-    void refetch().then(() => {
+    const endedId = current.id;
+    const endedOrg = current.org_id;
+    void refetch().then(async () => {
+      if (city && finishedFocus) {
+        const day = todayYmd();
+        const built = await focusService.city(endedOrg, { from: day, to: day }).catch(() => null);
+        const b = built?.buildings.find((x) => x.session_id === endedId);
+        if (b) setCelebrate(b);
+      }
       if ((next === "focus" && s.autoStartFocus) || (next !== "focus" && s.autoStartBreaks)) start(next);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -137,6 +168,24 @@ export function PomodoroTimer({ orgId }: { orgId: string }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  function giveUp() {
+    if (!current) return;
+    setGivingUp(false);
+    act.mutate(
+      { action: "cancel", id: current.id },
+      { onSuccess: (s) => s.building && setCelebrate(s.building) },
+    );
+  }
+
+  // What the city shows in the ring: the site of the running session, or what a start would build.
+  const siteSpec = useMemo(() => {
+    if (!city || kind !== "focus") return null;
+    if (current) return specFor(catalog, current.group_key || "home", current.planned_minutes, current.id);
+    return specFor(catalog, groupKey, plannedOf("focus"), `${groupKey}-${plannedOf("focus")}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [city, kind, current, catalog, groupKey, cityMinutes, settings]);
+  const cityFocus = city && current?.kind === "focus";
 
   const KindIcon = KIND_ICON[kind];
   const colorVar = kind === "focus" ? "--module-focus" : "--module-finance";
@@ -176,9 +225,21 @@ export function PomodoroTimer({ orgId }: { orgId: string }) {
 
       <div className="mx-auto mt-6 max-w-[300px]">
         <TimerRing progress={progress} colorVar={colorVar}>
-          <KindIcon className="mb-2 h-6 w-6" style={{ color: `hsl(var(${colorVar}))` }} />
+          {siteSpec ? (
+            <BuildingSvg
+              spec={siteSpec}
+              stage={current ? progress : 1}
+              className={cn("mb-1 h-24 w-40 md:h-28", !current && "opacity-60")}
+              label={t("siteLabel")}
+            />
+          ) : (
+            <KindIcon className="mb-2 h-6 w-6" style={{ color: `hsl(var(${colorVar}))` }} />
+          )}
           <span
-            className="font-mono text-6xl font-semibold tabular-nums tracking-tight text-foreground"
+            className={cn(
+              "font-mono font-semibold tabular-nums tracking-tight text-foreground",
+              siteSpec ? "text-4xl md:text-5xl" : "text-6xl",
+            )}
             aria-live="off"
           >
             {formatClock(remaining)}
@@ -215,21 +276,26 @@ export function PomodoroTimer({ orgId }: { orgId: string }) {
               {current.status === "running" ? <Pause className="mr-2 h-5 w-5" /> : <Play className="mr-2 h-5 w-5" />}
               {current.status === "running" ? t("pause") : t("resume")}
             </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              onClick={() => act.mutate({ action: "finish", id: current.id })}
-              disabled={act.isPending}
-            >
-              {current.kind === "focus" ? <Flag className="mr-2 h-4 w-4" /> : <Square className="mr-2 h-4 w-4" />}
-              {current.kind === "focus" ? t("finishEarly") : t("endBreak")}
-            </Button>
+            {/* Focus City: a focus session ends on time (no early finish); breaks may end early. */}
+            {!cityFocus ? (
+              <Button
+                size="lg"
+                variant="outline"
+                onClick={() => act.mutate({ action: "finish", id: current.id })}
+                disabled={act.isPending}
+              >
+                {current.kind === "focus" ? <Flag className="mr-2 h-4 w-4" /> : <Square className="mr-2 h-4 w-4" />}
+                {current.kind === "focus" ? t("finishEarly") : t("endBreak")}
+              </Button>
+            ) : null}
             <Button
               size="lg"
               variant="ghost"
               aria-label={t("cancel")}
               title={t("cancel")}
-              onClick={() => act.mutate({ action: "cancel", id: current.id })}
+              onClick={() =>
+                cityFocus && current.elapsed_seconds >= 60 ? setGivingUp(true) : act.mutate({ action: "cancel", id: current.id })
+              }
               disabled={act.isPending}
             >
               <X className="h-5 w-5" />
@@ -253,6 +319,17 @@ export function PomodoroTimer({ orgId }: { orgId: string }) {
           ) : null
         ) : mode === "focus" ? (
           <>
+            {city ? (
+              <CityPlanner
+                catalog={catalog}
+                group={groupKey}
+                onGroup={setGroup}
+                minutes={plannedOf("focus")}
+                onMinutes={setCityMinutes}
+                strict={prefs?.strict_mode ?? false}
+                onStrict={(on) => savePrefs.mutate({ strict_mode: on, default_group: groupKey })}
+              />
+            ) : null}
             {planner && options.length > 0 ? (
               <SelectNative value={taskId} onValueChange={setTaskId} aria-label={t("pickTask")}>
                 <option value="">{t("noTask")}</option>
@@ -288,6 +365,8 @@ export function PomodoroTimer({ orgId }: { orgId: string }) {
         )}
       </div>
 
+      <CelebrationDialog building={celebrate} onClose={() => setCelebrate(null)} />
+      <GiveUpDialog open={givingUp} onConfirm={giveUp} onClose={() => setGivingUp(false)} />
       <PomodoroSettingsDialog
         open={settingsOpen}
         settings={settings}
