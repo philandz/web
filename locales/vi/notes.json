@@ -1,0 +1,126 @@
+{
+  "loading": "Đang tải…",
+  "moduleOffTitle": "Tiện ích Ghi chú đang tắt",
+  "moduleOffBody": "Chủ sở hữu hoặc quản trị viên có thể bật trong Cài đặt › Tiện ích.",
+  "moduleOffAction": "Mở Tiện ích",
+  "title": "Ghi chú",
+  "new": "Ghi chú mới",
+  "search": "Tìm trong ghi chú…",
+  "empty": "Chưa có ghi chú nào.",
+  "noMatch": "Không có ghi chú phù hợp.",
+  "untitled": "(không tiêu đề)",
+  "showArchived": "Hiện đã lưu trữ",
+  "exportAll": "Xuất .md",
+  "exportError": "Không xuất được ghi chú.",
+  "pickTitle": "Chọn một ghi chú",
+  "pickBody": "Hoặc viết ghi chú mới. Ghi chú dùng Markdown và tự lưu khi bạn gõ.",
+  "templates": {
+    "blank": {
+      "name": "Trống",
+      "tag": "",
+      "body": "",
+      "title": ""
+    },
+    "journal": {
+      "name": "Nhật ký",
+      "tag": "nhật ký",
+      "title": "Nhật ký {date}",
+      "body": "## Hôm nay thế nào?\n\n\n## Biết ơn\n\n- \n\n## Ngày mai\n\n- [ ] \n"
+    },
+    "meeting": {
+      "name": "Biên bản họp",
+      "tag": "họp",
+      "body": "**Ngày:** {date}\n**Người tham dự:** \n\n## Nội dung\n\n- \n\n## Quyết định\n\n- \n\n## Việc cần làm\n\n- [ ] \n",
+      "title": "Họp {date}"
+    },
+    "decision": {
+      "name": "Ghi lại quyết định",
+      "tag": "quyết định",
+      "body": "**Ngày:** {date}\n\n## Bối cảnh\n\n\n## Các phương án\n\n1. \n2. \n\n## Quyết định\n\n\n## Vì sao\n\n\n## Xem lại khi nào\n\n",
+      "title": "Quyết định {date}"
+    },
+    "book": {
+      "name": "Ghi chép đọc sách",
+      "tag": "đọc sách",
+      "body": "**Sách:** \n**Tác giả:** \n**Bắt đầu đọc:** {date}\n\n## Ý chính\n\n- \n\n## Trích dẫn\n\n> \n\n## Áp dụng\n\n- [ ] \n",
+      "title": "Ghi chép sách {date}"
+    }
+  },
+  "editor": {
+    "loading": "Đang tải…",
+    "loadError": "Không mở được ghi chú.",
+    "back": "Về danh sách",
+    "viewLabel": "Chế độ xem",
+    "view": {
+      "edit": "Soạn",
+      "split": "Soạn và xem",
+      "preview": "Xem"
+    },
+    "readOnly": "Chỉ xem",
+    "tools": {
+      "bold": "Đậm",
+      "italic": "Nghiêng",
+      "heading": "Tiêu đề",
+      "list": "Danh sách",
+      "check": "Việc cần làm",
+      "link": "Liên kết",
+      "code": "Mã"
+    },
+    "saving": "Đang lưu…",
+    "saved": "Đã lưu",
+    "unsaved": "Chưa lưu",
+    "saveError": "Lỗi lưu",
+    "saveErrorLong": "Không lưu được. Nội dung vẫn ở đây; thử lại nhé.",
+    "retry": "Thử lại",
+    "conflict": "Ghi chú vừa được người khác sửa. Bạn muốn làm gì?",
+    "conflictReload": "Tải bản mới (bỏ phần tôi vừa sửa)",
+    "conflictKeepMine": "Giữ bản của tôi",
+    "pin": "Ghim",
+    "unpin": "Bỏ ghim",
+    "more": "Thêm",
+    "versions": "Lịch sử phiên bản",
+    "export": "Tải về .md",
+    "archive": "Lưu trữ",
+    "unarchive": "Bỏ lưu trữ",
+    "delete": "Xóa",
+    "archivedNote": "Ghi chú đã lưu trữ: ẩn khỏi danh sách chính.",
+    "title": "Tiêu đề",
+    "titlePlaceholder": "Tiêu đề",
+    "body": "Nội dung",
+    "bodyPlaceholder": "Viết bằng Markdown… (Ctrl/⌘ + S để lưu ngay)",
+    "emptyBody": "Chưa có nội dung.",
+    "tags": "Thẻ",
+    "tagsPlaceholder": "Thêm thẻ (Enter hoặc dấu phẩy)",
+    "removeTag": "Bỏ thẻ {tag}",
+    "linkTask": "Liên kết công việc",
+    "pickTask": "— Chọn công việc —",
+    "unlink": "Bỏ liên kết",
+    "linkKinds": {
+      "task": "Công việc",
+      "date": "Ngày quan trọng",
+      "project": "Dự án",
+      "event": "Sự kiện",
+      "budget": "Ngân sách",
+      "habit": "Thói quen"
+    },
+    "deleteTitle": "Xóa ghi chú?",
+    "deleteBody": "“{title}” sẽ bị xóa.",
+    "deleteError": "Không xóa được.",
+    "untitled": "ghi chú"
+  },
+  "versions": {
+    "title": "Lịch sử phiên bản",
+    "loading": "Đang tải…",
+    "none": "Chưa có phiên bản cũ. Mỗi 10 phút soạn thảo (hoặc khi người khác sửa) sẽ lưu một mốc.",
+    "meta": "Bản {version} · {size} ký tự",
+    "restore": "Khôi phục bản này",
+    "restored": "Đã khôi phục",
+    "restoreError": "Không khôi phục được (có thể ghi chú vừa đổi).",
+    "close": "Đóng"
+  },
+  "related": {
+    "title": "Ghi chú",
+    "add": "Viết ghi chú",
+    "untitled": "(không tiêu đề)"
+  }
+}

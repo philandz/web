@@ -137,3 +137,12 @@ export const focusKeys = {
   habits: (orgId: string, archived: boolean) => [...focusKeys.all, "habits", orgId, archived] as const,
   history: (id: string, from: string, to: string) => [...focusKeys.all, "history", id, from, to] as const,
 };
+
+export const notesKeys = {
+  all: ["notes"] as const,
+  list: (orgId: string, q: Record<string, unknown>) => [...notesKeys.all, "list", orgId, q] as const,
+  note: (id: string) => [...notesKeys.all, "note", id] as const,
+  versions: (id: string) => [...notesKeys.all, "versions", id] as const,
+  version: (id: string, v: number) => [...notesKeys.all, "version", id, v] as const,
+  tags: (orgId: string) => [...notesKeys.all, "tags", orgId] as const,
+};
