@@ -46,7 +46,8 @@
     "tools": "Tools",
     "pomodoro": "Pomodoro",
     "habits": "Habits",
-    "notes": "Notes"
+    "notes": "Notes",
+    "inventory": "Inventory"
   },
   "dashboard": {
     "title": "Dashboard",

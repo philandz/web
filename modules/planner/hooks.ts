@@ -5,7 +5,9 @@ import {
   calendarService,
   plannerService,
   taskService,
+  itemService,
   type EventInput,
+  type ItemInput,
   type EventScope,
   type ContactInput,
   type ImportantDateInput,
@@ -228,4 +230,28 @@ export function useRevokeIcsTokenMutation(orgId: string) {
     mutationFn: (id: string) => calendarService.revokeIcsToken(id),
     onSuccess: () => qc.invalidateQueries({ queryKey: plannerKeys.icsTokens(orgId) }),
   });
+}
+
+export function useItemsQuery(orgId: string | null, q: string, category: string, enabled = true) {
+  return useQuery({
+    queryKey: plannerKeys.items(orgId ?? "", q, category),
+    queryFn: () => itemService.list(orgId!, q, category),
+    enabled: Boolean(orgId) && enabled,
+    placeholderData: (prev) => prev,
+  });
+}
+
+/** Items change dates and tasks too: refresh the whole planner cache. */
+export function useSaveItemMutation(orgId: string) {
+  const invalidate = useInvalidatePlanner();
+  return useMutation({
+    mutationFn: ({ id, input }: { id?: string; input: ItemInput }) =>
+      id ? itemService.update(id, input) : itemService.create(orgId, input),
+    onSuccess: invalidate,
+  });
+}
+
+export function useDeleteItemMutation() {
+  const invalidate = useInvalidatePlanner();
+  return useMutation({ mutationFn: (id: string) => itemService.remove(id), onSuccess: invalidate });
 }

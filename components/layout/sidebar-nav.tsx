@@ -20,6 +20,7 @@ import {
   Wrench,
   Repeat,
   NotebookPen,
+  Package,
   Repeat2,
   Timer,
 } from "lucide-react";
@@ -270,6 +271,12 @@ export function SidebarNav({
                   label={tShell("dates")}
                   active={pathname === routes.dates}
                   onClick={() => go(routes.dates)}
+                />
+                <NavItem
+                  icon={Package}
+                  label={tShell("inventory")}
+                  active={pathname === routes.inventory}
+                  onClick={() => go(routes.inventory)}
                 />
               </NavGroup>
             ) : null}

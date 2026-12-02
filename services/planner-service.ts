@@ -363,3 +363,62 @@ export const calendarService = {
 export function icsFeedUrl(token: string, apiBase: string): string {
   return `${apiBase.replace(/\/$/, "")}${BASE}/ics/${token}.ics`;
 }
+
+// ---------------------------------------------------------------------------
+// Inventory (Life OS M7.4)
+// ---------------------------------------------------------------------------
+
+export const ITEM_CATEGORIES = ["electronics", "appliance", "vehicle", "furniture", "document", "other"] as const;
+export type ItemCategory = (typeof ITEM_CATEGORIES)[number];
+
+export interface InventoryItem {
+  id: string;
+  org_id: string;
+  name: string;
+  category: ItemCategory;
+  location: string;
+  purchase_date: string;
+  price: number;
+  currency: string;
+  warranty_until: string;
+  warranty_date_id: string;
+  maintenance_repeat: string;
+  maintenance_task_id: string;
+  maintenance_due: string;
+  budget_id: string;
+  entry_id: string;
+  note: string;
+  created_by: string;
+  created_at: number;
+  updated_at: number;
+}
+
+export interface ItemInput {
+  name: string;
+  category: ItemCategory;
+  location: string;
+  purchase_date: string;
+  price: number;
+  currency: string;
+  warranty_until: string;
+  maintenance_repeat: string;
+  /** First maintenance; "" keeps the current schedule (or today for a new rule). */
+  maintenance_start: string;
+  budget_id: string;
+  entry_id: string;
+  note: string;
+}
+
+export const itemService = {
+  async list(orgId: string, q = "", category = ""): Promise<InventoryItem[]> {
+    const qs = new URLSearchParams();
+    if (q) qs.set("q", q);
+    if (category) qs.set("category", category);
+    const res = await apiClient.get<{ items?: InventoryItem[] }>(`${org(orgId)}/items?${qs}`);
+    return res.items ?? [];
+  },
+  create: (orgId: string, input: ItemInput) => apiClient.post<InventoryItem>(`${org(orgId)}/items`, input),
+  update: (id: string, input: ItemInput) => apiClient.put<InventoryItem>(`${BASE}/items/${encodeURIComponent(id)}`, input),
+  remove: (id: string) =>
+    apiClient.request<{ deleted: boolean }>(`${BASE}/items/${encodeURIComponent(id)}`, { method: "DELETE" }),
+};
