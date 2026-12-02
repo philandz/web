@@ -95,6 +95,16 @@ export function buildScene(
   return { ground, groundSprites, items, box };
 }
 
+/**
+ * Ground tiles meet edge to edge, and their anti-aliased diamond edges let the background show
+ * through as faint lines. Growing each tile by half a scene pixel (keeping its shape) closes them.
+ */
+const BLEED = 0.5;
+function bleed(s: Sprite): Sprite {
+  const dy = (BLEED * s.height) / s.width;
+  return { ...s, x: s.x - BLEED, y: s.y - dy, width: s.width + 2 * BLEED, height: s.height + 2 * dy };
+}
+
 /** Ground tiles (grass lots, roads, crossings) when the assets have them. */
 function groundTiles(blocks: [number, number][], block: number, m?: AssetManifest | null): Sprite[] {
   const tile = (name: string) => m?.assets[name]?.variants.default ?? null;
@@ -109,7 +119,7 @@ function groundTiles(blocks: [number, number][], block: number, m?: AssetManifes
     const k = `${wx},${wy}`;
     if (seen.has(k)) return;
     seen.add(k);
-    out.push({ key: wx + wy, s: placeSprite(wx, wy, 1, 1, a) });
+    out.push({ key: wx + wy, s: bleed(placeSprite(wx, wy, 1, 1, a)) });
   };
   const span = block + ROAD;
   for (const [bx, by] of blocks) {
