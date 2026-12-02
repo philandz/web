@@ -3,8 +3,9 @@
 import { useMemo, useState } from "react";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { useLocale, useTranslations } from "next-intl";
-import { CalendarHeart, CheckCheck, ChevronLeft, ChevronRight, ClipboardCheck, Timer, Wallet } from "lucide-react";
+import { CalendarHeart, CheckCheck, ChevronLeft, ChevronRight, ClipboardCheck, Wallet } from "lucide-react";
 
+import { ReviewFocus } from "@/components/focus/review-focus";
 import { PageHeader } from "@/components/layout/page-header";
 import { EmptyState } from "@/components/state/empty-state";
 import { Button } from "@/components/ui/button";
@@ -270,10 +271,7 @@ export default function ReviewPage() {
         </div>
       ) : null}
 
-      <section className="surface-panel flex items-center gap-3 rounded-2xl p-5 text-sm text-muted-foreground">
-        <Timer className="h-4 w-4 shrink-0" />
-        {t("focusSoon")}
-      </section>
+      {visible.has("focus") ? <ReviewFocus orgId={orgId} from={period.from} to={period.to} /> : null}
     </div>
   );
 }

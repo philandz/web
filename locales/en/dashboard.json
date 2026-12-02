@@ -43,7 +43,9 @@
     "tasks": "Tasks",
     "calendar": "Calendar",
     "review": "Review",
-    "tools": "Tools"
+    "tools": "Tools",
+    "pomodoro": "Pomodoro",
+    "habits": "Habits"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -378,6 +380,11 @@
     "doneCap": "Counts the last 100 tasks done only.",
     "upcomingDates": "Important dates, next 30 days",
     "noUpcoming": "No important dates coming up.",
-    "focusSoon": "Focus minutes and habits will show here once the Focus module ships."
+    "focusTitle": "Focus",
+    "focusMinutes": "{time} focused · {count, plural, one {# session} other {# sessions}}",
+    "focusNone": "No focus sessions in this period.",
+    "habitsTitle": "Your habits",
+    "habitsNone": "You have no habits yet.",
+    "habitRate": "{percent}% of days"
   }
 }

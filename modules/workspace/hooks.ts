@@ -8,7 +8,7 @@ import { workspaceService, type OrgModule } from "@/services/workspace-service";
 /** Module catalogue as identity returns it; finance first, the rest "coming soon" until each phase ships. */
 export const MODULE_ORDER: ModuleKey[] = ["finance", "planner", "focus", "notes", "tools", "review"];
 /** Modules whose screens exist in this build. Others can be switched on but only show a placeholder. */
-export const SHIPPED_MODULES: ModuleKey[] = ["finance", "planner", "tools", "review"];
+export const SHIPPED_MODULES: ModuleKey[] = ["finance", "planner", "focus", "tools", "review"];
 
 export function usePreferencesQuery() {
   const token = useAuthStore((s) => s.token);

@@ -19,6 +19,8 @@ import {
   ListTodo,
   Wrench,
   Repeat,
+  Repeat2,
+  Timer,
 } from "lucide-react";
 import { PaletteTrigger } from "@/components/layout/user-command-palette";
 import { MODULE_META } from "@/lib/modules";
@@ -267,6 +269,23 @@ export function SidebarNav({
                   label={tShell("dates")}
                   active={pathname === routes.dates}
                   onClick={() => go(routes.dates)}
+                />
+              </NavGroup>
+            ) : null}
+
+            {visibleModules.has("focus") ? (
+              <NavGroup label={tModules("names.focus")}>
+                <NavItem
+                  icon={Timer}
+                  label={tShell("pomodoro")}
+                  active={pathname === routes.pomodoro}
+                  onClick={() => go(routes.pomodoro)}
+                />
+                <NavItem
+                  icon={Repeat2}
+                  label={tShell("habits")}
+                  active={pathname === routes.habits}
+                  onClick={() => go(routes.habits)}
                 />
               </NavGroup>
             ) : null}

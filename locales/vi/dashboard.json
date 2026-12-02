@@ -43,7 +43,9 @@
     "tasks": "Công việc",
     "calendar": "Lịch",
     "review": "Tổng kết",
-    "tools": "Công cụ"
+    "tools": "Công cụ",
+    "pomodoro": "Pomodoro",
+    "habits": "Thói quen"
   },
   "dashboard": {
     "title": "Bảng điều khiển",
@@ -378,6 +380,11 @@
     "doneCap": "Chỉ tính 100 việc xong gần nhất.",
     "upcomingDates": "Ngày quan trọng 30 ngày tới",
     "noUpcoming": "Không có ngày quan trọng nào sắp tới.",
-    "focusSoon": "Phút tập trung và thói quen sẽ có ở đây khi tiện ích Tập trung ra mắt."
+    "focusTitle": "Tập trung",
+    "focusMinutes": "{time} tập trung · {count} phiên",
+    "focusNone": "Chưa có phiên tập trung nào trong kỳ này.",
+    "habitsTitle": "Thói quen của bạn",
+    "habitsNone": "Bạn chưa có thói quen nào.",
+    "habitRate": "{percent}% số ngày"
   }
 }

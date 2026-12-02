@@ -5,6 +5,7 @@ import { useQueries } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { ArrowRight, CalendarClock, Landmark, Plus, Repeat, Wallet } from "lucide-react";
 
+import { FocusToday } from "@/components/home/focus-today";
 import { TodayTasks } from "@/components/home/today-tasks";
 import { OrgOverview } from "@/components/philand/org-overview";
 import { EmptyState } from "@/components/state/empty-state";
@@ -105,6 +106,7 @@ export default function HomePage() {
       </header>
 
       {visible.has("planner") ? <TodayTasks orgId={orgId} /> : null}
+      {visible.has("focus") ? <FocusToday orgId={orgId} /> : null}
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <section className="surface-panel rounded-2xl p-5">
