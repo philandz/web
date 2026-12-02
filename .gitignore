@@ -34,3 +34,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Focus City: raw generated images (only the processed .webp files are committed)
+public/focus-city/raw/
