@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, Check, ChevronDown, ChevronUp, ListChecks, MoreHorizontal, Pencil, Repeat, RotateCcw, Trash2 } from "lucide-react";
+import { Bell, Check, ChevronDown, ChevronUp, ListChecks, MoreHorizontal, Pencil, Repeat, RotateCcw, Timer, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
@@ -52,6 +52,7 @@ export function TaskRow({
   onOpen,
   onDelete,
   onMove,
+  onFocus,
   menu = true,
 }: {
   task: Task;
@@ -63,6 +64,8 @@ export function TaskRow({
   onDelete: () => void;
   /** Present in lists with a manual order (Inbox, a project). */
   onMove?: (step: -1 | 1) => void;
+  /** Start a pomodoro on this task (when the Focus module is on). */
+  onFocus?: () => void;
   /** Hide the actions menu (subtasks inside the task dialog). */
   menu?: boolean;
 }) {
@@ -122,6 +125,12 @@ export function TaskRow({
             <Pencil className="mr-2 h-4 w-4" />
             {t("menu.edit")}
           </DropdownMenuItem>
+          {onFocus && !done ? (
+            <DropdownMenuItem onClick={onFocus}>
+              <Timer className="mr-2 h-4 w-4" />
+              {t("menu.focus")}
+            </DropdownMenuItem>
+          ) : null}
           {done ? (
             <DropdownMenuItem onClick={onToggle}>
               <RotateCcw className="mr-2 h-4 w-4" />

@@ -55,6 +55,7 @@ export default function TasksPage() {
 
   const { data: modules, isLoading: loadingModules } = useOrgModulesQuery(orgId);
   const plannerOn = Boolean(modules?.find((m) => m.key === "planner")?.enabled);
+  const focusOn = Boolean(modules?.find((m) => m.key === "focus")?.enabled);
 
   const [selected, setSelected] = useState<Selected>({ view: "today" });
   const query =
@@ -121,6 +122,7 @@ export default function TasksPage() {
       onOpen={() => setEditing(task)}
       onDelete={() => setDeleting(task)}
       onMove={manualOrder ? (step) => reorder.mutate(moveInOrder(tasks.map((x) => x.id), task.id, step)) : undefined}
+      onFocus={focusOn ? () => router.push(`${routes.pomodoro}?task=${encodeURIComponent(task.id)}`) : undefined}
     />
   );
 

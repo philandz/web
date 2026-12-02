@@ -138,7 +138,8 @@
       "moveUp": "Move up",
       "moveDown": "Move down",
       "delete": "Delete",
-      "reopen": "Reopen"
+      "reopen": "Reopen",
+      "focus": "Start a pomodoro"
     },
     "deleteTitle": "Delete “{title}”?",
     "deleteBody": "The task and its subtasks are removed for everyone in the workspace.",

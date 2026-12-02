@@ -117,6 +117,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     if (pathname.startsWith(routes.tasks)) return tShell("tasks");
     if (pathname.startsWith(routes.calendar)) return tShell("calendar");
     if (pathname.startsWith(routes.review)) return tShell("review");
+    if (pathname.startsWith(routes.pomodoro)) return tShell("pomodoro");
+    if (pathname.startsWith(routes.habits)) return tShell("habits");
     if (pathname.startsWith(routes.tools)) return tShell("tools");
     if (pathname.startsWith(routes.budgets)) return tShell("budgets");
     if (pathname.startsWith(routes.transactions)) return tShell("transactions");

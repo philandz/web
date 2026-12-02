@@ -77,6 +77,16 @@ export function useTasksQuery(orgId: string | null, q: TaskQuery, enabled = true
   });
 }
 
+/** One task by id (e.g. a task picked elsewhere and opened by link). */
+export function useTaskQuery(id: string | null, enabled = true) {
+  return useQuery({
+    queryKey: [...plannerKeys.all, "task", id ?? ""] as const,
+    queryFn: () => taskService.get(id!),
+    enabled: Boolean(id) && enabled,
+    retry: false,
+  });
+}
+
 export function useProjectsQuery(orgId: string | null, includeArchived = false, enabled = true) {
   return useQuery({
     queryKey: plannerKeys.projects(orgId ?? "", includeArchived),

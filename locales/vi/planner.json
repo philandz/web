@@ -138,7 +138,8 @@
       "moveUp": "Lên trên",
       "moveDown": "Xuống dưới",
       "delete": "Xoá",
-      "reopen": "Mở lại"
+      "reopen": "Mở lại",
+      "focus": "Bắt đầu Pomodoro"
     },
     "deleteTitle": "Xoá “{title}”?",
     "deleteBody": "Việc này và các việc con sẽ bị xoá cho mọi người trong không gian.",
