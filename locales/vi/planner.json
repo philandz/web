@@ -389,5 +389,30 @@
     "save": "Lưu",
     "saved": "Đã lưu",
     "saveError": "Không lưu được."
+  },
+  "checklist": {
+    "menu": "Thêm danh sách chuẩn bị",
+    "title": "Chuẩn bị cho {title}",
+    "hint": "Bỏ chọn bước không cần, thêm bước của nhà mình. Tạo một việc gắn với ngày này và mỗi bước là một việc con.",
+    "due": "Hạn",
+    "addStep": "Thêm bước",
+    "stepPlaceholder": "Bước khác, Enter để thêm",
+    "create": "Tạo {count} bước",
+    "creating": "Đang tạo…",
+    "created": "Đã tạo danh sách chuẩn bị",
+    "error": "Không tạo được danh sách",
+    "cancel": "Huỷ",
+    "steps": {
+      "death_anniversary": "Báo họ hàng ngày giỗ\nĐặt hoặc lên thực đơn cỗ\nMua hoa quả, hương, vàng mã\nDọn và lau bàn thờ\nĐi chợ nấu cỗ",
+      "birthday": "Chọn và mua quà\nĐặt bánh sinh nhật\nĐặt bàn hoặc lên kế hoạch ăn uống\nGửi lời chúc",
+      "anniversary": "Đặt bàn nhà hàng\nMua quà hoặc hoa\nSắp xếp lịch làm việc",
+      "holiday": "Dọn dẹp nhà cửa\nLên danh sách mua sắm\nChuẩn bị tiền mừng tuổi\nSắp xếp lịch đi thăm họ hàng",
+      "document_expiry": "Kiểm tra giấy tờ cần mang\nĐặt lịch hẹn làm lại\nChụp lại bản cũ để lưu",
+      "contract": "Đọc lại điều khoản gia hạn\nHỏi giá hoặc so sánh bên khác\nQuyết định gia hạn hay chấm dứt",
+      "warranty": "Kiểm tra máy còn lỗi gì\nTìm hoá đơn và phiếu bảo hành\nGọi hãng đặt lịch bảo hành",
+      "payment": "Kiểm tra số tiền phải trả\nChuyển đủ tiền vào tài khoản\nThanh toán và lưu biên lai",
+      "maturity": "Xem lãi suất mới\nQuyết định tái tục hay rút\nMang giấy tờ ra ngân hàng nếu cần",
+      "domain": "Kiểm tra ngày hết hạn và giá gia hạn\nBật tự gia hạn hoặc thanh toán\nKiểm tra DNS sau khi gia hạn"
+    }
   }
 }

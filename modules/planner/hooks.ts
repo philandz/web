@@ -108,6 +108,24 @@ export function useSaveTaskMutation(orgId: string) {
   });
 }
 
+/**
+ * Creates a preparation checklist: the parent task first, then one subtask per step (M3.3).
+ * Steps are created in order so they keep the order the user ticked them in.
+ */
+export function useCreateChecklistMutation(orgId: string) {
+  const invalidate = useInvalidatePlanner();
+  return useMutation({
+    mutationFn: async ({ parent, steps }: { parent: TaskInput; steps: TaskInput[] }) => {
+      const created = await taskService.create(orgId, parent);
+      for (const step of steps) {
+        await taskService.create(orgId, { ...step, parent_id: created.id });
+      }
+      return created;
+    },
+    onSettled: invalidate,
+  });
+}
+
 /** Ticks a task; the row flips at once in every cached list, then the lists refresh. */
 export function useCompleteTaskMutation() {
   const qc = useQueryClient();

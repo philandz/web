@@ -389,5 +389,30 @@
     "save": "Save",
     "saved": "Saved",
     "saveError": "Couldn't save."
+  },
+  "checklist": {
+    "menu": "Add a preparation checklist",
+    "title": "Prepare for {title}",
+    "hint": "Untick what you do not need and add your own steps. Creates one task linked to this date with a subtask per step.",
+    "due": "Due",
+    "addStep": "Add step",
+    "stepPlaceholder": "Another step, Enter to add",
+    "create": "Create {count} steps",
+    "creating": "Creating…",
+    "created": "Checklist created",
+    "error": "Could not create the checklist",
+    "cancel": "Cancel",
+    "steps": {
+      "death_anniversary": "Tell the relatives about the anniversary\nOrder or plan the meal\nBuy fruit, incense and offerings\nClean the altar\nShop and cook",
+      "birthday": "Choose and buy a present\nOrder the cake\nBook a table or plan the meal\nSend your wishes",
+      "anniversary": "Book a restaurant\nBuy a present or flowers\nClear your schedule",
+      "holiday": "Clean the house\nMake the shopping list\nPrepare lucky money\nPlan the family visits",
+      "document_expiry": "Check the papers to bring\nBook the renewal appointment\nKeep a copy of the old one",
+      "contract": "Reread the renewal terms\nAsk for prices or compare others\nDecide to renew or end it",
+      "warranty": "Check what is still wrong\nFind the receipt and warranty card\nBook a repair with the maker",
+      "payment": "Check the amount due\nPut enough money in the account\nPay and keep the receipt",
+      "maturity": "Check the new interest rate\nDecide to roll over or withdraw\nBring the papers to the bank if needed",
+      "domain": "Check the expiry date and renewal price\nTurn on auto-renew or pay\nCheck DNS after renewing"
+    }
   }
 }

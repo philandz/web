@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Bell, CalendarHeart, ListPlus, MoreHorizontal, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { Bell, CalendarHeart, ListChecks, ListPlus, MoreHorizontal, Pencil, Plus, Search, Trash2 } from "lucide-react";
 
 import { PageHeader } from "@/components/layout/page-header";
+import { ChecklistDialog } from "@/components/planner/checklist-dialog";
 import { DateFormDialog } from "@/components/planner/date-form-dialog";
 import { TaskDialog } from "@/components/planner/task-dialog";
 import { EmptyState } from "@/components/state/empty-state";
@@ -18,6 +19,7 @@ import { routes } from "@/constants/routes";
 import { useRouter } from "@/i18n/navigation";
 import { addDays, formatDmy, todayYmd } from "@/lib/date/calendar";
 import { formatLunar } from "@/lib/lunar";
+import { hasChecklist } from "@/lib/planner/checklists";
 import { bucketOf, KIND_ICON, monthKey, type Bucket } from "@/lib/planner/dates";
 import { cn } from "@/lib/utils";
 import { useDatesQuery, useDeleteDateMutation } from "@/modules/planner/hooks";
@@ -47,6 +49,7 @@ export default function DatesPage() {
   const [creating, setCreating] = useState(false);
   const [deleting, setDeleting] = useState<ImportantDate | null>(null);
   const [preparing, setPreparing] = useState<ImportantDate | null>(null);
+  const [checklist, setChecklist] = useState<ImportantDate | null>(null);
   const tTasks = useTranslations("planner.tasks");
   const focus = searchParams.get("focus");
 
@@ -101,6 +104,7 @@ export default function DatesPage() {
       onEdit={() => setEditing(d)}
       onDelete={() => setDeleting(d)}
       onPrepare={() => setPreparing(d)}
+      onChecklist={() => setChecklist(d)}
     />
   );
 
@@ -206,6 +210,7 @@ export default function DatesPage() {
         }
         onClose={() => setPreparing(null)}
       />
+      <ChecklistDialog orgId={orgId} date={checklist} onClose={() => setChecklist(null)} />
       <ConfirmDialog
         open={Boolean(deleting)}
         onOpenChange={(v) => !v && setDeleting(null)}
@@ -235,14 +240,17 @@ function DateCard({
   onEdit,
   onDelete,
   onPrepare,
+  onChecklist,
 }: {
   date: ImportantDate;
   highlighted: boolean;
   onEdit: () => void;
   onDelete: () => void;
   onPrepare: () => void;
+  onChecklist: () => void;
 }) {
   const tTasks = useTranslations("planner.tasks");
+  const tChecklist = useTranslations("planner.checklist");
   const t = useTranslations("planner.dates");
   const Icon = KIND_ICON[d.kind] ?? KIND_ICON.other;
   const next = d.next;
@@ -321,6 +329,12 @@ function DateCard({
             <ListPlus className="mr-2 h-4 w-4" />
             {tTasks("prepTask")}
           </DropdownMenuItem>
+          {hasChecklist(d.kind) ? (
+            <DropdownMenuItem onClick={onChecklist}>
+              <ListChecks className="mr-2 h-4 w-4" />
+              {tChecklist("menu")}
+            </DropdownMenuItem>
+          ) : null}
           <DropdownMenuItem onClick={onDelete} className="text-destructive">
             <Trash2 className="mr-2 h-4 w-4" />
             {t("delete")}
