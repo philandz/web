@@ -422,3 +422,37 @@ export const itemService = {
   remove: (id: string) =>
     apiClient.request<{ deleted: boolean }>(`${BASE}/items/${encodeURIComponent(id)}`, { method: "DELETE" }),
 };
+
+// ── Members who leave (ADR-0001 §5) ──────────────────────────────────────────
+
+export interface Holdings {
+  open_tasks: number;
+  dates: number;
+  items: number;
+  grace_days: number;
+}
+
+export type OrphanKind = "task" | "date" | "item";
+
+export interface Orphan {
+  kind: OrphanKind;
+  id: string;
+  title: string;
+  orphaned_from: string;
+  orphaned_at: number;
+  expires_at: number;
+}
+
+export const orphanService = {
+  /** What the caller would leave behind in the org. */
+  async myHoldings(orgId: string): Promise<Holdings> {
+    const h = await apiClient.get<Partial<Holdings>>(`${org(orgId)}/me/holdings`);
+    return { open_tasks: h.open_tasks ?? 0, dates: h.dates ?? 0, items: h.items ?? 0, grace_days: h.grace_days ?? 30 };
+  },
+  async list(orgId: string): Promise<{ orphans: Orphan[]; graceDays: number }> {
+    const res = await apiClient.get<{ orphans?: Orphan[]; grace_days?: number }>(`${org(orgId)}/orphans`);
+    return { orphans: res.orphans ?? [], graceDays: res.grace_days ?? 30 };
+  },
+  assign: (orgId: string, kind: OrphanKind, id: string, userId: string) =>
+    apiClient.post<{ assigned: boolean }>(`${org(orgId)}/orphans/assign`, { kind, id, user_id: userId }),
+};

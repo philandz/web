@@ -49,6 +49,7 @@ import { useRouter } from "@/i18n/navigation";
 import { routes } from "@/constants/routes";
 import type { OrgInvitation, OrgMember } from "@/types/identity";
 import { PageHeader } from "@/components/layout/page-header";
+import { LeaveHoldingsWarning, OrphansSection } from "@/components/tenant/orphans-section";
 import { EmptyState } from "@/components/state/empty-state";
 
 // ---------------------------------------------------------------------------
@@ -319,6 +320,7 @@ function RemoveDialog({ member, orgId, onClose }: { member: OrgMember; orgId: st
       <DialogContent className="sm:max-w-sm">
         <DialogHeader><DialogTitle>{t("removeTitle")}</DialogTitle></DialogHeader>
         <p className="text-sm text-muted-foreground">{t("removeDescription")}</p>
+        <p className="text-sm text-muted-foreground">{t("orphans.removeNote")}</p>
         <div className="flex items-center gap-3 rounded-xl bg-muted p-3">
           <UserAvatar name={member.displayName} src={member.avatar} size={32} fallbackClassName="text-[11px]" />
           <div className="min-w-0">
@@ -370,6 +372,7 @@ function LeaveDialog({ orgId, orgName, currentUserId, onClose }: {
         <div className="rounded-xl bg-muted px-4 py-3">
           <p className="text-sm font-medium text-foreground">{orgName}</p>
         </div>
+        <LeaveHoldingsWarning orgId={orgId} />
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>{t("cancel")}</Button>
           <Button
@@ -842,6 +845,8 @@ export default function OrganizationPage() {
 
       {/* Beads 4 & 5 — Pending invitations */}
       <InvitationsSection orgId={tenant.selectedOrgId} canManage={canManage} />
+
+      {canManage ? <OrphansSection orgId={tenant.selectedOrgId} members={members} /> : null}
 
       {/* Bead 1 — Danger zone */}
       <div className="rounded-2xl border border-destructive/25 bg-destructive/5 p-5 md:p-6">

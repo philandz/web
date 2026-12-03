@@ -6,6 +6,8 @@ import {
   plannerService,
   taskService,
   itemService,
+  orphanService,
+  type OrphanKind,
   type EventInput,
   type ItemInput,
   type EventScope,
@@ -254,4 +256,33 @@ export function useSaveItemMutation(orgId: string) {
 export function useDeleteItemMutation() {
   const invalidate = useInvalidatePlanner();
   return useMutation({ mutationFn: (id: string) => itemService.remove(id), onSuccess: invalidate });
+}
+
+/** What the caller holds personally in the org (shown before leaving it). Errors (module off) → no data. */
+export function useHoldingsQuery(orgId: string | null, enabled = true) {
+  return useQuery({
+    queryKey: plannerKeys.holdings(orgId ?? ""),
+    queryFn: () => orphanService.myHoldings(orgId!),
+    enabled: Boolean(orgId) && enabled,
+    retry: false,
+  });
+}
+
+/** Ownerless things left by members who left (owner/admin). */
+export function useOrphansQuery(orgId: string | null, enabled = true) {
+  return useQuery({
+    queryKey: plannerKeys.orphans(orgId ?? ""),
+    queryFn: () => orphanService.list(orgId!),
+    enabled: Boolean(orgId) && enabled,
+    retry: false,
+  });
+}
+
+export function useAssignOrphanMutation(orgId: string) {
+  const invalidate = useInvalidatePlanner();
+  return useMutation({
+    mutationFn: ({ kind, id, userId }: { kind: OrphanKind; id: string; userId: string }) =>
+      orphanService.assign(orgId, kind, id, userId),
+    onSuccess: invalidate,
+  });
 }

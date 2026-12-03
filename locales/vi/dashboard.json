@@ -363,7 +363,24 @@
     "transferSave": "Chuyển",
     "transferSaving": "Đang chuyển...",
     "transferSuccess": "Đã chuyển quyền sở hữu.",
-    "transferError": "Chuyển quyền sở hữu thất bại."
+    "transferError": "Chuyển quyền sở hữu thất bại.",
+    "orphans": {
+      "title": "{count, plural, other {# mục vô chủ}}",
+      "subtitle": "Của thành viên đã rời không gian. Giao cho người khác trong {days} ngày, quá hạn sẽ tự xoá.",
+      "kind": {
+        "task": "Việc",
+        "date": "Ngày quan trọng",
+        "item": "Đồ đạc"
+      },
+      "daysLeft": "{count, plural, =0 {xoá hôm nay} other {còn # ngày}}",
+      "assignTo": "Giao cho",
+      "assign": "Giao",
+      "assigned": "Đã giao",
+      "assignError": "Không giao được",
+      "leaveTitle": "Bạn đang phụ trách một số thứ trong không gian này",
+      "leaveBody": "{tasks} việc đang mở, {dates} ngày quan trọng và {items} đồ đạc. Sau khi rời, chúng thuộc về không gian nhưng không còn người phụ trách; chủ sở hữu có {days} ngày để giao cho người khác, quá hạn sẽ tự xoá.",
+      "removeNote": "Việc, ngày quan trọng và đồ đạc người này phụ trách sẽ thành vô chủ; bạn giao lại được trong phần Mục vô chủ."
+    }
   },
   "states": {
     "loading": "Đang tải bảng điều khiển...",

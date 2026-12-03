@@ -363,7 +363,24 @@
     "transferSave": "Transfer",
     "transferSaving": "Transferring...",
     "transferSuccess": "Ownership transferred.",
-    "transferError": "Failed to transfer ownership."
+    "transferError": "Failed to transfer ownership.",
+    "orphans": {
+      "title": "{count, plural, one {# ownerless thing} other {# ownerless things}}",
+      "subtitle": "Left by members who left this workspace. Hand them to someone within {days} days; after that they are deleted.",
+      "kind": {
+        "task": "Task",
+        "date": "Important date",
+        "item": "Item"
+      },
+      "daysLeft": "{count, plural, =0 {deleted today} one {# day left} other {# days left}}",
+      "assignTo": "Hand to",
+      "assign": "Hand over",
+      "assigned": "Handed over",
+      "assignError": "Could not hand it over",
+      "leaveTitle": "You are in charge of things in this workspace",
+      "leaveBody": "{tasks} open tasks, {dates} important dates and {items} items. After you leave they stay in the workspace with nobody in charge; the owner has {days} days to hand them to someone, after which they are deleted.",
+      "removeNote": "Tasks, important dates and items this person is in charge of become ownerless; you can hand them over in Ownerless things."
+    }
   },
   "states": {
     "loading": "Loading dashboard...",
