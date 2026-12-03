@@ -107,12 +107,20 @@ function GoogleSignInButton({
       return;
     }
 
+    // Re-renders before the SDK has loaded must not add the script again.
+    const src = "https://accounts.google.com/gsi/client";
+    const existing = document.querySelector<HTMLScriptElement>(`script[src="${src}"]`);
+    if (existing) {
+      existing.addEventListener("load", initGoogle, { once: true });
+      return () => existing.removeEventListener("load", initGoogle);
+    }
     const script = document.createElement("script");
-    script.src = "https://accounts.google.com/gsi/client";
+    script.src = src;
     script.async = true;
     script.defer = true;
-    script.onload = initGoogle;
+    script.addEventListener("load", initGoogle, { once: true });
     document.head.appendChild(script);
+    return () => script.removeEventListener("load", initGoogle);
   }, [clientId, onCredential]);
 
   if (!clientId) return null;
