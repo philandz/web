@@ -204,6 +204,7 @@ function NotesBody({ orgId }: { orgId: string }) {
         ) : (
           <div className="flex h-full items-center justify-center p-6">
             <EmptyState
+              scene="empty-notes"
               title={t("pickTitle")}
               description={t("pickBody")}
               action={<Button onClick={() => startNew("blank")}>{t("new")}</Button>}

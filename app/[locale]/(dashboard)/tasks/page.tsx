@@ -11,6 +11,7 @@ import { QuickAddTask } from "@/components/planner/quick-add-task";
 import { TaskDialog } from "@/components/planner/task-dialog";
 import { TaskRow } from "@/components/planner/task-row";
 import { EmptyState } from "@/components/state/empty-state";
+import { ThemeArt } from "@/components/theme/theme-art";
 import { useToast } from "@/components/state/toast-provider";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
@@ -246,9 +247,10 @@ export default function TasksPage() {
           ) : isError ? (
             <p className="text-sm text-destructive">{t("loadError")}</p>
           ) : tasks.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
-              {t(`empty.${selected.view}`)}
-            </p>
+            <div className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
+              <ThemeArt scene="empty-tasks" className="mx-auto mb-3 max-w-[160px]" />
+              <p>{t(`empty.${selected.view}`)}</p>
+            </div>
           ) : selected.view === "upcoming" ? (
             <div className="space-y-4">
               {groupByDue(tasks).map(([day, list]) => (

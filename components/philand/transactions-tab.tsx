@@ -67,6 +67,7 @@ import {
 import type { Transaction, TransactionListParams } from "@/services/transaction-service";
 import { transactionKeys } from "@/lib/query-keys";
 import { cn } from "@/lib/utils";
+import { ThemeArt } from "@/components/theme/theme-art";
 import { Feature } from "@/components/ui/feature";
 import { isFeatureEnabled } from "@/lib/features";
 import { TransferDialog } from "./transfer-dialog";
@@ -607,9 +608,15 @@ export function TransactionsTab({
       ) : transactions.length === 0 ? (
         /* Empty state */
         <div className="surface-panel flex flex-col items-center gap-3 rounded-2xl px-4 py-14 text-center">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted">
-            <ReceiptText className="h-5 w-5 text-muted-foreground/50" />
-          </div>
+          <ThemeArt
+            scene="empty-transactions"
+            className="max-w-[160px]"
+            fallback={
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted">
+                <ReceiptText className="h-5 w-5 text-muted-foreground/50" />
+              </div>
+            }
+          />
           <div className="space-y-1">
             <p className="text-sm font-semibold text-foreground">{brandNew ? t("empty.newTitle") : t("empty.title")}</p>
             <p className="text-xs text-muted-foreground">{brandNew ? t("empty.newBody") : t("empty.body")}</p>

@@ -86,6 +86,7 @@ export default function FinanceOverviewPage() {
         <OverviewTab budget={selectedBudget} />
       ) : (
         <EmptyState
+          scene="welcome"
           title={t("emptyTitle")}
           description={t("emptyBody")}
           action={<Button onClick={() => router.push(`${routes.budgets}?create=1`)}>{t("emptyAction")}</Button>}

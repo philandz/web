@@ -13,6 +13,7 @@ import { FocusResultHost } from "@/components/focus/focus-result";
 import { MobileTabBar } from "@/components/layout/mobile-tab-bar";
 import { PaletteTrigger, UserCommandPalette } from "@/components/layout/user-command-palette";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
+import { ThemePattern } from "@/components/theme/theme-art";
 import { UserMenuContent } from "@/components/layout/user-menu-content";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { routes } from "@/constants/routes";
@@ -59,7 +60,8 @@ export function AppShell({ userType, profileName, profileAvatar, pageTitle, chil
   const secondaryPath = userType === "super_admin" ? "/admin?view=users" : routes.organization;
 
   return (
-    <div className="flex min-h-screen flex-col md:flex-row">
+    <div className="relative isolate flex min-h-screen flex-col md:flex-row">
+      <ThemePattern />
       {/* Desktop sidebar */}
       <aside className="hidden w-64 shrink-0 md:block">
         <div className="sticky top-0 h-screen p-3">

@@ -189,6 +189,7 @@ export default function HomePage() {
             <OrgOverview budgets={budgets} />
           ) : (
             <EmptyState
+              scene="welcome"
               title={t("financeEmptyTitle")}
               description={t("financeEmptyBody")}
               action={<Button onClick={() => router.push(`${routes.budgets}?create=1`)}>{t("financeEmptyAction")}</Button>}
