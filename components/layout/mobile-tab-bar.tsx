@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftRight, Home, ListTodo, Menu, PieChart, Repeat } from "lucide-react";
+import { ArrowLeftRight, Home, ListTodo, Menu, PieChart, Repeat, Timer } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { routes } from "@/constants/routes";
@@ -13,12 +13,17 @@ export function MobileTabBar({ onOpenMenu }: { onOpenMenu: () => void }) {
   const t = useTranslations("dashboard.shell");
   const router = useRouter();
   const pathname = usePathname();
-  const planner = useVisibleModules().has("planner");
+  const modules = useVisibleModules();
+  const planner = modules.has("planner");
+  const focus = modules.has("focus");
 
   const tabs = [
     { href: routes.root, icon: Home, label: t("home"), active: pathname === "/" || pathname === "" },
     { href: routes.finance, icon: PieChart, label: t("financeOverview"), active: pathname === routes.finance || pathname.startsWith(routes.budgets) },
-    { href: routes.transactions, icon: ArrowLeftRight, label: t("transactions"), active: pathname === routes.transactions },
+    // Pomodoro is used many times a day: it takes the Transactions slot when Focus is on.
+    focus
+      ? { href: routes.pomodoro, icon: Timer, label: t("pomodoro"), active: pathname.startsWith(routes.pomodoro) }
+      : { href: routes.transactions, icon: ArrowLeftRight, label: t("transactions"), active: pathname === routes.transactions },
     planner
       ? { href: routes.tasks, icon: ListTodo, label: t("tasks"), active: pathname === routes.tasks }
       : { href: routes.financeRecurring, icon: Repeat, label: t("recurring"), active: pathname === routes.financeRecurring },
