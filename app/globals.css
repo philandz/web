@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 :root {
+  /* Font faces: app/theme-fonts.ts (self-hosted). Skins override these on body. */
+  --font-body: "Plus Jakarta Sans Variable";
+  --font-heading: "Space Grotesk Variable";
+  --font-vietnam: "Be Vietnam Pro";
   --background: 220 18% 97%;
   --foreground: 222 35% 11%;
   --card: 0 0% 100%;
@@ -396,7 +400,7 @@ html[data-skin] .ui-nav-label {
   font-size: 0.75rem;
 }
 /* Small labels read as plain text, not tracked capitals (canvas rule). */
-html[data-skin] .uppercase:is(.tracking-wide, .tracking-wider, .tracking-widest) {
+html[data-skin] .uppercase:is(.tracking-wide, .tracking-wider, .tracking-widest, [class*="tracking-["]) {
   text-transform: none;
   letter-spacing: 0;
 }

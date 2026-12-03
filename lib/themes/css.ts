@@ -50,9 +50,24 @@ export const STATUS = {
   dark: { good: "#34D399", warn: "#FBBF24", bad: "#F87171", info: "#38BDF8" },
 } as const;
 
-/** Be Vietnam Pro is the root layout's preloaded font; the others load only when a theme uses them. */
+/** Family names of the self-hosted theme fonts (app/theme-fonts.ts). */
+export const FONT_FAMILY: Record<FontKey, string> = {
+  "be-vietnam": "Be Vietnam Pro",
+  "source-serif": "Source Serif 4",
+  inter: "Inter",
+  jetbrains: "JetBrains Mono",
+  lexend: "Lexend",
+  quicksand: "Quicksand",
+  nunito: "Nunito",
+  bricolage: "Bricolage Grotesque",
+  "patrick-hand": "Patrick Hand",
+  baloo: "Baloo 2",
+  literata: "Literata",
+  playfair: "Playfair Display",
+};
+
 export function fontVar(key: FontKey): string {
-  return key === "be-vietnam" ? "var(--font-vietnam)" : `var(--ff-${key})`;
+  return `"${FONT_FAMILY[key]}"`;
 }
 
 function inkOn(bg: string, palette: Palette): string {
