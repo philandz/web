@@ -184,7 +184,71 @@
       },
       "moduleColors": "Colour per module",
       "moduleColorsHint": "Turn off to use the theme accent everywhere.",
-      "saveError": "Could not save appearance settings."
+      "saveError": "Could not save appearance settings.",
+      "skins": {
+        "almanac": {
+          "name": "Almanac",
+          "desc": "The default. Blue-grey page like printed paper, light sheets, one carmine accent."
+        },
+        "private-bank": {
+          "name": "Private bank",
+          "desc": "Moss green, warm cream, a copper accent. Serif figures, quiet and assured."
+        },
+        "ledger-blue": {
+          "name": "Ledger blue",
+          "desc": "An accounting ledger: navy ink, cobalt accent. Clearest for dense tables."
+        },
+        "celadon": {
+          "name": "Celadon",
+          "desc": "Stone grey, celadon green, a terracotta accent. Professional but warm."
+        },
+        "deep-night": {
+          "name": "Deep night",
+          "desc": "Dark only. Blue-black, ivory text, an amber accent; softer than pure black."
+        },
+        "candy": {
+          "name": "Candy",
+          "desc": "Peach, mint and lavender pastels, round corners, with Bông in empty pages."
+        },
+        "neon": {
+          "name": "Night city",
+          "desc": "An isometric city at night in pink and cyan, bright edges without glow."
+        },
+        "notebook": {
+          "name": "School notebook",
+          "desc": "Ruled paper, ballpoint ink, stickers and tape. The dark version is a chalkboard."
+        },
+        "tropical": {
+          "name": "Tropical",
+          "desc": "Banana leaves, mango, orange. Fresh and cheerful for trips and summer."
+        },
+        "paper": {
+          "name": "Plain paper",
+          "desc": "Black, white and one accent. No borders, no shadows, larger text."
+        },
+        "zen": {
+          "name": "Zen",
+          "desc": "Beige and soft moss, lots of space, ink-wash strokes. Suits focus and habits."
+        },
+        "tet": {
+          "name": "Tết",
+          "desc": "Vermilion, gold, apricot and peach blossom, auspicious clouds. Best around the last lunar month."
+        },
+        "high-contrast": {
+          "name": "High contrast",
+          "desc": "Larger text, 7:1 contrast, 2px borders, a yellow focus ring. Colour is never the only signal."
+        }
+      },
+      "skinGroups": {
+        "professional": "Professional",
+        "playful": "Playful",
+        "minimal": "Minimal",
+        "seasonal": "Seasonal",
+        "access": "Accessibility"
+      },
+      "colorModeDarkOnly": "Deep night is dark only.",
+      "skinsHint": "Each theme changes colours, type and corners; some add illustrations.",
+      "hasArt": "Illustrated"
     },
     "modules": {
       "title": "Modules",

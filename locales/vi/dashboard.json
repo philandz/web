@@ -184,7 +184,71 @@
       },
       "moduleColors": "Màu riêng cho từng tiện ích",
       "moduleColorsHint": "Tắt để mọi tiện ích dùng chung màu nhấn của chủ đề.",
-      "saveError": "Không lưu được tuỳ chọn giao diện."
+      "saveError": "Không lưu được tuỳ chọn giao diện.",
+      "skins": {
+        "almanac": {
+          "name": "Sổ lịch",
+          "desc": "Mặc định. Nền xanh xám như giấy in, tờ sổ sáng, một màu son."
+        },
+        "private-bank": {
+          "name": "Ngân hàng tư nhân",
+          "desc": "Xanh rêu, kem ấm, nhấn đồng. Số lớn chữ có chân, sang và kín đáo."
+        },
+        "ledger-blue": {
+          "name": "Mực xanh",
+          "desc": "Sổ kế toán giấy ô lưới, chữ xanh than, nhấn cobalt. Rõ nhất cho bảng dày."
+        },
+        "celadon": {
+          "name": "Gốm men",
+          "desc": "Xám đá, xanh ngọc men gốm, nhấn đất nung. Chuyên nghiệp nhưng ấm."
+        },
+        "deep-night": {
+          "name": "Đêm sâu",
+          "desc": "Chỉ có bản tối. Xanh đen, chữ ngà, nhấn hổ phách, dịu mắt hơn đen tuyền."
+        },
+        "candy": {
+          "name": "Kẹo dẻo",
+          "desc": "Pastel đào, bạc hà, oải hương. Bo tròn, có linh vật Bông ở trang trống."
+        },
+        "neon": {
+          "name": "Phố đêm",
+          "desc": "Phố isometric về đêm, hồng và cyan, viền sáng nhưng không phát quang."
+        },
+        "notebook": {
+          "name": "Sổ tay học trò",
+          "desc": "Giấy kẻ dòng, mực bút bi, sticker và băng dính. Bản tối là bảng đen phấn trắng."
+        },
+        "tropical": {
+          "name": "Nhiệt đới",
+          "desc": "Lá chuối, xoài, cam. Tươi và vui, hợp quỹ du lịch và mùa hè."
+        },
+        "paper": {
+          "name": "Giấy trắng",
+          "desc": "Đen, trắng và một màu nhấn người dùng tự chọn. Không viền, không bóng, chữ to hơn."
+        },
+        "zen": {
+          "name": "Zen",
+          "desc": "Be, rêu nhạt, nhiều khoảng trống, nét mực thuỷ mặc. Hợp Pomodoro và thói quen."
+        },
+        "tet": {
+          "name": "Tết",
+          "desc": "Đỏ son, vàng kim, mai đào, mây cát tường. Gợi ý bật quanh tháng Chạp."
+        },
+        "high-contrast": {
+          "name": "Tương phản cao",
+          "desc": "Chữ lớn hơn, tương phản 7:1, viền 2px, vòng focus vàng. Không dùng màu làm tín hiệu duy nhất."
+        }
+      },
+      "skinGroups": {
+        "professional": "Chuyên nghiệp",
+        "playful": "Trẻ trung",
+        "minimal": "Tối giản",
+        "seasonal": "Theo mùa",
+        "access": "Hỗ trợ"
+      },
+      "colorModeDarkOnly": "Đêm sâu chỉ có nền tối.",
+      "skinsHint": "Mỗi chủ đề đổi màu, phông chữ, độ bo góc; vài chủ đề có thêm hình minh hoạ.",
+      "hasArt": "Có minh hoạ"
     },
     "modules": {
       "title": "Tiện ích",

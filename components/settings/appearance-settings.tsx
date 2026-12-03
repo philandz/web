@@ -3,14 +3,91 @@
 import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { SkinPicker } from "@/components/settings/skin-picker";
 import { useToast } from "@/components/state/toast-provider";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { DEFAULT_PREFERENCES, THEMES, type ColorMode, type FontScale, type Preferences, type ThemeId } from "@/lib/appearance";
+import { isFeatureEnabled } from "@/lib/features";
+import { isDarkOnly, skinOf } from "@/lib/themes/registry";
 import { cn } from "@/lib/utils";
+import { useSkin } from "@/hooks/use-skin";
 import { usePreferencesQuery, useUpdatePreferencesMutation } from "@/modules/workspace/hooks";
 
-/** Settings › Appearance: theme, light/dark, font size, module colours (ADR-0005). Saved per account. */
+/** Settings › Appearance: theme, light/dark, font size, module colours (ADR-0005, ADR-0006). Saved per account. */
 export function AppearanceSettings() {
+  return isFeatureEnabled("uiRefresh") ? <RefreshedAppearanceSettings /> : <LegacyAppearanceSettings />;
+}
+
+/** ADR-0006: 13 themes; every theme but Deep night has a light and a dark version. */
+function RefreshedAppearanceSettings() {
+  const t = useTranslations("dashboard.settings.appearance");
+  const toast = useToast();
+  const { data, isLoading } = usePreferencesQuery();
+  const save = useUpdatePreferencesMutation();
+  const { dark } = useSkin();
+  const prefs = data ?? DEFAULT_PREFERENCES;
+  const skin = skinOf(prefs.theme);
+  // An ADR-0005 "dark" theme meant dark mode: keep that meaning when the user changes something else.
+  const colorMode: ColorMode = prefs.theme === "dark" && prefs.colorMode === "system" ? "dark" : prefs.colorMode;
+
+  const update = (patch: Partial<Preferences>) =>
+    save.mutate({ ...prefs, theme: skin, colorMode, ...patch }, { onError: () => toast.error(t("saveError")) });
+
+  return (
+    <div className={cn("space-y-6", isLoading && "pointer-events-none opacity-60")}>
+      <div>
+        <p className="text-sm font-medium text-foreground">{t("theme")}</p>
+        <p className="mb-3 text-xs text-muted-foreground">{t("skinsHint")}</p>
+        <SkinPicker value={skin} dark={dark} onPick={(id) => update({ theme: id })} />
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <div>
+          <p className="mb-2 text-sm font-medium text-foreground">{t("colorMode")}</p>
+          {isDarkOnly(skin) ? (
+            <p className="text-sm text-muted-foreground">{t("colorModeDarkOnly")}</p>
+          ) : (
+            <SegmentedControl
+              value={colorMode}
+              onChange={(v) => update({ colorMode: v as ColorMode })}
+              options={(["system", "light", "dark"] as const).map((m) => ({ value: m, label: t(`modes.${m}`) }))}
+            />
+          )}
+        </div>
+        <div>
+          <p className="mb-2 text-sm font-medium text-foreground">{t("fontScale")}</p>
+          <SegmentedControl
+            value={prefs.fontScale}
+            onChange={(v) => update({ fontScale: v as FontScale })}
+            options={(["sm", "md", "lg"] as const).map((m) => ({ value: m, label: t(`fontScales.${m}`) }))}
+          />
+        </div>
+      </div>
+
+      <ModuleColorsToggle checked={prefs.moduleColors} onChange={(v) => update({ moduleColors: v })} />
+    </div>
+  );
+}
+
+function ModuleColorsToggle({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
+  const t = useTranslations("dashboard.settings.appearance");
+  return (
+    <label className="flex cursor-pointer items-start justify-between gap-3 rounded-xl border border-border p-3">
+      <span>
+        <span className="block text-sm font-medium text-foreground">{t("moduleColors")}</span>
+        <span className="block text-xs text-muted-foreground">{t("moduleColorsHint")}</span>
+      </span>
+      <input
+        type="checkbox"
+        className="mt-1 h-4 w-4 accent-[hsl(var(--primary))]"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+      />
+    </label>
+  );
+}
+
+function LegacyAppearanceSettings() {
   const t = useTranslations("dashboard.settings.appearance");
   const toast = useToast();
   const { data, isLoading } = usePreferencesQuery();
@@ -84,18 +161,7 @@ export function AppearanceSettings() {
         </div>
       </div>
 
-      <label className="flex cursor-pointer items-start justify-between gap-3 rounded-xl border border-border p-3">
-        <span>
-          <span className="block text-sm font-medium text-foreground">{t("moduleColors")}</span>
-          <span className="block text-xs text-muted-foreground">{t("moduleColorsHint")}</span>
-        </span>
-        <input
-          type="checkbox"
-          className="mt-1 h-4 w-4 accent-[hsl(var(--primary))]"
-          checked={prefs.moduleColors}
-          onChange={(e) => update({ moduleColors: e.target.checked })}
-        />
-      </label>
+      <ModuleColorsToggle checked={prefs.moduleColors} onChange={(v) => update({ moduleColors: v })} />
     </div>
   );
 }
