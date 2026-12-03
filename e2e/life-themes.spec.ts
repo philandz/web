@@ -43,7 +43,7 @@ test.describe('themes', () => {
           }
           await expect(html).toHaveAttribute('data-skin', skin);
           await expect(html).toHaveClass(skin === 'deep-night' || mode === 'dark' ? /\bdark\b/ : /^(?!.*\bdark\b)/);
-          await page.waitForLoadState('networkidle');
+          await page.waitForLoadState('load');
           await page.screenshot({ path: `test-results/themes/${skin}-${mode}-${p.name}.png`, fullPage: false });
         }
       }
