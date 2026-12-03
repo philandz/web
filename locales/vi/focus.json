@@ -5,7 +5,7 @@
   "moduleOffAction": "Mở Tiện ích",
   "pomodoro": {
     "title": "Pomodoro",
-    "subtitle": "Tập trung từng phiên, nghỉ ngắn giữa các phiên. Đồng hồ chạy trên máy chủ: tải lại trang hay đổi máy vẫn đúng.",
+    "subtitle": "Mỗi lần một việc, nghỉ ngắn giữa các phiên.",
     "modeLabel": "Loại phiên",
     "kinds": {
       "focus": "Tập trung",
@@ -60,20 +60,42 @@
       "notifyAsk": "Nhận thông báo khi hết giờ, kể cả khi đang ở tab khác.",
       "notifyAllow": "Cho phép",
       "cancel": "Hủy",
-      "save": "Lưu"
+      "save": "Lưu",
+      "cityFocusHint": "Khi bật Thành phố, thời lượng tập trung chọn theo các mốc của thành phố."
     },
-    "siteLabel": "Công trình đang xây"
+    "siteLabel": "Công trình đang xây",
+    "giveUp": "Bỏ cuộc",
+    "discard": "Bỏ phiên",
+    "pausesLeft": "{count, plural, =0 {Hết lượt tạm dừng} other {Còn # lượt tạm dừng}}",
+    "pauseUsed": "Phiên này đã dùng lượt tạm dừng.",
+    "resumesIn": "Tự chạy tiếp sau {time}",
+    "zen": "Chế độ tập trung",
+    "zenExit": "Thoát chế độ tập trung (Esc)",
+    "zenHint": "F: chế độ tập trung",
+    "ambient": "Âm thanh nền",
+    "ambientHint": "Phát khi đang có phiên tập trung.",
+    "ambientKinds": {
+      "off": "Tắt",
+      "rain": "Mưa",
+      "brown": "Tiếng ồn trầm",
+      "white": "Tiếng ồn trắng"
+    },
+    "change": "Đổi",
+    "strictOn": "Nghiêm ngặt",
+    "discardTitle": "Bỏ phiên này?",
+    "discardBody": "Phiên chưa được một phút: không xây gì và cũng không để lại đổ nát.",
+    "discardPlain": "Thời gian vừa rồi sẽ không được tính."
   },
   "stats": {
     "today": "Hôm nay",
-    "week": "7 ngày",
+    "week": "Tuần này",
     "streak": "Chuỗi ngày",
     "days": "{count} ngày",
     "h": "giờ",
     "m": "phút",
-    "last7": "7 ngày qua",
+    "last7": "Tuần này",
     "topTasks": "Thời gian dành cho",
-    "untitled": "(không tên)",
+    "untitled": "Không gắn công việc",
     "todaySessions": "Phiên hôm nay",
     "noSessions": "Chưa có phiên nào hôm nay.",
     "status": {
@@ -261,7 +283,6 @@
     "giveUpBody": "Công trình đang xây sẽ thành đống đổ nát. Phiên tập trung chỉ hoàn thành khi hết giờ.",
     "keepGoing": "Làm tiếp",
     "giveUp": "Bỏ phiên",
-    "leftRuin": "Bạn rời đi quá 15 giây nên công trình đã bỏ dở.",
     "leftBack": "Công nhân đã dừng tay chờ bạn quay lại.",
     "mapLabel": "Bản đồ thành phố, {count} công trình",
     "zoomIn": "Phóng to",
@@ -306,6 +327,21 @@
     "pickHint": "Chọn một công trình để xem chi tiết.",
     "cardTitle": "Thành phố của bạn",
     "cardEmpty": "Chưa có công trình nào. Hoàn thành một phiên để xây cái đầu tiên.",
-    "cardSummary": "{count} công trình"
+    "cardSummary": "{count} công trình",
+    "doneTitle": "Xong phiên tập trung",
+    "doneBody": "{minutes} phút tập trung.",
+    "doneBodyOn": "{minutes} phút cho {label}.",
+    "leftRuinBody": "Bạn rời app trong phiên nghiêm ngặt nên công trình bị bỏ dở. Lần sau xây lại nhé.",
+    "whileAway": "Trong lúc bạn vắng mặt",
+    "takeBreak": "Nghỉ · {minutes} phút",
+    "takeLongBreak": "Nghỉ dài · {minutes} phút",
+    "collection": "Bộ sưu tập",
+    "collectionSubtitle": "Mọi công trình có thể mở khoá. Tập trung càng lâu, công trình càng lớn.",
+    "builtTimes": "Đã xây {count} lần",
+    "lockedAt": "Mở khi đủ {at} tập trung",
+    "needsSession": "Cần phiên {minutes}′",
+    "collected": "Đã có {have}/{total}",
+    "notYet": "Chưa xây",
+    "backToCity": "Về thành phố"
   }
 }

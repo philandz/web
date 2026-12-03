@@ -67,15 +67,18 @@ export function FocusMiniPlayer() {
           </span>
           <span className="font-mono text-base font-semibold tabular-nums text-foreground">{formatClock(remaining)}</span>
         </button>
-        <button
-          type="button"
-          disabled={act.isPending}
-          onClick={() => act.mutate({ action: running ? "pause" : "resume", id: current.id })}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary hover:bg-primary/20"
-          aria-label={running ? t("pause") : t("resume")}
-        >
-          {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-        </button>
+        {/* Out of pauses (city): only the page offers giving up. */}
+        {running && current.pauses_left === 0 ? null : (
+          <button
+            type="button"
+            disabled={act.isPending}
+            onClick={() => act.mutate({ action: running ? "pause" : "resume", id: current.id })}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary hover:bg-primary/20"
+            aria-label={running ? t("pause") : t("resume")}
+          >
+            {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+          </button>
+        )}
       </div>
     </div>
   );

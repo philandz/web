@@ -8,10 +8,13 @@ import {
   focusDone,
   formatClock,
   formatMinutes,
+  mondayOf,
   nextKind,
   parseSettings,
   progressAt,
   remainingAt,
+  resumesIn,
+  snapMinutes,
 } from "./timer";
 
 const session = (over: Partial<LiveSession> = {}): LiveSession => ({
@@ -69,5 +72,35 @@ describe("pomodoro timer", () => {
     expect(parseSettings("{oops")).toEqual(DEFAULT_SETTINGS);
     const s = parseSettings(JSON.stringify({ focus: 500, shortBreak: 0, longEvery: 3, sound: false }));
     expect(s).toMatchObject({ focus: 180, shortBreak: 1, longEvery: 3, sound: false });
+  });
+});
+
+describe("pause limit, city durations, week", () => {
+  it("counts down to a limited pause's automatic resume", () => {
+    const s = { status: "paused", pause_resumes_at: 1_300, server_now: 1_100, fetched_at: 50_000 } as LiveSession;
+    expect(resumesIn(s, 50_000)).toBe(200);
+    expect(resumesIn(s, 50_000 + 60_000)).toBe(140);
+    expect(resumesIn(s, 50_000 + 999_000)).toBe(0);
+    expect(resumesIn({ ...s, pause_resumes_at: 0 }, 50_000)).toBeNull();
+    expect(resumesIn({ ...s, status: "running" }, 50_000)).toBeNull();
+  });
+
+  it("snaps a focus length to the nearest city duration", () => {
+    const d = [10, 25, 45, 60, 90, 120];
+    expect(snapMinutes(25, d)).toBe(25);
+    expect(snapMinutes(50, d)).toBe(45);
+    expect(snapMinutes(15, d)).toBe(10);
+    expect(snapMinutes(180, d)).toBe(120);
+  });
+
+  it("finds the Monday of a week", () => {
+    expect(mondayOf("2026-12-03")).toBe("2026-11-30"); // Thursday
+    expect(mondayOf("2026-11-30")).toBe("2026-11-30");
+    expect(mondayOf("2026-12-06")).toBe("2026-11-30"); // Sunday
+  });
+
+  it("reads the background sound settings", () => {
+    expect(parseSettings(JSON.stringify({ ambient: "rain", ambientVolume: 0.7 }))).toMatchObject({ ambient: "rain", ambientVolume: 0.7 });
+    expect(parseSettings(JSON.stringify({ ambient: "jazz", ambientVolume: 3 }))).toMatchObject({ ambient: "off", ambientVolume: 0.4 });
   });
 });

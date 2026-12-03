@@ -5,21 +5,21 @@ import { Coffee, Flame, ListChecks, Sofa, Target, Timer } from "lucide-react";
 
 import { CityCard } from "@/components/focus/city/city-card";
 import { addDays, todayYmd } from "@/lib/date/calendar";
-import { formatMinutes } from "@/lib/focus/timer";
+import { formatMinutes, mondayOf } from "@/lib/focus/timer";
 import { cn } from "@/lib/utils";
 import { useFocusStatsQuery, useSessionsQuery } from "@/modules/focus/hooks";
 import type { FocusSession } from "@/services/focus-service";
 
 const KIND_ICON = { focus: Target, short_break: Coffee, long_break: Sofa } as const;
 
-/** Today, the last 7 days and what the time went to. */
+/** Today, this week (Monday to Sunday) and what the time went to. */
 export function FocusStatsPanel({ orgId }: { orgId: string }) {
   const t = useTranslations("focus.stats");
   const tk = useTranslations("focus.pomodoro.kinds");
   const locale = useLocale();
   const today = todayYmd();
-  const from = addDays(today, -6);
-  const { data: stats } = useFocusStatsQuery(orgId, from, today);
+  const from = mondayOf(today);
+  const { data: stats } = useFocusStatsQuery(orgId, from, addDays(from, 6));
   const { data: sessions = [] } = useSessionsQuery(orgId, today, today);
   const fm = (m: number) => formatMinutes(m, t("h"), t("m"));
   const days = stats?.days ?? [];
@@ -38,12 +38,13 @@ export function FocusStatsPanel({ orgId }: { orgId: string }) {
 
       <section className="surface-panel rounded-2xl p-5">
         <h2 className="mb-3 text-sm font-semibold text-foreground">{t("last7")}</h2>
-        <div className="flex h-28 items-end gap-2" role="list">
+        {/* Columns stretch to the full height, so each bar's % height has something to be a % of. */}
+        <div className="flex h-28 gap-2" role="list">
           {days.map((d) => (
             <div key={d.date} role="listitem" className="flex flex-1 flex-col items-center gap-1" title={`${d.date}: ${fm(d.focus_minutes)}`}>
-              <div className="flex w-full flex-1 items-end">
+              <div className="flex min-h-0 w-full flex-1 items-end">
                 <div
-                  className={cn("w-full rounded-md", d.focus_minutes ? "" : "bg-muted")}
+                  className={cn("w-full rounded-md", d.focus_minutes ? "" : "bg-muted", d.date > today && "opacity-40")}
                   style={{
                     height: `${Math.max(4, (d.focus_minutes / max) * 100)}%`,
                     background: d.focus_minutes ? `hsl(var(--module-focus) / ${d.date === today ? 1 : 0.55})` : undefined,

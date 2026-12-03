@@ -21,9 +21,13 @@ test.describe('Life OS: Pomodoro', () => {
 
     // With Focus City on there is no "Done early": only give up.
     await expect(page.getByRole('button', { name: 'Done early' })).toHaveCount(0);
-    await page.getByRole('button', { name: /Give up|Discard this session/ }).first().click();
-    const confirm = page.getByRole('alertdialog').or(page.getByRole('dialog'));
-    if (await confirm.count()) await confirm.getByRole('button', { name: 'Give up' }).click();
+    // One pause per focus session: it's used, so the button is gone.
+    await expect(page.getByText('No pause left')).toBeVisible();
+    await page.getByRole('button', { name: 'Give up' }).click();
+    // Under a minute: "Discard" (no ruin); "Keep going" is the main choice.
+    const confirm = page.getByRole('dialog');
+    await expect(confirm.getByRole('button', { name: 'Keep going' })).toBeFocused();
+    await confirm.getByRole('button', { name: 'Discard' }).click();
     await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
   });
 

@@ -30,6 +30,10 @@ export interface FocusSession {
   strict?: boolean;
   end_reason?: string;
   building?: Building | null;
+  /** Pauses still allowed (-1 = no limit; the city allows one per focus session). */
+  pauses_left?: number;
+  /** While paused under the limit: when the timer resumes by itself (server seconds); else 0. */
+  pause_resumes_at?: number;
 }
 
 /** A session as read by this browser: `fetched_at` (client ms) lets the countdown run locally. */
@@ -182,6 +186,12 @@ export const focusService = {
   finish: (id: string, note = "") =>
     apiClient.post<FocusSession>(`${BASE}/sessions/${enc(id)}/finish`, { note }).then(live),
   cancel: (id: string) => apiClient.post<FocusSession>(`${BASE}/sessions/${enc(id)}/cancel`, {}).then(live),
+  /** The latest focus session that ended while you weren't watching (null when none). */
+  async unseen(): Promise<FocusSession | null> {
+    const res = await apiClient.get<{ session?: FocusSession | null }>(`${BASE}/sessions/unseen`);
+    return res.session ?? null;
+  },
+  markSeen: (id: string) => apiClient.post<unknown>(`${BASE}/sessions/${enc(id)}/seen`, {}),
   /** Strict mode: the tab was left too long. */
   abandon: (id: string) => apiClient.post<FocusSession>(`${BASE}/sessions/${enc(id)}/abandon`, {}).then(live),
   async catalog(orgId: string): Promise<CityCatalog> {

@@ -8,17 +8,21 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PRESETS, type PomodoroSettings, type PresetKey } from "@/lib/focus/timer";
+import { SelectNative } from "@/components/ui/select";
+import { PRESETS, snapMinutes, type PomodoroSettings, type PresetKey } from "@/lib/focus/timer";
 import { cn } from "@/lib/utils";
 
 export function PomodoroSettingsDialog({
   open,
   settings,
+  cityDurations,
   onSave,
   onClose,
 }: {
   open: boolean;
   settings: PomodoroSettings;
+  /** Focus City on: the focus length is one of these (the same choice as the duration chips). */
+  cityDurations?: readonly number[];
   onSave: (s: PomodoroSettings) => void;
   onClose: () => void;
 }) {
@@ -60,25 +64,41 @@ export function PomodoroSettingsDialog({
           <DialogTitle>{t("title")}</DialogTitle>
         </DialogHeader>
         <div className="space-y-4 py-1">
-          <div className="flex flex-wrap gap-2">
-            {(Object.keys(PRESETS) as PresetKey[]).map((k) => (
-              <button
-                key={k}
-                type="button"
-                onClick={() => setDraft({ ...draft, ...PRESETS[k] })}
-                className={cn(
-                  "rounded-full border px-3 py-1.5 text-sm",
-                  activePreset === k ? "border-primary bg-primary/10 text-primary" : "border-border text-foreground hover:bg-muted",
-                )}
-              >
-                {t(`presets.${k}`, PRESETS[k])}
-              </button>
-            ))}
-          </div>
+          {cityDurations ? null : (
+            <div className="flex flex-wrap gap-2">
+              {(Object.keys(PRESETS) as PresetKey[]).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setDraft({ ...draft, ...PRESETS[k] })}
+                  className={cn(
+                    "rounded-full border px-3 py-1.5 text-sm",
+                    activePreset === k ? "border-primary bg-primary/10 text-primary" : "border-border text-foreground hover:bg-muted",
+                  )}
+                >
+                  {t(`presets.${k}`, PRESETS[k])}
+                </button>
+              ))}
+            </div>
+          )}
           <div className="grid grid-cols-3 gap-3">
             <div className="space-y-1.5">
               <Label htmlFor="pomo-focus">{t("focus")}</Label>
-              {num("focus", 1, 180)}
+              {cityDurations ? (
+                <SelectNative
+                  aria-label={t("focus")}
+                  value={String(snapMinutes(draft.focus, cityDurations))}
+                  onValueChange={(v) => setDraft({ ...draft, focus: Number(v) })}
+                >
+                  {cityDurations.map((m) => (
+                    <option key={m} value={m}>
+                      {m}
+                    </option>
+                  ))}
+                </SelectNative>
+              ) : (
+                num("focus", 1, 180)
+              )}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="pomo-shortBreak">{t("shortBreak")}</Label>
@@ -89,7 +109,10 @@ export function PomodoroSettingsDialog({
               {num("longBreak", 1, 90)}
             </div>
           </div>
-          <p className="-mt-2 text-xs text-muted-foreground">{t("minutesHint")}</p>
+          <p className="-mt-2 text-xs text-muted-foreground">
+            {t("minutesHint")}
+            {cityDurations ? ` ${t("cityFocusHint")}` : ""}
+          </p>
           <div className="space-y-1.5">
             <Label htmlFor="pomo-longEvery">{t("longEvery")}</Label>
             {num("longEvery", 2, 8)}

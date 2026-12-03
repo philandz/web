@@ -1,5 +1,5 @@
 import React from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -41,7 +41,7 @@ vi.mock("@/modules/focus/hooks", () => ({
 }));
 vi.mock("@/modules/planner/hooks", () => ({ useTasksQuery: () => ({ data: [] }), useTaskQuery: () => ({ data: undefined }) }));
 vi.mock("@/modules/workspace/hooks", () => ({ useVisibleModules: () => new Set(["focus"]) }));
-vi.mock("@/components/state/toast-provider", () => ({ useToast: () => ({ success: vi.fn(), error: vi.fn() }) }));
+vi.mock("@/components/state/toast-provider", () => ({ useToast: () => ({ success: vi.fn(), error: vi.fn(), info: vi.fn() }) }));
 vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams() }));
 
 const wrap = (ui: React.ReactNode) =>
@@ -96,9 +96,13 @@ describe("PomodoroTimer with Focus City", () => {
     elapsed_seconds: 600, remaining_seconds: 900, server_now: 600, fetched_at: Date.now(), group_key: "home", ...over,
   });
 
-  it("picks a group and a duration, previews the building and sends the group", () => {
+  it("picks a group and a duration under one summary line, then starts", () => {
     cityOn = true;
     wrap(<PomodoroTimer orgId="o1" />);
+    // Folded: the summary says what will be built.
+    expect(screen.getByText("Townhouse")).toBeTruthy();
+    expect(screen.queryByRole("radio", { name: /Nature/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /Change/ }));
     expect(screen.getByText("Builds: Townhouse · 25 min")).toBeTruthy();
     fireEvent.click(screen.getByRole("radio", { name: /Nature/ }));
     fireEvent.click(screen.getByRole("radio", { name: "10′" }));
@@ -107,27 +111,47 @@ describe("PomodoroTimer with Focus City", () => {
     expect(act.mock.calls[0][0]).toMatchObject({ action: "start", input: { kind: "focus", planned_minutes: 10, group_key: "nature" } });
   });
 
-  it("has no early finish for focus, and asks before leaving a ruin", () => {
+  it("has no early finish for focus, and giving up asks first, with Keep going as the main choice", () => {
     cityOn = true;
     current = running();
     wrap(<PomodoroTimer orgId="o1" />);
     expect(screen.queryByText("Done early")).toBeNull();
-    fireEvent.click(screen.getByLabelText("Discard this session"));
+    fireEvent.click(screen.getByRole("button", { name: "Give up" }));
     expect(act).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByText("Give up"));
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByText("Give up this session?")).toBeTruthy();
+    fireEvent.click(within(dialog).getByText("Keep going"));
+    expect(act).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Give up" }));
+    fireEvent.click(within(screen.getByRole("dialog")).getByText("Give up"));
     expect(act.mock.calls[0][0]).toEqual({ action: "cancel", id: "s1" });
   });
 
-  it("gives up without asking in the first minute (no ruin), and breaks can still end early", () => {
+  it("asks in the first minute too (nothing is lost), and breaks can still end early", () => {
     cityOn = true;
     current = running({ elapsed_seconds: 20 });
     wrap(<PomodoroTimer orgId="o1" />);
-    fireEvent.click(screen.getByLabelText("Discard this session"));
+    fireEvent.click(screen.getByRole("button", { name: "Give up" }));
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByText("Discard this session?")).toBeTruthy();
+    fireEvent.click(within(dialog).getByText("Discard"));
     expect(act.mock.calls[0][0]).toEqual({ action: "cancel", id: "s1" });
     cleanup();
     current = running({ kind: "short_break", planned_minutes: 5 });
     wrap(<PomodoroTimer orgId="o1" />);
     expect(screen.getByText("End break")).toBeTruthy();
+  });
+
+  it("allows one pause, and says when a pause resumes by itself", () => {
+    cityOn = true;
+    current = running({ pauses_left: 0 });
+    wrap(<PomodoroTimer orgId="o1" />);
+    expect(screen.getByText("No pause left")).toBeTruthy();
+    expect(screen.queryByText("Pause")).toBeNull();
+    cleanup();
+    current = running({ status: "paused", paused_at: 600, pauses_left: 0, pause_resumes_at: 900, server_now: 700 });
+    wrap(<PomodoroTimer orgId="o1" />);
+    expect(screen.getByText("Resumes by itself in 03:20")).toBeTruthy();
   });
 });
 

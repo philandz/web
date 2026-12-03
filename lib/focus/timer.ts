@@ -11,7 +11,14 @@ export interface PomodoroSettings {
   autoStartBreaks: boolean;
   autoStartFocus: boolean;
   sound: boolean;
+  /** Background sound while a focus session runs. */
+  ambient: AmbientKind;
+  /** 0..1 */
+  ambientVolume: number;
 }
+
+export type AmbientKind = "off" | "rain" | "brown" | "white";
+export const AMBIENT_KINDS: AmbientKind[] = ["off", "rain", "brown", "white"];
 
 export const PRESETS = {
   classic: { focus: 25, shortBreak: 5, longBreak: 15 },
@@ -26,6 +33,8 @@ export const DEFAULT_SETTINGS: PomodoroSettings = {
   autoStartBreaks: false,
   autoStartFocus: false,
   sound: true,
+  ambient: "off",
+  ambientVolume: 0.4,
 };
 
 const clampMinutes = (v: unknown, fallback: number) =>
@@ -44,6 +53,9 @@ export function parseSettings(raw: string | null): PomodoroSettings {
       autoStartBreaks: v.autoStartBreaks === true,
       autoStartFocus: v.autoStartFocus === true,
       sound: v.sound !== false,
+      ambient: AMBIENT_KINDS.includes(v.ambient as AmbientKind) ? (v.ambient as AmbientKind) : "off",
+      ambientVolume:
+        typeof v.ambientVolume === "number" && v.ambientVolume >= 0 && v.ambientVolume <= 1 ? v.ambientVolume : 0.4,
     };
   } catch {
     return DEFAULT_SETTINGS;
@@ -75,6 +87,25 @@ export function remainingAt(s: LiveSession, nowMs: number): number {
 export function progressAt(s: LiveSession, nowMs: number): number {
   const total = s.planned_minutes * 60;
   return total > 0 ? Math.min(1, elapsedAt(s, nowMs) / total) : 0;
+}
+
+/** Seconds until a limited pause resumes by itself (null when the session isn't under one). */
+export function resumesIn(s: LiveSession, nowMs: number): number | null {
+  if (s.status !== "paused" || !s.pause_resumes_at) return null;
+  const serverNow = s.server_now + (nowMs - s.fetched_at) / 1000;
+  return Math.max(0, s.pause_resumes_at - serverNow);
+}
+
+/** The city duration closest to `minutes` (the city only offers a few lengths). */
+export function snapMinutes(minutes: number, options: readonly number[]): number {
+  return options.reduce((best, m) => (Math.abs(m - minutes) < Math.abs(best - minutes) ? m : best), options[0]);
+}
+
+/** Monday of the week of `ymd` (YYYY-MM-DD). */
+export function mondayOf(ymd: string): string {
+  const d = new Date(`${ymd}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
 }
 
 /** "mm:ss", or "h:mm:ss" from an hour. Rounds up so 0:00 means done. */

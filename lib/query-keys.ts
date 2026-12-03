@@ -140,6 +140,7 @@ export const focusKeys = {
   catalog: (orgId: string) => [...focusKeys.all, "catalog", orgId] as const,
   city: (orgId: string, userId: string, from: string, to: string) => [...focusKeys.all, "city", orgId, userId, from, to] as const,
   prefs: () => [...focusKeys.all, "prefs"] as const,
+  unseen: () => [...focusKeys.all, "unseen"] as const,
 };
 
 export const notesKeys = {

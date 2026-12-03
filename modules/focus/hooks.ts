@@ -27,6 +27,29 @@ export function useCurrentSessionQuery(enabled = true) {
   });
 }
 
+/**
+ * A focus session that ended while you weren't watching it (on another page or device, with the
+ * app closed, or given up by strict mode). Read on start, on focus, and after any session change.
+ */
+export function useUnseenSessionQuery(enabled = true) {
+  return useQuery({
+    queryKey: focusKeys.unseen(),
+    queryFn: () => focusService.unseen(),
+    enabled,
+    refetchOnWindowFocus: true,
+    staleTime: 10_000,
+  });
+}
+
+export function useMarkSeenMutation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => focusService.markSeen(id),
+    onMutate: () => qc.setQueryData(focusKeys.unseen(), null),
+    onSettled: () => qc.invalidateQueries({ queryKey: focusKeys.unseen() }),
+  });
+}
+
 export function useFocusStatsQuery(orgId: string | null, from: string, to: string, enabled = true) {
   return useQuery({
     queryKey: focusKeys.stats(orgId ?? "", from, to),

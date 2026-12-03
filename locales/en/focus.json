@@ -5,7 +5,7 @@
   "moduleOffAction": "Open Modules",
   "pomodoro": {
     "title": "Pomodoro",
-    "subtitle": "Focus one session at a time, with short breaks in between. The timer runs on the server: reloading or switching devices keeps it right.",
+    "subtitle": "One thing at a time, with breaks in between.",
     "modeLabel": "Session type",
     "kinds": {
       "focus": "Focus",
@@ -60,20 +60,42 @@
       "notifyAsk": "Get notified when time is up, even in another tab.",
       "notifyAllow": "Allow",
       "cancel": "Cancel",
-      "save": "Save"
+      "save": "Save",
+      "cityFocusHint": "With Focus City on, the focus length is one of the city durations."
     },
-    "siteLabel": "Building site"
+    "siteLabel": "Building site",
+    "giveUp": "Give up",
+    "discard": "Discard",
+    "pausesLeft": "{count, plural, =0 {No pause left} one {# pause left} other {# pauses left}}",
+    "pauseUsed": "This session has used its pause.",
+    "resumesIn": "Resumes by itself in {time}",
+    "zen": "Focus mode",
+    "zenExit": "Exit focus mode (Esc)",
+    "zenHint": "F: focus mode",
+    "ambient": "Background sound",
+    "ambientHint": "Plays while a focus session runs.",
+    "ambientKinds": {
+      "off": "Off",
+      "rain": "Rain",
+      "brown": "Deep noise",
+      "white": "White noise"
+    },
+    "change": "Change",
+    "strictOn": "Strict",
+    "discardTitle": "Discard this session?",
+    "discardBody": "It's less than a minute old: nothing is built and no ruin is left.",
+    "discardPlain": "The time so far won't count."
   },
   "stats": {
     "today": "Today",
-    "week": "7 days",
+    "week": "This week",
     "streak": "Streak",
     "days": "{count, plural, one {# day} other {# days}}",
     "h": "h",
     "m": "min",
-    "last7": "Last 7 days",
+    "last7": "This week",
     "topTasks": "Time went to",
-    "untitled": "(untitled)",
+    "untitled": "No task",
     "todaySessions": "Today's sessions",
     "noSessions": "No sessions yet today.",
     "status": {
@@ -261,7 +283,6 @@
     "giveUpBody": "The building under construction becomes a ruin. A focus session only completes when time is up.",
     "keepGoing": "Keep going",
     "giveUp": "Give up",
-    "leftRuin": "You were away for more than 15 seconds, so the building was abandoned.",
     "leftBack": "The builders waited for you to come back.",
     "mapLabel": "City map, {count, plural, one {# building} other {# buildings}}",
     "zoomIn": "Zoom in",
@@ -306,6 +327,21 @@
     "pickHint": "Pick a building to see its details.",
     "cardTitle": "Your city",
     "cardEmpty": "No buildings yet. Finish a session to build the first one.",
-    "cardSummary": "{count, plural, one {# building} other {# buildings}}"
+    "cardSummary": "{count, plural, one {# building} other {# buildings}}",
+    "doneTitle": "Focus session complete",
+    "doneBody": "{minutes} min of focus.",
+    "doneBodyOn": "{minutes} min on {label}.",
+    "leftRuinBody": "You left the app during a strict session, so the site was abandoned. Build again next time.",
+    "whileAway": "While you were away",
+    "takeBreak": "Break · {minutes} min",
+    "takeLongBreak": "Long break · {minutes} min",
+    "collection": "Collection",
+    "collectionSubtitle": "Every building you can unlock. Longer focus unlocks bigger ones.",
+    "builtTimes": "Built {count}×",
+    "lockedAt": "Unlocks at {at} of focus",
+    "needsSession": "Needs a {minutes}′ session",
+    "collected": "{have} of {total} collected",
+    "notYet": "Not built yet",
+    "backToCity": "Back to the city"
   }
 }
