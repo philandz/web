@@ -1,10 +1,18 @@
 /**
- * Appearance preferences (ADR-0005): theme, light/dark mode, module colours and
- * font size. Stored per user by identity (`/api/identity/me/preferences`) and
- * cached in localStorage so the theme applies before the request returns.
+ * Appearance preferences (ADR-0005, ADR-0006): theme, light/dark mode, module
+ * colours and font size. Stored per user by identity (`/api/identity/me/preferences`)
+ * and cached in localStorage so the theme applies before the request returns.
+ *
+ * With the UI refresh flag on, the theme is one of the 13 ADR-0006 skins (old ids
+ * map to the nearest one) and is applied as `data-skin`. With the flag off the
+ * ADR-0005 palettes apply as `data-theme`, as before.
  */
 
-export type ThemeId = "light" | "dark" | "neon-lime" | "cotton-candy" | "ocean" | "sunset";
+import { isFeatureEnabled } from "./features";
+import { isDarkOnly, SKIN_IDS, skinOf, type LegacyThemeId } from "./themes/registry";
+import type { SkinId } from "./themes/tokens";
+
+export type ThemeId = LegacyThemeId | SkinId;
 export type ColorMode = "system" | "light" | "dark";
 export type FontScale = "sm" | "md" | "lg";
 export type ModuleKey = "finance" | "planner" | "focus" | "notes" | "tools" | "review";
@@ -42,14 +50,21 @@ export const DEFAULT_PREFERENCES: Preferences = {
   hiddenModules: [],
 };
 
-/** What to put on <html>: next-themes mode, data-theme, data-font-scale. */
+/** What to put on <html>: next-themes mode, data-theme (ADR-0005) or data-skin (ADR-0006), data-font-scale. */
 export interface ResolvedAppearance {
   mode: ColorMode;
   palette: ThemeId | null;
+  skin?: SkinId | null;
   fontScale: FontScale;
 }
 
-export function resolveAppearance(p: Preferences): ResolvedAppearance {
+export function resolveAppearance(p: Preferences, refresh: boolean = isFeatureEnabled("uiRefresh")): ResolvedAppearance {
+  if (refresh) {
+    const skin = skinOf(p.theme);
+    // A saved ADR-0005 "dark" theme meant dark mode.
+    const followed: ColorMode = p.theme === "dark" && p.colorMode === "system" ? "dark" : p.colorMode;
+    return { mode: isDarkOnly(skin) ? "dark" : followed, palette: null, skin, fontScale: p.fontScale };
+  }
   const info = THEMES.find((t) => t.id === p.theme);
   if (!info || p.theme === "light" || p.theme === "dark") {
     // Default palette: "dark" saved by older clients means the default theme in dark mode.
@@ -59,7 +74,7 @@ export function resolveAppearance(p: Preferences): ResolvedAppearance {
   return { mode: info.mode === "dark" ? "dark" : "light", palette: info.id, fontScale: p.fontScale };
 }
 
-const THEME_IDS: ThemeId[] = ["light", "dark", "neon-lime", "cotton-candy", "ocean", "sunset"];
+const THEME_IDS: ThemeId[] = ["light", "dark", "neon-lime", "cotton-candy", "ocean", "sunset", ...SKIN_IDS];
 const MODES: ColorMode[] = ["system", "light", "dark"];
 const SCALES: FontScale[] = ["sm", "md", "lg"];
 const MODULES: ModuleKey[] = ["finance", "planner", "focus", "notes", "tools", "review"];
@@ -112,6 +127,8 @@ export function writeCachedPreferences(p: Preferences) {
 export function applyAppearanceAttributes(r: ResolvedAppearance, moduleColors: boolean, root: HTMLElement = document.documentElement) {
   if (r.palette) root.setAttribute("data-theme", r.palette);
   else root.removeAttribute("data-theme");
+  if (r.skin) root.setAttribute("data-skin", r.skin);
+  else root.removeAttribute("data-skin");
   if (r.fontScale === "md") root.removeAttribute("data-font-scale");
   else root.setAttribute("data-font-scale", r.fontScale);
   root.setAttribute("data-module-colors", moduleColors ? "on" : "off");

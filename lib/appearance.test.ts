@@ -40,3 +40,28 @@ describe("applyAppearanceAttributes", () => {
     expect(el.hasAttribute("data-font-scale")).toBe(false);
   });
 });
+
+describe("resolveAppearance with the UI refresh (ADR-0006)", () => {
+  it("maps old ids to the nearest skin and keeps the chosen mode", () => {
+    expect(resolveAppearance(DEFAULT_PREFERENCES, true)).toEqual({ mode: "system", palette: null, skin: "almanac", fontScale: "md" });
+    expect(resolveAppearance({ ...DEFAULT_PREFERENCES, theme: "dark" }, true)).toMatchObject({ mode: "dark", skin: "almanac" });
+    expect(resolveAppearance({ ...DEFAULT_PREFERENCES, theme: "cotton-candy", colorMode: "dark" }, true)).toMatchObject({ mode: "dark", skin: "candy" });
+    expect(resolveAppearance({ ...DEFAULT_PREFERENCES, theme: "ocean" }, true)).toMatchObject({ skin: "celadon" });
+  });
+  it("keeps Deep night dark whatever the mode", () => {
+    expect(resolveAppearance({ ...DEFAULT_PREFERENCES, theme: "deep-night", colorMode: "light" }, true)).toMatchObject({ mode: "dark", skin: "deep-night" });
+    expect(resolveAppearance({ ...DEFAULT_PREFERENCES, theme: "sunset" }, true)).toMatchObject({ mode: "dark", skin: "deep-night" });
+  });
+  it("falls back to the default palette when the flag is off and a new id is saved", () => {
+    expect(resolveAppearance({ ...DEFAULT_PREFERENCES, theme: "zen", colorMode: "light" }, false)).toEqual({ mode: "light", palette: null, fontScale: "md" });
+  });
+  it("accepts the new ids from the API and writes data-skin", () => {
+    expect(parsePreferences({ theme: "high-contrast" }).theme).toBe("high-contrast");
+    const el = document.createElement("html");
+    applyAppearanceAttributes({ mode: "dark", palette: null, skin: "tet", fontScale: "md" }, true, el);
+    expect(el.getAttribute("data-skin")).toBe("tet");
+    expect(el.hasAttribute("data-theme")).toBe(false);
+    applyAppearanceAttributes({ mode: "system", palette: null, fontScale: "md" }, true, el);
+    expect(el.hasAttribute("data-skin")).toBe(false);
+  });
+});

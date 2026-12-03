@@ -25,6 +25,12 @@
   --income: 160 80% 27%;
   --expense: 356 76% 48%;
   --info: 217 91% 60%;
+  /* ADR-0006: status colours, tint and mark (themes override them in styles/themes.css) */
+  --good: 162.9 93.5% 24.3%;
+  --warn: 26 90.5% 37.1%;
+  --bad: 0 73.7% 41.8%;
+  --mark: 202 92% 49%;
+  --wash: 220 16% 94%;
 }
 
 .dark {
@@ -49,6 +55,11 @@
   --income: 156 70% 46%;
   --expense: 355 78% 64%;
   --info: 214 90% 66%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 91.1% 71.4%;
+  --mark: 201 94% 60%;
+  --wash: 236 24% 19%;
 }
 
 /* ---------------------------------------------------------------------------
@@ -326,4 +337,28 @@ html[data-module-colors="off"] {
 }
 .philandz-calendar .fc-list-day-cushion {
   background: hsl(var(--muted));
+}
+
+/* ---------------------------------------------------------------------------
+ * ADR-0006 skins (UI refresh flag). Tokens live in styles/themes.css; these rules
+ * only read them. Font size: the theme's base size, nudged by data-font-scale.
+ * ------------------------------------------------------------------------- */
+html[data-font-scale="sm"] { --scale-delta: -1px; }
+html[data-font-scale="lg"] { --scale-delta: 1px; }
+html[data-skin] { font-size: calc(var(--base-size, 16px) + var(--scale-delta, 0px)); }
+html[data-skin] body {
+  background-image: none;
+  font-family: var(--font-body), sans-serif;
+}
+html[data-skin] :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  letter-spacing: -0.01em;
+}
+.font-num {
+  font-family: var(--font-num, inherit);
+  font-variant-numeric: tabular-nums;
+}
+html[data-skin="high-contrast"] :focus-visible {
+  outline: 3px solid #ffbf00;
+  outline-offset: 2px;
 }

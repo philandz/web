@@ -52,11 +52,17 @@ const config: Config = {
         highlight: "hsl(var(--highlight))",
         income: "hsl(var(--income))",
         expense: "hsl(var(--expense))",
-        info: "hsl(var(--info))"
+        info: "hsl(var(--info))",
+        // ADR-0006: status, tint and mark take an opacity modifier (bg-good/10)
+        good: "hsl(var(--good) / <alpha-value>)",
+        warn: "hsl(var(--warn) / <alpha-value>)",
+        bad: "hsl(var(--bad) / <alpha-value>)",
+        mark: "hsl(var(--mark) / <alpha-value>)",
+        wash: "hsl(var(--wash) / <alpha-value>)"
       },
       boxShadow: {
-        soft: "0 2px 8px rgba(15, 23, 42, 0.06)",
-        float: "0 10px 30px rgba(15, 23, 42, 0.08)"
+        soft: "var(--shadow-card, 0 2px 8px rgba(15, 23, 42, 0.06))",
+        float: "var(--shadow-card, 0 10px 30px rgba(15, 23, 42, 0.08))"
       },
       backgroundImage: {
         "brand-gradient": "linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)))"
@@ -87,12 +93,16 @@ const config: Config = {
           "100%": { transform: "translateX(100%)" }
         }
       },
+      // ADR-0006 skins set --r-*; without a skin the ADR-0005 scale applies.
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-        xl: "calc(var(--radius) + 4px)",
-        "2xl": "calc(var(--radius) + 8px)"
+        lg: "var(--r-lg, var(--radius))",
+        md: "var(--r-md, calc(var(--radius) - 2px))",
+        sm: "var(--r-sm, calc(var(--radius) - 4px))",
+        xl: "var(--r-xl, calc(var(--radius) + 4px))",
+        "2xl": "var(--r-2xl, calc(var(--radius) + 8px))",
+        "3xl": "var(--r-3xl, 1.5rem)",
+        control: "var(--radius-control, calc(var(--radius) - 2px))",
+        card: "var(--radius-card, calc(var(--radius) + 4px))"
       },
       animation: {
         "fade-in-up": "fade-in-up 420ms ease-out",

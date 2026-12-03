@@ -17,6 +17,8 @@
     "test:e2e:sharing": "playwright test e2e/sharing.spec.ts",
     "test:e2e:invest-budget": "playwright test e2e/invest-budget-full-flow.spec.ts",
     "lint": "next lint",
+    "gen:themes": "GEN_THEMES=1 vitest run lib/themes/themes.test.ts",
+    "check:contrast": "vitest run lib/themes/themes.test.ts",
     "test": "vitest run",
     "test:watch": "vitest"
   },

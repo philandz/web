@@ -1,0 +1,994 @@
+/* Generated from lib/themes/tokens.ts by `npm run gen:themes` (ADR-0006). Do not edit. */
+
+html[data-skin="almanac"],
+html[data-skin="almanac"] body {
+  --radius: 0px;
+  --radius-control: 2px;
+  --radius-card: 0px;
+  --r-sm: 2px;
+  --r-md: 2px;
+  --r-lg: 2px;
+  --r-xl: 0px;
+  --r-2xl: 0px;
+  --r-3xl: 0px;
+  --card-border: 1px;
+  --shadow-card: none;
+  --font-heading: var(--font-vietnam);
+  --font-body: var(--font-vietnam);
+  --font-num: var(--font-vietnam);
+  --base-size: 16px;
+  --background: 215 20.7% 88.6%;
+  --foreground: 213.3 31% 11.4%;
+  --card: 216 33.3% 97.1%;
+  --card-foreground: 213.3 31% 11.4%;
+  --primary: 330.2 70.5% 35.9%;
+  --primary-foreground: 337.5 100% 98.4%;
+  --secondary: 215 20.7% 88.6%;
+  --secondary-foreground: 213.3 31% 11.4%;
+  --muted: 215 20.7% 88.6%;
+  --muted-foreground: 213.6 12.8% 38.2%;
+  --accent: 330.2 70.5% 35.9%;
+  --accent-foreground: 216 33.3% 97.1%;
+  --border: 215.3 19.5% 82.9%;
+  --input: 215.3 19.5% 82.9%;
+  --ring: 330.2 70.5% 35.9%;
+  --highlight: 330.2 70.5% 35.9%;
+  --mark: 330.2 70.5% 35.9%;
+  --wash: 334.3 53.8% 92.4%;
+  --good: 162.9 93.5% 24.3%;
+  --warn: 26 90.5% 37.1%;
+  --bad: 0 73.7% 41.8%;
+  --info: 201.3 96.3% 32.2%;
+  --income: 162.9 93.5% 24.3%;
+  --expense: 0 73.7% 41.8%;
+  --destructive: 0 73.7% 41.8%;
+  --destructive-foreground: 216 33.3% 97.1%;
+}
+
+html.dark[data-skin="almanac"],
+html.dark[data-skin="almanac"] body {
+  --background: 214.3 24.1% 11.4%;
+  --foreground: 213.3 24.3% 92.7%;
+  --card: 213.8 21.6% 14.5%;
+  --card-foreground: 213.3 24.3% 92.7%;
+  --primary: 334.9 65.2% 68.4%;
+  --primary-foreground: 332 55.6% 10.6%;
+  --secondary: 214.3 24.1% 11.4%;
+  --secondary-foreground: 213.3 24.3% 92.7%;
+  --muted: 214.3 24.1% 11.4%;
+  --muted-foreground: 213.6 14.1% 65.3%;
+  --accent: 334.9 65.2% 68.4%;
+  --accent-foreground: 213.8 21.6% 14.5%;
+  --border: 213 17.9% 22%;
+  --input: 213 17.9% 22%;
+  --ring: 334.9 65.2% 68.4%;
+  --highlight: 334.9 65.2% 68.4%;
+  --mark: 334.9 65.2% 68.4%;
+  --wash: 327.3 23.4% 18.4%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 90.6% 70.8%;
+  --info: 198.4 93.2% 59.6%;
+  --income: 158.1 64.4% 51.6%;
+  --expense: 0 90.6% 70.8%;
+  --destructive: 0 90.6% 70.8%;
+  --destructive-foreground: 213.8 21.6% 14.5%;
+}
+
+html[data-skin="private-bank"],
+html[data-skin="private-bank"] body {
+  --radius: 4px;
+  --radius-control: 4px;
+  --radius-card: 4px;
+  --r-sm: 4px;
+  --r-md: 4px;
+  --r-lg: 4px;
+  --r-xl: 4px;
+  --r-2xl: 4px;
+  --r-3xl: 8px;
+  --card-border: 1px;
+  --shadow-card: 0 1px 2px rgba(31,42,36,.08);
+  --font-heading: var(--ff-source-serif);
+  --font-body: var(--font-vietnam);
+  --font-num: var(--ff-source-serif);
+  --base-size: 16px;
+  --background: 38.6 38.9% 92.9%;
+  --foreground: 147.3 15.1% 14.3%;
+  --card: 40 52.9% 96.7%;
+  --card-foreground: 147.3 15.1% 14.3%;
+  --primary: 157 43.9% 21%;
+  --primary-foreground: 41.2 47.1% 93.3%;
+  --secondary: 38.6 38.9% 92.9%;
+  --secondary-foreground: 147.3 15.1% 14.3%;
+  --muted: 38.6 38.9% 92.9%;
+  --muted-foreground: 126.7 4.6% 38.6%;
+  --accent: 32.3 49.8% 46.1%;
+  --accent-foreground: 147.3 15.1% 14.3%;
+  --border: 39.1 28.4% 84.1%;
+  --input: 39.1 28.4% 84.1%;
+  --ring: 157 43.9% 21%;
+  --highlight: 32.3 49.8% 46.1%;
+  --mark: 32.3 49.8% 46.1%;
+  --wash: 41.7 35.4% 87.3%;
+  --good: 162.9 93.5% 24.3%;
+  --warn: 26 90.5% 37.1%;
+  --bad: 0 73.7% 41.8%;
+  --info: 201.3 96.3% 32.2%;
+  --income: 162.9 93.5% 24.3%;
+  --expense: 0 73.7% 41.8%;
+  --destructive: 0 73.7% 41.8%;
+  --destructive-foreground: 40 52.9% 96.7%;
+}
+
+html.dark[data-skin="private-bank"],
+html.dark[data-skin="private-bank"] body {
+  --background: 150 18.2% 8.6%;
+  --foreground: 40 32.1% 89%;
+  --card: 150 17.2% 11.4%;
+  --card-foreground: 40 32.1% 89%;
+  --primary: 152.6 30.9% 56.9%;
+  --primary-foreground: 150 30% 7.8%;
+  --secondary: 150 18.2% 8.6%;
+  --secondary-foreground: 40 32.1% 89%;
+  --muted: 150 18.2% 8.6%;
+  --muted-foreground: 98.2 6.1% 64.5%;
+  --accent: 33.8 57.7% 62%;
+  --accent-foreground: 150 17.2% 11.4%;
+  --border: 150 12.5% 18.8%;
+  --input: 150 12.5% 18.8%;
+  --ring: 152.6 30.9% 56.9%;
+  --highlight: 33.8 57.7% 62%;
+  --mark: 33.8 57.7% 62%;
+  --wash: 140 17.2% 17.1%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 90.6% 70.8%;
+  --info: 198.4 93.2% 59.6%;
+  --income: 158.1 64.4% 51.6%;
+  --expense: 0 90.6% 70.8%;
+  --destructive: 0 90.6% 70.8%;
+  --destructive-foreground: 150 17.2% 11.4%;
+}
+
+html[data-skin="ledger-blue"],
+html[data-skin="ledger-blue"] body {
+  --radius: 4px;
+  --radius-control: 4px;
+  --radius-card: 4px;
+  --r-sm: 4px;
+  --r-md: 4px;
+  --r-lg: 4px;
+  --r-xl: 4px;
+  --r-2xl: 4px;
+  --r-3xl: 8px;
+  --card-border: 1px;
+  --shadow-card: none;
+  --font-heading: var(--ff-inter);
+  --font-body: var(--ff-inter);
+  --font-num: var(--ff-jetbrains);
+  --base-size: 16px;
+  --background: 214.3 46.7% 97.1%;
+  --foreground: 215.7 59.5% 15.5%;
+  --card: 0 0% 100%;
+  --card-foreground: 215.7 59.5% 15.5%;
+  --primary: 223.8 74.2% 47.1%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 214.3 46.7% 97.1%;
+  --secondary-foreground: 215.7 59.5% 15.5%;
+  --muted: 214.3 46.7% 97.1%;
+  --muted-foreground: 216.6 20.4% 39.4%;
+  --accent: 223.8 74.2% 47.1%;
+  --accent-foreground: 0 0% 100%;
+  --border: 215 41.4% 88.6%;
+  --input: 215 41.4% 88.6%;
+  --ring: 223.8 74.2% 47.1%;
+  --highlight: 223.8 74.2% 47.1%;
+  --mark: 223.8 74.2% 47.1%;
+  --wash: 220 75% 93.7%;
+  --good: 162.9 93.5% 24.3%;
+  --warn: 26 90.5% 37.1%;
+  --bad: 0 73.7% 41.8%;
+  --info: 201.3 96.3% 32.2%;
+  --income: 162.9 93.5% 24.3%;
+  --expense: 0 73.7% 41.8%;
+  --destructive: 0 73.7% 41.8%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+html.dark[data-skin="ledger-blue"],
+html.dark[data-skin="ledger-blue"] body {
+  --background: 218.4 49% 10%;
+  --foreground: 217.9 51.4% 92.7%;
+  --card: 220 50.6% 15.1%;
+  --card-foreground: 217.9 51.4% 92.7%;
+  --primary: 223.6 100% 74.9%;
+  --primary-foreground: 222.6 65.5% 11.4%;
+  --secondary: 218.4 49% 10%;
+  --secondary-foreground: 217.9 51.4% 92.7%;
+  --muted: 218.4 49% 10%;
+  --muted-foreground: 218.2 25.6% 66.3%;
+  --accent: 223.6 100% 74.9%;
+  --accent-foreground: 220 50.6% 15.1%;
+  --border: 220 39.8% 22.2%;
+  --input: 220 39.8% 22.2%;
+  --ring: 223.6 100% 74.9%;
+  --highlight: 223.6 100% 74.9%;
+  --mark: 223.6 100% 74.9%;
+  --wash: 221.5 49.1% 20.8%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 90.6% 70.8%;
+  --info: 198.4 93.2% 59.6%;
+  --income: 158.1 64.4% 51.6%;
+  --expense: 0 90.6% 70.8%;
+  --destructive: 0 90.6% 70.8%;
+  --destructive-foreground: 220 50.6% 15.1%;
+}
+
+html[data-skin="celadon"],
+html[data-skin="celadon"] body {
+  --radius: 10px;
+  --radius-control: 10px;
+  --radius-card: 10px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 10px;
+  --r-xl: 10px;
+  --r-2xl: 10px;
+  --r-3xl: 14px;
+  --card-border: 1px;
+  --shadow-card: 0 2px 8px rgba(35,48,45,.08);
+  --font-heading: var(--ff-lexend);
+  --font-body: var(--ff-lexend);
+  --font-num: var(--ff-lexend);
+  --base-size: 16px;
+  --background: 105 9.5% 91.8%;
+  --foreground: 166.2 15.7% 16.3%;
+  --card: 80 17.6% 96.7%;
+  --card-foreground: 166.2 15.7% 16.3%;
+  --primary: 172.3 45.3% 33.7%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 105 9.5% 91.8%;
+  --secondary-foreground: 166.2 15.7% 16.3%;
+  --muted: 105 9.5% 91.8%;
+  --muted-foreground: 161.5 6.6% 38.6%;
+  --accent: 17.8 59.5% 44.5%;
+  --accent-foreground: 80 17.6% 96.7%;
+  --border: 120 8.1% 85.5%;
+  --input: 120 8.1% 85.5%;
+  --ring: 172.3 45.3% 33.7%;
+  --highlight: 17.8 59.5% 44.5%;
+  --mark: 17.8 59.5% 44.5%;
+  --wash: 164 27.3% 89.2%;
+  --good: 162.9 93.5% 24.3%;
+  --warn: 26 90.5% 37.1%;
+  --bad: 0 73.7% 41.8%;
+  --info: 201.3 96.3% 32.2%;
+  --income: 162.9 93.5% 24.3%;
+  --expense: 0 73.7% 41.8%;
+  --destructive: 0 73.7% 41.8%;
+  --destructive-foreground: 80 17.6% 96.7%;
+}
+
+html.dark[data-skin="celadon"],
+html.dark[data-skin="celadon"] body {
+  --background: 162.9 13.7% 10%;
+  --foreground: 140 13% 91%;
+  --card: 166.7 13% 13.5%;
+  --card-foreground: 140 13% 91%;
+  --primary: 170 39% 60.8%;
+  --primary-foreground: 169.4 37.8% 8.8%;
+  --secondary: 162.9 13.7% 10%;
+  --secondary-foreground: 140 13% 91%;
+  --muted: 162.9 13.7% 10%;
+  --muted-foreground: 156.9 6.9% 62.9%;
+  --accent: 19 67% 63.1%;
+  --accent-foreground: 166.7 13% 13.5%;
+  --border: 163.6 10.9% 19.8%;
+  --input: 163.6 10.9% 19.8%;
+  --ring: 170 39% 60.8%;
+  --highlight: 19 67% 63.1%;
+  --mark: 19 67% 63.1%;
+  --wash: 168 22.2% 17.6%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 90.6% 70.8%;
+  --info: 198.4 93.2% 59.6%;
+  --income: 158.1 64.4% 51.6%;
+  --expense: 0 90.6% 70.8%;
+  --destructive: 0 90.6% 70.8%;
+  --destructive-foreground: 166.7 13% 13.5%;
+}
+
+html[data-skin="deep-night"],
+html[data-skin="deep-night"] body {
+  --radius: 8px;
+  --radius-control: 8px;
+  --radius-card: 8px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 8px;
+  --r-xl: 8px;
+  --r-2xl: 8px;
+  --r-3xl: 12px;
+  --card-border: 1px;
+  --shadow-card: none;
+  --font-heading: var(--font-vietnam);
+  --font-body: var(--font-vietnam);
+  --font-num: var(--font-vietnam);
+  --base-size: 16px;
+  --background: 225.7 48.8% 8.4%;
+  --foreground: 41.7 39% 88.4%;
+  --card: 222.9 43.8% 12.5%;
+  --card-foreground: 41.7 39% 88.4%;
+  --primary: 36.9 86.5% 62.4%;
+  --primary-foreground: 36.9 76.5% 6.7%;
+  --secondary: 225.7 48.8% 8.4%;
+  --secondary-foreground: 41.7 39% 88.4%;
+  --muted: 225.7 48.8% 8.4%;
+  --muted-foreground: 221.8 16.8% 61.4%;
+  --accent: 36.9 86.5% 62.4%;
+  --accent-foreground: 222.9 43.8% 12.5%;
+  --border: 221.4 37.5% 22%;
+  --input: 221.4 37.5% 22%;
+  --ring: 36.9 86.5% 62.4%;
+  --highlight: 36.9 86.5% 62.4%;
+  --mark: 36.9 86.5% 62.4%;
+  --wash: 240 4.5% 17.3%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 90.6% 70.8%;
+  --info: 198.4 93.2% 59.6%;
+  --income: 158.1 64.4% 51.6%;
+  --expense: 0 90.6% 70.8%;
+  --destructive: 0 90.6% 70.8%;
+  --destructive-foreground: 222.9 43.8% 12.5%;
+}
+
+html.dark[data-skin="deep-night"],
+html.dark[data-skin="deep-night"] body {
+  --background: 225.7 48.8% 8.4%;
+  --foreground: 41.7 39% 88.4%;
+  --card: 222.9 43.8% 12.5%;
+  --card-foreground: 41.7 39% 88.4%;
+  --primary: 36.9 86.5% 62.4%;
+  --primary-foreground: 36.9 76.5% 6.7%;
+  --secondary: 225.7 48.8% 8.4%;
+  --secondary-foreground: 41.7 39% 88.4%;
+  --muted: 225.7 48.8% 8.4%;
+  --muted-foreground: 221.8 16.8% 61.4%;
+  --accent: 36.9 86.5% 62.4%;
+  --accent-foreground: 222.9 43.8% 12.5%;
+  --border: 221.4 37.5% 22%;
+  --input: 221.4 37.5% 22%;
+  --ring: 36.9 86.5% 62.4%;
+  --highlight: 36.9 86.5% 62.4%;
+  --mark: 36.9 86.5% 62.4%;
+  --wash: 240 4.5% 17.3%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 90.6% 70.8%;
+  --info: 198.4 93.2% 59.6%;
+  --income: 158.1 64.4% 51.6%;
+  --expense: 0 90.6% 70.8%;
+  --destructive: 0 90.6% 70.8%;
+  --destructive-foreground: 222.9 43.8% 12.5%;
+}
+
+html[data-skin="candy"],
+html[data-skin="candy"] body {
+  --radius: 16px;
+  --radius-control: 999px;
+  --radius-card: 16px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-2xl: 16px;
+  --r-3xl: 20px;
+  --card-border: 1px;
+  --shadow-card: 0 6px 16px rgba(255,138,101,.16);
+  --font-heading: var(--ff-quicksand);
+  --font-body: var(--ff-nunito);
+  --font-num: var(--ff-nunito);
+  --base-size: 16px;
+  --background: 22.5 100% 96.9%;
+  --foreground: 282.4 15.6% 21.4%;
+  --card: 0 0% 100%;
+  --card-foreground: 282.4 15.6% 21.4%;
+  --primary: 10.5 63% 44.5%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 22.5 100% 96.9%;
+  --secondary-foreground: 282.4 15.6% 21.4%;
+  --muted: 22.5 100% 96.9%;
+  --muted-foreground: 286.7 8% 44.3%;
+  --accent: 160.2 60.9% 36.1%;
+  --accent-foreground: 0 0% 100%;
+  --border: 21.6 51% 90.4%;
+  --input: 21.6 51% 90.4%;
+  --ring: 10.5 63% 44.5%;
+  --highlight: 160.2 60.9% 36.1%;
+  --mark: 160.2 60.9% 36.1%;
+  --wash: 258 83.3% 95.3%;
+  --good: 162.9 93.5% 24.3%;
+  --warn: 26 90.5% 37.1%;
+  --bad: 0 73.7% 41.8%;
+  --info: 201.3 96.3% 32.2%;
+  --income: 162.9 93.5% 24.3%;
+  --expense: 0 73.7% 41.8%;
+  --destructive: 0 73.7% 41.8%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+html.dark[data-skin="candy"],
+html.dark[data-skin="candy"] body {
+  --background: 272 21.7% 13.5%;
+  --foreground: 316.4 35.5% 93.9%;
+  --card: 273.3 20% 17.6%;
+  --card-foreground: 316.4 35.5% 93.9%;
+  --primary: 15.7 100% 76.1%;
+  --primary-foreground: 9.2 44.8% 11.4%;
+  --secondary: 272 21.7% 13.5%;
+  --secondary-foreground: 316.4 35.5% 93.9%;
+  --muted: 272 21.7% 13.5%;
+  --muted-foreground: 290.5 12.4% 70%;
+  --accent: 162.9 60% 72.5%;
+  --accent-foreground: 273.3 20% 17.6%;
+  --border: 272.7 18.3% 23.5%;
+  --input: 272.7 18.3% 23.5%;
+  --ring: 15.7 100% 76.1%;
+  --highlight: 162.9 60% 72.5%;
+  --mark: 162.9 60% 72.5%;
+  --wash: 260.6 25.4% 24.7%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 90.6% 70.8%;
+  --info: 198.4 93.2% 59.6%;
+  --income: 158.1 64.4% 51.6%;
+  --expense: 0 90.6% 70.8%;
+  --destructive: 0 90.6% 70.8%;
+  --destructive-foreground: 273.3 20% 17.6%;
+}
+
+html[data-skin="neon"],
+html[data-skin="neon"] body {
+  --radius: 6px;
+  --radius-control: 6px;
+  --radius-card: 6px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 6px;
+  --r-xl: 6px;
+  --r-2xl: 6px;
+  --r-3xl: 10px;
+  --card-border: 1.5px;
+  --shadow-card: none;
+  --font-heading: var(--ff-bricolage);
+  --font-body: var(--ff-bricolage);
+  --font-num: var(--ff-jetbrains);
+  --base-size: 16px;
+  --background: 255 100% 97.6%;
+  --foreground: 255 41.2% 13.3%;
+  --card: 0 0% 100%;
+  --card-foreground: 255 41.2% 13.3%;
+  --primary: 330 75.4% 44.7%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 255 100% 97.6%;
+  --secondary-foreground: 255 41.2% 13.3%;
+  --muted: 255 100% 97.6%;
+  --muted-foreground: 254.5 16.1% 40.2%;
+  --accent: 187 83.9% 34.1%;
+  --accent-foreground: 255 41.2% 13.3%;
+  --border: 255.6 57.4% 90.8%;
+  --input: 255.6 57.4% 90.8%;
+  --ring: 330 75.4% 44.7%;
+  --highlight: 187 83.9% 34.1%;
+  --mark: 187 83.9% 34.1%;
+  --wash: 327.5 75% 93.7%;
+  --good: 162.9 93.5% 24.3%;
+  --warn: 26 90.5% 37.1%;
+  --bad: 0 73.7% 41.8%;
+  --info: 201.3 96.3% 32.2%;
+  --income: 162.9 93.5% 24.3%;
+  --expense: 0 73.7% 41.8%;
+  --destructive: 0 73.7% 41.8%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+html.dark[data-skin="neon"],
+html.dark[data-skin="neon"] body {
+  --background: 252 40.5% 7.3%;
+  --foreground: 255.8 100% 96.3%;
+  --card: 252.5 38.7% 12.2%;
+  --card-foreground: 255.8 100% 96.3%;
+  --primary: 331.4 100% 65.5%;
+  --primary-foreground: 324 62.5% 6.3%;
+  --secondary: 252 40.5% 7.3%;
+  --secondary-foreground: 255.8 100% 96.3%;
+  --muted: 252 40.5% 7.3%;
+  --muted-foreground: 253.7 22.3% 69.2%;
+  --accent: 185.4 85.5% 59.4%;
+  --accent-foreground: 252.5 38.7% 12.2%;
+  --border: 252.7 35.6% 28.6%;
+  --input: 252.7 35.6% 28.6%;
+  --ring: 331.4 100% 65.5%;
+  --highlight: 185.4 85.5% 59.4%;
+  --mark: 185.4 85.5% 59.4%;
+  --wash: 269.1 40.2% 17.1%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 90.6% 70.8%;
+  --info: 198.4 93.2% 59.6%;
+  --income: 158.1 64.4% 51.6%;
+  --expense: 0 90.6% 70.8%;
+  --destructive: 0 90.6% 70.8%;
+  --destructive-foreground: 252.5 38.7% 12.2%;
+}
+
+html[data-skin="notebook"],
+html[data-skin="notebook"] body {
+  --radius: 4px;
+  --radius-control: 4px;
+  --radius-card: 4px;
+  --r-sm: 4px;
+  --r-md: 4px;
+  --r-lg: 4px;
+  --r-xl: 4px;
+  --r-2xl: 4px;
+  --r-3xl: 8px;
+  --card-border: 1px;
+  --shadow-card: 0 2px 0 rgba(36,64,142,.12);
+  --font-heading: var(--ff-patrick-hand);
+  --font-body: var(--ff-nunito);
+  --font-num: var(--ff-nunito);
+  --base-size: 16px;
+  --background: 42 55.6% 96.5%;
+  --foreground: 224.2 59.6% 34.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 224.2 59.6% 34.9%;
+  --primary: 224.2 59.6% 34.9%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 42 55.6% 96.5%;
+  --secondary-foreground: 224.2 59.6% 34.9%;
+  --muted: 42 55.6% 96.5%;
+  --muted-foreground: 224.4 21.2% 46.3%;
+  --accent: 35.9 100% 38%;
+  --accent-foreground: 0 0% 100%;
+  --border: 212.7 45.8% 90.6%;
+  --input: 212.7 45.8% 90.6%;
+  --ring: 224.2 59.6% 34.9%;
+  --highlight: 35.9 100% 38%;
+  --mark: 35.9 100% 38%;
+  --wash: 44.4 100% 89.4%;
+  --good: 162.9 93.5% 24.3%;
+  --warn: 26 90.5% 37.1%;
+  --bad: 0 73.7% 41.8%;
+  --info: 201.3 96.3% 32.2%;
+  --income: 162.9 93.5% 24.3%;
+  --expense: 0 73.7% 41.8%;
+  --destructive: 0 73.7% 41.8%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+html.dark[data-skin="notebook"],
+html.dark[data-skin="notebook"] body {
+  --background: 150 16.7% 14.1%;
+  --foreground: 73.3 22% 92%;
+  --card: 152 17.2% 17.1%;
+  --card-foreground: 73.3 22% 92%;
+  --primary: 46.7 87.1% 69.6%;
+  --primary-foreground: 150 16.7% 14.1%;
+  --secondary: 150 16.7% 14.1%;
+  --secondary-foreground: 73.3 22% 92%;
+  --muted: 150 16.7% 14.1%;
+  --muted-foreground: 120 6.6% 70.2%;
+  --accent: 46.7 87.1% 69.6%;
+  --accent-foreground: 152 17.2% 17.1%;
+  --border: 146.2 12.1% 25.9%;
+  --input: 146.2 12.1% 25.9%;
+  --ring: 46.7 87.1% 69.6%;
+  --highlight: 46.7 87.1% 69.6%;
+  --mark: 46.7 87.1% 69.6%;
+  --wash: 146.7 15% 23.5%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 90.6% 70.8%;
+  --info: 198.4 93.2% 59.6%;
+  --income: 158.1 64.4% 51.6%;
+  --expense: 0 90.6% 70.8%;
+  --destructive: 0 90.6% 70.8%;
+  --destructive-foreground: 152 17.2% 17.1%;
+}
+
+html[data-skin="tropical"],
+html[data-skin="tropical"] body {
+  --radius: 14px;
+  --radius-control: 14px;
+  --radius-card: 14px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 14px;
+  --r-2xl: 14px;
+  --r-3xl: 18px;
+  --card-border: 1px;
+  --shadow-card: 0 4px 12px rgba(46,139,87,.12);
+  --font-heading: var(--ff-baloo);
+  --font-body: var(--font-vietnam);
+  --font-num: var(--font-vietnam);
+  --base-size: 16px;
+  --background: 45 100% 96.9%;
+  --foreground: 124.6 17.8% 14.3%;
+  --card: 0 0% 100%;
+  --card-foreground: 124.6 17.8% 14.3%;
+  --primary: 147.8 53.2% 30.2%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 45 100% 96.9%;
+  --secondary-foreground: 124.6 17.8% 14.3%;
+  --muted: 45 100% 96.9%;
+  --muted-foreground: 124 7.6% 38.6%;
+  --accent: 20.2 75.7% 50%;
+  --accent-foreground: 124.6 17.8% 14.3%;
+  --border: 45.5 52.4% 87.6%;
+  --input: 45.5 52.4% 87.6%;
+  --ring: 147.8 53.2% 30.2%;
+  --highlight: 20.2 75.7% 50%;
+  --mark: 20.2 75.7% 50%;
+  --wash: 45.2 100% 88%;
+  --good: 162.9 93.5% 24.3%;
+  --warn: 26 90.5% 37.1%;
+  --bad: 0 73.7% 41.8%;
+  --info: 201.3 96.3% 32.2%;
+  --income: 162.9 93.5% 24.3%;
+  --expense: 0 73.7% 41.8%;
+  --destructive: 0 73.7% 41.8%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+html.dark[data-skin="tropical"],
+html.dark[data-skin="tropical"] body {
+  --background: 152 33.3% 8.8%;
+  --foreground: 81.8 40.7% 94.7%;
+  --card: 148.4 30.2% 12.4%;
+  --card-foreground: 81.8 40.7% 94.7%;
+  --primary: 145 50.9% 58.4%;
+  --primary-foreground: 144.7 41.5% 8%;
+  --secondary: 152 33.3% 8.8%;
+  --secondary-foreground: 81.8 40.7% 94.7%;
+  --muted: 152 33.3% 8.8%;
+  --muted-foreground: 126.7 11.2% 68.6%;
+  --accent: 20.3 100% 68.6%;
+  --accent-foreground: 148.4 30.2% 12.4%;
+  --border: 142.2 26.7% 19.8%;
+  --input: 142.2 26.7% 19.8%;
+  --ring: 145 50.9% 58.4%;
+  --highlight: 20.3 100% 68.6%;
+  --mark: 20.3 100% 68.6%;
+  --wash: 100 26.1% 18%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 90.6% 70.8%;
+  --info: 198.4 93.2% 59.6%;
+  --income: 158.1 64.4% 51.6%;
+  --expense: 0 90.6% 70.8%;
+  --destructive: 0 90.6% 70.8%;
+  --destructive-foreground: 148.4 30.2% 12.4%;
+}
+
+html[data-skin="paper"],
+html[data-skin="paper"] body {
+  --radius: 0px;
+  --radius-control: 4px;
+  --radius-card: 0px;
+  --r-sm: 4px;
+  --r-md: 4px;
+  --r-lg: 4px;
+  --r-xl: 0px;
+  --r-2xl: 0px;
+  --r-3xl: 0px;
+  --card-border: 1px;
+  --shadow-card: none;
+  --font-heading: var(--font-vietnam);
+  --font-body: var(--font-vietnam);
+  --font-num: var(--font-vietnam);
+  --base-size: 17px;
+  --background: 0 0% 100%;
+  --foreground: 0 0% 6.7%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 6.7%;
+  --primary: 219.8 84.1% 55.7%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 94.9%;
+  --secondary-foreground: 0 0% 6.7%;
+  --muted: 0 0% 94.9%;
+  --muted-foreground: 0 0% 42%;
+  --accent: 219.8 84.1% 55.7%;
+  --accent-foreground: 0 0% 100%;
+  --border: 0 0% 90.2%;
+  --input: 0 0% 90.2%;
+  --ring: 219.8 84.1% 55.7%;
+  --highlight: 219.8 84.1% 55.7%;
+  --mark: 219.8 84.1% 55.7%;
+  --wash: 0 0% 94.9%;
+  --good: 162.9 93.5% 24.3%;
+  --warn: 26 90.5% 37.1%;
+  --bad: 0 73.7% 41.8%;
+  --info: 201.3 96.3% 32.2%;
+  --income: 162.9 93.5% 24.3%;
+  --expense: 0 73.7% 41.8%;
+  --destructive: 0 73.7% 41.8%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+html.dark[data-skin="paper"],
+html.dark[data-skin="paper"] body {
+  --background: 0 0% 5.9%;
+  --foreground: 0 0% 94.9%;
+  --card: 0 0% 5.9%;
+  --card-foreground: 0 0% 94.9%;
+  --primary: 221.4 100% 71.6%;
+  --primary-foreground: 225 50% 7.8%;
+  --secondary: 0 0% 11%;
+  --secondary-foreground: 0 0% 94.9%;
+  --muted: 0 0% 11%;
+  --muted-foreground: 0 0% 60.4%;
+  --accent: 221.4 100% 71.6%;
+  --accent-foreground: 0 0% 5.9%;
+  --border: 0 0% 14.9%;
+  --input: 0 0% 14.9%;
+  --ring: 221.4 100% 71.6%;
+  --highlight: 221.4 100% 71.6%;
+  --mark: 221.4 100% 71.6%;
+  --wash: 0 0% 11%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 90.6% 70.8%;
+  --info: 198.4 93.2% 59.6%;
+  --income: 158.1 64.4% 51.6%;
+  --expense: 0 90.6% 70.8%;
+  --destructive: 0 90.6% 70.8%;
+  --destructive-foreground: 0 0% 5.9%;
+}
+
+html[data-skin="zen"],
+html[data-skin="zen"] body {
+  --radius: 12px;
+  --radius-control: 12px;
+  --radius-card: 12px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 12px;
+  --r-2xl: 12px;
+  --r-3xl: 16px;
+  --card-border: 0px;
+  --shadow-card: none;
+  --font-heading: var(--ff-literata);
+  --font-body: var(--font-vietnam);
+  --font-num: var(--font-vietnam);
+  --base-size: 16px;
+  --background: 40 33.3% 92.9%;
+  --foreground: 30 9.3% 21.2%;
+  --card: 40 47.4% 96.3%;
+  --card-foreground: 30 9.3% 21.2%;
+  --primary: 97.8 13.7% 38.6%;
+  --primary-foreground: 40 47.4% 96.3%;
+  --secondary: 40 33.3% 92.9%;
+  --secondary-foreground: 30 9.3% 21.2%;
+  --muted: 40 33.3% 92.9%;
+  --muted-foreground: 30 8.9% 39.6%;
+  --accent: 96.4 11.2% 49%;
+  --accent-foreground: 40 47.4% 96.3%;
+  --border: 37.9 28.4% 86.9%;
+  --input: 37.9 28.4% 86.9%;
+  --ring: 97.8 13.7% 38.6%;
+  --highlight: 96.4 11.2% 49%;
+  --mark: 96.4 11.2% 49%;
+  --wash: 76.4 21.6% 90%;
+  --good: 162.9 93.5% 24.3%;
+  --warn: 26 90.5% 37.1%;
+  --bad: 0 73.7% 41.8%;
+  --info: 201.3 96.3% 32.2%;
+  --income: 162.9 93.5% 24.3%;
+  --expense: 0 73.7% 41.8%;
+  --destructive: 0 73.7% 41.8%;
+  --destructive-foreground: 40 47.4% 96.3%;
+}
+
+html.dark[data-skin="zen"],
+html.dark[data-skin="zen"] body {
+  --background: 36 9.8% 10%;
+  --foreground: 38.8 27.9% 88%;
+  --card: 34.3 10.8% 12.7%;
+  --card-foreground: 38.8 27.9% 88%;
+  --primary: 92.1 16.1% 65.9%;
+  --primary-foreground: 36 9.8% 10%;
+  --secondary: 36 9.8% 10%;
+  --secondary-foreground: 38.8 27.9% 88%;
+  --muted: 36 9.8% 10%;
+  --muted-foreground: 35.5 10.9% 60.4%;
+  --accent: 92.1 16.1% 65.9%;
+  --accent-foreground: 34.3 10.8% 12.7%;
+  --border: 36 11.1% 17.6%;
+  --input: 36 11.1% 17.6%;
+  --ring: 92.1 16.1% 65.9%;
+  --highlight: 92.1 16.1% 65.9%;
+  --mark: 92.1 16.1% 65.9%;
+  --wash: 82.5 8.9% 17.6%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 90.6% 70.8%;
+  --info: 198.4 93.2% 59.6%;
+  --income: 158.1 64.4% 51.6%;
+  --expense: 0 90.6% 70.8%;
+  --destructive: 0 90.6% 70.8%;
+  --destructive-foreground: 34.3 10.8% 12.7%;
+}
+
+html[data-skin="tet"],
+html[data-skin="tet"] body {
+  --radius: 6px;
+  --radius-control: 6px;
+  --radius-card: 6px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 6px;
+  --r-xl: 6px;
+  --r-2xl: 6px;
+  --r-3xl: 10px;
+  --card-border: 1px;
+  --shadow-card: 0 2px 6px rgba(200,16,46,.10);
+  --font-heading: var(--ff-playfair);
+  --font-body: var(--font-vietnam);
+  --font-num: var(--font-vietnam);
+  --base-size: 16px;
+  --background: 36.5 100% 95.5%;
+  --foreground: 5.7 56.8% 14.5%;
+  --card: 0 0% 100%;
+  --card-foreground: 5.7 56.8% 14.5%;
+  --primary: 350.2 85.2% 42.4%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 36.5 100% 95.5%;
+  --secondary-foreground: 5.7 56.8% 14.5%;
+  --muted: 36.5 100% 95.5%;
+  --muted-foreground: 14.3 20.8% 39.6%;
+  --accent: 43.8 85.9% 38.8%;
+  --accent-foreground: 5.7 56.8% 14.5%;
+  --border: 35.2 63.9% 85.9%;
+  --input: 35.2 63.9% 85.9%;
+  --ring: 350.2 85.2% 42.4%;
+  --highlight: 43.8 85.9% 38.8%;
+  --mark: 43.8 85.9% 38.8%;
+  --wash: 38 90.9% 87.1%;
+  --good: 162.9 93.5% 24.3%;
+  --warn: 26 90.5% 37.1%;
+  --bad: 0 73.7% 41.8%;
+  --info: 201.3 96.3% 32.2%;
+  --income: 162.9 93.5% 24.3%;
+  --expense: 0 73.7% 41.8%;
+  --destructive: 0 73.7% 41.8%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+html.dark[data-skin="tet"],
+html.dark[data-skin="tet"] body {
+  --background: 6 50% 7.8%;
+  --foreground: 33.5 70.8% 90.6%;
+  --card: 4.6 44.8% 11.4%;
+  --card-foreground: 33.5 70.8% 90.6%;
+  --primary: 358.2 100% 67.6%;
+  --primary-foreground: 358.3 75% 9.4%;
+  --secondary: 6 50% 7.8%;
+  --secondary-foreground: 33.5 70.8% 90.6%;
+  --muted: 6 50% 7.8%;
+  --muted-foreground: 22.8 29.8% 67.1%;
+  --accent: 42.1 86.3% 62.7%;
+  --accent-foreground: 4.6 44.8% 11.4%;
+  --border: 7.5 42.6% 18.4%;
+  --input: 7.5 42.6% 18.4%;
+  --ring: 358.2 100% 67.6%;
+  --highlight: 42.1 86.3% 62.7%;
+  --mark: 42.1 86.3% 62.7%;
+  --wash: 9.5 48.7% 15.3%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 90.6% 70.8%;
+  --info: 198.4 93.2% 59.6%;
+  --income: 158.1 64.4% 51.6%;
+  --expense: 0 90.6% 70.8%;
+  --destructive: 0 90.6% 70.8%;
+  --destructive-foreground: 4.6 44.8% 11.4%;
+}
+
+html[data-skin="high-contrast"],
+html[data-skin="high-contrast"] body {
+  --radius: 4px;
+  --radius-control: 4px;
+  --radius-card: 4px;
+  --r-sm: 4px;
+  --r-md: 4px;
+  --r-lg: 4px;
+  --r-xl: 4px;
+  --r-2xl: 4px;
+  --r-3xl: 8px;
+  --card-border: 2px;
+  --shadow-card: none;
+  --font-heading: var(--font-vietnam);
+  --font-body: var(--font-vietnam);
+  --font-num: var(--font-vietnam);
+  --base-size: 18px;
+  --background: 0 0% 100%;
+  --foreground: 0 0% 0%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 0%;
+  --primary: 220.1 100% 37.8%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 48.9 100% 85.1%;
+  --secondary-foreground: 0 0% 0%;
+  --muted: 48.9 100% 85.1%;
+  --muted-foreground: 0 0% 16.9%;
+  --accent: 220.1 100% 37.8%;
+  --accent-foreground: 0 0% 100%;
+  --border: 0 0% 0%;
+  --input: 0 0% 0%;
+  --ring: 220.1 100% 37.8%;
+  --highlight: 220.1 100% 37.8%;
+  --mark: 220.1 100% 37.8%;
+  --wash: 48.9 100% 85.1%;
+  --good: 162.9 93.5% 24.3%;
+  --warn: 26 90.5% 37.1%;
+  --bad: 0 73.7% 41.8%;
+  --info: 201.3 96.3% 32.2%;
+  --income: 162.9 93.5% 24.3%;
+  --expense: 0 73.7% 41.8%;
+  --destructive: 0 73.7% 41.8%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+html.dark[data-skin="high-contrast"],
+html.dark[data-skin="high-contrast"] body {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 0%;
+  --card-foreground: 0 0% 100%;
+  --primary: 218.5 100% 77.1%;
+  --primary-foreground: 0 0% 0%;
+  --secondary: 54.8 100% 9%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 54.8 100% 9%;
+  --muted-foreground: 0 0% 87.8%;
+  --accent: 218.5 100% 77.1%;
+  --accent-foreground: 0 0% 0%;
+  --border: 0 0% 100%;
+  --input: 0 0% 100%;
+  --ring: 218.5 100% 77.1%;
+  --highlight: 218.5 100% 77.1%;
+  --mark: 218.5 100% 77.1%;
+  --wash: 54.8 100% 9%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 90.6% 70.8%;
+  --info: 198.4 93.2% 59.6%;
+  --income: 158.1 64.4% 51.6%;
+  --expense: 0 90.6% 70.8%;
+  --destructive: 0 90.6% 70.8%;
+  --destructive-foreground: 0 0% 0%;
+}
+
+html[data-skin="almanac"] .ui-card {
+  border-width: 0;
+  border-top: 2px solid hsl(var(--foreground));
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-skin="paper"] .ui-card {
+  border-width: 0;
+  border-top: 1px solid hsl(var(--border));
+  border-radius: 0;
+  box-shadow: none;
+}
+
+html[data-skin="zen"] .ui-card {
+  border-color: transparent;
+}
