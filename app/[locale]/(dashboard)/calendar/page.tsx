@@ -25,6 +25,7 @@ import { formatCurrency, useFormatLocale } from "@/lib/format";
 import {
   financeItems,
   LAYERS,
+  dayAgenda,
   movedInput,
   splitFc,
   toFcEvents,
@@ -32,6 +33,10 @@ import {
   type Layer,
 } from "@/lib/planner/calendar";
 import { inputOf } from "@/lib/planner/tasks";
+import { addDays, addMonths, todayYmd } from "@/lib/date/calendar";
+import { isFeatureEnabled } from "@/lib/features";
+import { toLunar } from "@/lib/lunar";
+import { canChi, lunarDayVi, lunarMonthNameVi } from "@/lib/lunar/names";
 import { debtKeys } from "@/lib/query-keys";
 import { cn } from "@/lib/utils";
 import { useBudgetsQuery } from "@/modules/budget/hooks";
@@ -73,6 +78,9 @@ export default function CalendarPage() {
   const [layers, setLayers] = useState<Set<Layer>>(new Set(LAYERS));
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const apiRef = useRef<CalendarViewHandle | null>(null);
+  // ADR-0006 (canvas "Lịch"): a day panel beside the month; clicking a day shows it there.
+  const refreshed = isFeatureEnabled("uiRefresh");
+  const [selectedDay, setSelectedDay] = useState(todayYmd());
 
   const { data: calendars = [] } = useCalendarsQuery(orgId, plannerOn);
   const { data: items = [], isError } = useAgendaQuery(orgId, range.from, range.to, plannerOn);
@@ -133,6 +141,12 @@ export default function CalendarPage() {
 
   function onSelect(arg: DateSelectArg) {
     const s = splitFc(arg.startStr);
+    if (refreshed && arg.allDay && view === "dayGridMonth" && splitFc(arg.endStr).date === addDays(s.date, 1)) {
+      // One day clicked: show it in the panel; dragging over several days still creates an event.
+      setSelectedDay(s.date);
+      arg.view.calendar.unselect();
+      return;
+    }
     const e = splitFc(arg.endStr);
     const endDate = arg.allDay ? new Date(new Date(`${e.date}T00:00:00`).getTime() - 86_400_000) : null;
     const end = endDate
@@ -230,13 +244,28 @@ export default function CalendarPage() {
     return next;
   };
 
+  /** "Âm lịch từ 23 tháng Mười đến 23 tháng Mười Một, năm Bính Ngọ" for the month on screen. */
+  function lunarSpan(from: string, to: string): string {
+    if (!from || !to) return "";
+    // The month view shows days of the neighbouring months too; take the month in the middle.
+    const mid = new Date((Date.parse(from) + Date.parse(to)) / 2);
+    const first = `${mid.getFullYear()}-${String(mid.getMonth() + 1).padStart(2, "0")}-01`;
+    const last = addDays(addMonths(first, 1), -1);
+    const a = toLunar(first);
+    const b = toLunar(last);
+    if (!a || !b) return "";
+    const fmt = (l: NonNullable<typeof a>) =>
+      locale === "vi" ? t("lunarDay", { day: lunarDayVi(l.day), month: lunarMonthNameVi(l) }) : `${l.day}/${l.month}`;
+    return t("lunarSpan", { from: fmt(a), to: fmt(b), year: canChi(b.year) });
+  }
+
   const financeTotal = finance.reduce((sum, f) => sum + (f.type === "income" ? f.amount : -f.amount), 0);
 
   return (
     <div className="space-y-4 animate-fade-in-up">
       <PageHeader
         title={t("title")}
-        description={t("subtitle")}
+        description={refreshed ? lunarSpan(range.from, range.to) || t("subtitle") : t("subtitle")}
         icon={<CalendarDays className="h-5 w-5" />}
         actions={
           <div className="flex gap-2">
@@ -275,8 +304,21 @@ export default function CalendarPage() {
         />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[12rem_minmax(0,1fr)]">
-        <aside className="space-y-4 text-sm">
+      <div className={cn("grid gap-4", refreshed ? "lg:grid-cols-[minmax(0,1fr)_17rem]" : "lg:grid-cols-[12rem_minmax(0,1fr)]")}>
+        <aside className={cn("space-y-4 text-sm", refreshed && "lg:order-last")}>
+          {refreshed ? (
+            <DayPanel
+              ymd={selectedDay}
+              lines={dayAgenda(items, finance, selectedDay, layers, hidden)}
+              money={(v, c) => formatCurrency(v, c, fmtLocale)}
+              onAdd={() =>
+                setEventDialog({
+                  open: true,
+                  defaults: { calendarId: defaultCalendar, allDay: true, startDate: selectedDay, endDate: selectedDay },
+                })
+              }
+            />
+          ) : null}
           <div>
             <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t("layers")}</p>
             <div className="flex flex-wrap gap-1.5 lg:block lg:space-y-1">
@@ -369,5 +411,61 @@ export default function CalendarPage() {
         }}
       />
     </div>
+  );
+}
+
+/** The selected day with its lunar date and everything on it (ADR-0006, canvas "Lịch"). */
+function DayPanel({
+  ymd,
+  lines,
+  money,
+  onAdd,
+}: {
+  ymd: string;
+  lines: ReturnType<typeof dayAgenda>;
+  money: (v: number, currency: string) => string;
+  onAdd: () => void;
+}) {
+  const t = useTranslations("planner.calendar");
+  const locale = useLocale();
+  const lunar = toLunar(ymd);
+  const title = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", { weekday: "long", day: "numeric", month: "numeric" }).format(
+    new Date(`${ymd}T00:00:00`),
+  );
+  return (
+    <section aria-live="polite" aria-labelledby="cal-day" className="surface-panel ui-card space-y-3 rounded-2xl p-4">
+      <div>
+        <h2 id="cal-day" className="text-base font-semibold capitalize text-foreground">{title}</h2>
+        {lunar ? (
+          <p className="text-sm text-primary">
+            {locale === "vi" ? t("lunarDay", { day: lunarDayVi(lunar.day), month: lunarMonthNameVi(lunar) }) : `${lunar.day}/${lunar.month}`}
+            {" · "}
+            {t("lunarYear", { name: canChi(lunar.year) })}
+          </p>
+        ) : null}
+      </div>
+      {lines.length === 0 ? (
+        <p className="text-sm text-muted-foreground">{t("dayEmpty")}</p>
+      ) : (
+        <ul className="space-y-2" data-testid="cal-day-lines">
+          {lines.map((l) => (
+            <li key={l.key} className="flex items-baseline gap-2">
+              <span className="font-num w-16 shrink-0 whitespace-nowrap text-xs text-muted-foreground">{l.when || t("allDay")}</span>
+              <span className={cn("min-w-0 flex-1", l.done && "text-muted-foreground line-through")}>
+                {l.title}
+                <span className="block text-xs text-muted-foreground">
+                  {t(`layer.${l.layer}`)}
+                  {l.amount !== undefined && l.currency ? ` · ${l.type === "income" ? "+" : "−"}${money(l.amount, l.currency)}` : ""}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Button size="sm" variant="outline" className="w-full" onClick={onAdd}>
+        <Plus className="mr-1 h-4 w-4" />
+        {t("addOnDay")}
+      </Button>
+    </section>
   );
 }

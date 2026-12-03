@@ -4,7 +4,7 @@ import type { DebtAccount } from "@/services/debt-service";
 import type { AgendaItem, CalendarEvent } from "@/services/planner-service";
 import type { Transaction } from "@/services/transaction-service";
 
-import { emptyEventForm, eventForm, financeItems, movedInput, toEventInput, toFcEvents } from "./calendar";
+import { dayAgenda, emptyEventForm, eventForm, financeItems, LAYERS, movedInput, toEventInput, toFcEvents } from "./calendar";
 
 const item = (over: Partial<AgendaItem>): AgendaItem => ({
   kind: "event", id: "e1", occurrence_date: "2026-12-15", title: "Họp", calendar_id: "c1", color: "#2F62D9",
@@ -80,5 +80,22 @@ describe("dragging", () => {
     expect(movedInput({ ...event, all_day: true }, allDay, "2026-12-25", "2026-12-28", true, false)).toMatchObject({
       start_date: "2026-12-25", end_date: "2026-12-27",
     });
+  });
+});
+
+describe("dayAgenda", () => {
+  const base = { calendar_id: "c", color: "", repeating: false, done: false, date_kind: "", location: "", is_exception: false, end_time: "" };
+  const items = [
+    { ...base, kind: "event" as const, id: "e1", occurrence_date: "2026-12-03", title: "Họp", all_day: false, start_date: "2026-12-03", end_date: "2026-12-03", start_time: "10:00:00" },
+    { ...base, kind: "date" as const, id: "d1", occurrence_date: "2026-12-03", title: "Giỗ", all_day: true, start_date: "2026-12-03", end_date: "", start_time: "" },
+    { ...base, kind: "task" as const, id: "t1", occurrence_date: "2026-12-04", title: "Mai", all_day: true, start_date: "2026-12-04", end_date: "", start_time: "" },
+  ];
+  const fin = [{ kind: "debt" as const, id: "l", budgetId: "b", title: "Trả góp", date: "2026-12-03", amount: 9, currency: "VND", type: "expense" }];
+  it("lists the day's items, all-day first, with finance", () => {
+    const lines = dayAgenda(items, fin, "2026-12-03", new Set(LAYERS));
+    expect(lines.map((l) => [l.title, l.when])).toEqual([["Giỗ", ""], ["Trả góp", ""], ["Họp", "10:00"]]);
+  });
+  it("respects hidden layers", () => {
+    expect(dayAgenda(items, fin, "2026-12-03", new Set(["event"] as const)).map((l) => l.title)).toEqual(["Họp"]);
   });
 });

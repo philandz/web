@@ -271,3 +271,34 @@ export function shiftedSeries(e: CalendarEvent, item: AgendaItem, start: string,
     repeat_until: e.repeat_until ? addDays(e.repeat_until, shift) : "",
   };
 }
+
+/** One line of the day panel (ADR-0006, canvas "Lịch"): agenda items and read-only finance items. */
+export interface DayLine {
+  key: string;
+  when: string; // "09:00" or "" for all-day
+  title: string;
+  layer: Layer;
+  amount?: number;
+  currency?: string;
+  type?: string;
+  done?: boolean;
+}
+
+/** Everything on `ymd` in the visible layers, all-day first, then by time. */
+export function dayAgenda(items: AgendaItem[], finance: FinanceItem[], ymd: string, layers: Set<Layer>, hidden: Set<string> = new Set()): DayLine[] {
+  const lines: DayLine[] = [];
+  for (const it of items) {
+    const layer = it.kind as Layer;
+    if (!layers.has(layer) || hidden.has(it.calendar_id)) continue;
+    const end = it.end_date || it.start_date;
+    if (it.start_date > ymd || end < ymd) continue;
+    lines.push({ key: `${it.kind}-${it.id}-${it.occurrence_date}`, when: it.all_day ? "" : it.start_time.slice(0, 5), title: it.title, layer, done: it.done });
+  }
+  if (layers.has("finance")) {
+    for (const f of finance) {
+      if (f.date !== ymd) continue;
+      lines.push({ key: `fin-${f.kind}-${f.id}`, when: "", title: f.title, layer: "finance", amount: f.amount, currency: f.currency, type: f.type });
+    }
+  }
+  return lines.sort((a, b) => (a.when === b.when ? 0 : a.when === "" ? -1 : b.when === "" ? 1 : a.when.localeCompare(b.when)));
+}

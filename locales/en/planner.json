@@ -206,7 +206,26 @@
     },
     "prepTask": "Add a preparation task",
     "prepTitle": "Prepare: {title}",
-    "linkedTasks": "{count, plural, one {# preparation task} other {# preparation tasks}}"
+    "linkedTasks": "{count, plural, one {# preparation task} other {# preparation tasks}}",
+    "peek": {
+      "label": "Task detail",
+      "empty": "Pick a task to see it here.",
+      "today": "Today",
+      "noDue": "No due date",
+      "overdue": "overdue",
+      "due": "Due",
+      "steps": "Steps",
+      "stepsDone": "{done} of {total} steps done",
+      "estimate": "Estimate",
+      "minutes": "{count} min",
+      "note": "Note",
+      "doneAt": "Done on",
+      "complete": "Mark done",
+      "reopen": "Reopen",
+      "edit": "Edit",
+      "focus": "Focus on this",
+      "tomorrow": "Move to tomorrow"
+    }
   },
   "calendar": {
     "title": "Calendar",
@@ -305,7 +324,12 @@
       "revoked": "Revoked.",
       "error": "Something went wrong.",
       "close": "Close"
-    }
+    },
+    "lunarDay": "{day}/{month}",
+    "lunarYear": "year {name}",
+    "lunarSpan": "Lunar {from} to {to}, year {year}",
+    "dayEmpty": "Nothing on this day. Add an event to hold the time.",
+    "addOnDay": "Add an event on this day"
   },
   "inventory": {
     "title": "Inventory",

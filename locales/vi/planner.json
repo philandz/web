@@ -206,7 +206,26 @@
     },
     "prepTask": "Thêm việc chuẩn bị",
     "prepTitle": "Chuẩn bị: {title}",
-    "linkedTasks": "{count} việc chuẩn bị"
+    "linkedTasks": "{count} việc chuẩn bị",
+    "peek": {
+      "label": "Chi tiết việc",
+      "empty": "Chọn một việc để xem chi tiết ở đây.",
+      "today": "Hôm nay",
+      "noDue": "Không hạn",
+      "overdue": "quá hạn",
+      "due": "Hạn",
+      "steps": "Các bước",
+      "stepsDone": "Xong {done} trên {total} bước",
+      "estimate": "Ước tính",
+      "minutes": "{count} phút",
+      "note": "Ghi chú",
+      "doneAt": "Xong ngày",
+      "complete": "Đánh dấu xong",
+      "reopen": "Mở lại",
+      "edit": "Sửa",
+      "focus": "Tập trung cho việc này",
+      "tomorrow": "Dời sang mai"
+    }
   },
   "calendar": {
     "title": "Lịch",
@@ -305,7 +324,12 @@
       "revoked": "Đã thu hồi.",
       "error": "Không thực hiện được.",
       "close": "Đóng"
-    }
+    },
+    "lunarDay": "{day} tháng {month}",
+    "lunarYear": "năm {name}",
+    "lunarSpan": "Âm lịch từ {from} đến {to}, năm {year}",
+    "dayEmpty": "Ngày này trống. Bấm Thêm sự kiện để giữ chỗ.",
+    "addOnDay": "Thêm sự kiện vào ngày này"
   },
   "inventory": {
     "title": "Đồ dùng",

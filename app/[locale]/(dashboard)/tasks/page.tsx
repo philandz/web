@@ -9,6 +9,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { ProjectDialog } from "@/components/planner/project-dialog";
 import { QuickAddTask } from "@/components/planner/quick-add-task";
 import { TaskDialog } from "@/components/planner/task-dialog";
+import { TaskPeek } from "@/components/planner/task-peek";
 import { TaskRow } from "@/components/planner/task-row";
 import { EmptyState } from "@/components/state/empty-state";
 import { ThemeArt } from "@/components/theme/theme-art";
@@ -18,8 +19,9 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { routes } from "@/constants/routes";
 import { useRouter } from "@/i18n/navigation";
-import { formatDmy, todayYmd } from "@/lib/date/calendar";
-import { groupByDue, moveInOrder } from "@/lib/planner/tasks";
+import { addDays, formatDmy, todayYmd } from "@/lib/date/calendar";
+import { isFeatureEnabled } from "@/lib/features";
+import { groupByDue, inputOf, moveInOrder } from "@/lib/planner/tasks";
 import { cn } from "@/lib/utils";
 import {
   useCompleteTaskMutation,
@@ -27,6 +29,7 @@ import {
   useDeleteTaskMutation,
   useProjectsQuery,
   useReorderTasksMutation,
+  useSaveTaskMutation,
   useTasksQuery,
 } from "@/modules/planner/hooks";
 import { useTenantContext } from "@/modules/tenant/use-tenant-context";
@@ -71,6 +74,10 @@ export default function TasksPage() {
   const removeProject = useDeleteProjectMutation();
 
   const [editing, setEditing] = useState<Task | null>(null);
+  // ADR-0006 (canvas "Việc"): on wide screens a task opens in the panel beside the list.
+  const refreshed = isFeatureEnabled("uiRefresh");
+  const [peekId, setPeekId] = useState<string | null>(null);
+  const saveTask = useSaveTaskMutation(orgId ?? "");
   const [deleting, setDeleting] = useState<Task | null>(null);
   const [projectDialog, setProjectDialog] = useState<{ open: boolean; project?: Project | null }>({ open: false });
   const [deletingProject, setDeletingProject] = useState<Project | null>(null);
@@ -120,7 +127,10 @@ export default function TasksPage() {
       project={selected.view === "project" ? undefined : projectById.get(task.project_id)}
       highlighted={task.id === focus}
       onToggle={() => toggle(task)}
-      onOpen={() => setEditing(task)}
+      onOpen={() => {
+        if (refreshed && window.matchMedia("(min-width: 1280px)").matches) setPeekId(task.id);
+        else setEditing(task);
+      }}
       onDelete={() => setDeleting(task)}
       onMove={manualOrder ? (step) => reorder.mutate(moveInOrder(tasks.map((x) => x.id), task.id, step)) : undefined}
       onFocus={focusOn ? () => router.push(`${routes.pomodoro}?task=${encodeURIComponent(task.id)}`) : undefined}
@@ -159,7 +169,7 @@ export default function TasksPage() {
     <div className="space-y-5 animate-fade-in-up">
       <PageHeader title={t("title")} description={t("subtitle")} icon={<ListTodo className="h-5 w-5" />} />
 
-      <div className="grid gap-5 md:grid-cols-[13rem_minmax(0,1fr)]">
+      <div className={cn("grid gap-5 md:grid-cols-[13rem_minmax(0,1fr)]", refreshed && "xl:grid-cols-[13rem_minmax(0,1fr)_19rem]")}>
         <nav className="space-y-4" aria-label={t("title")}>
           <div className="flex gap-1 overflow-x-auto md:block md:space-y-0.5">
             {VIEWS.map(({ view, icon: Icon }) =>
@@ -264,6 +274,32 @@ export default function TasksPage() {
             <div className="space-y-1.5">{tasks.map(row)}</div>
           )}
         </section>
+        {refreshed ? (
+          <div className="hidden xl:block">
+            {(() => {
+              const peek = tasks.find((x) => x.id === peekId) ?? null;
+              return (
+                <TaskPeek
+                  task={peek}
+                  project={peek ? projectById.get(peek.project_id) : undefined}
+                  today={today}
+                  onEdit={() => peek && setEditing(peek)}
+                  onToggle={() => peek && toggle(peek)}
+                  onTomorrow={
+                    peek
+                      ? () =>
+                          saveTask.mutate(
+                            { id: peek.id, input: inputOf(peek, { due_date: addDays(today, 1) }) },
+                            { onError: () => toast.error(t("completeError")) },
+                          )
+                      : undefined
+                  }
+                  onFocus={focusOn && peek ? () => router.push(`${routes.pomodoro}?task=${encodeURIComponent(peek.id)}`) : undefined}
+                />
+              );
+            })()}
+          </div>
+        ) : null}
       </div>
 
       <TaskDialog open={Boolean(editing)} orgId={orgId} task={editing} onClose={() => setEditing(null)} />
