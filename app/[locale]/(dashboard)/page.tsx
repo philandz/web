@@ -121,7 +121,8 @@ export default function HomePage() {
       {refreshed ? (
         // ADR-0006: the day sheet beside the greeting, as on the canvas home.
         <div className="grid gap-5 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
-          <DaySheet />
+          <DaySheet compact className="md:hidden" />
+          <DaySheet className="hidden md:flex" />
           {greeting}
         </div>
       ) : (
