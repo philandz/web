@@ -354,8 +354,10 @@ html[data-skin] :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--font-heading), var(--font-body), sans-serif;
   letter-spacing: -0.01em;
 }
+/* Figures in the theme's number face. Without a skin --font-num is unset, the declaration is
+   invalid at computed time and the inherited face applies. */
 .font-num {
-  font-family: var(--font-num, inherit);
+  font-family: var(--font-num), ui-sans-serif, system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
 /* Shape and surface from the skin: controls take the control radius, cards the card radius,

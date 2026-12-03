@@ -421,7 +421,16 @@
     "years": "Tròn {years} năm",
     "todayTasks": "Việc hôm nay",
     "todayTasksEmpty": "Không có việc nào đến hạn hôm nay.",
-    "allTasks": "Tất cả việc"
+    "allTasks": "Tất cả việc",
+    "day": {
+      "label": "Tờ lịch hôm nay",
+      "lunar": "Âm lịch",
+      "lunarDate": "{day} tháng {month}",
+      "leap": "nhuận",
+      "lunarYear": "năm {name}",
+      "newMoon": "Mùng 1 tháng {month} rơi vào <b>{date}</b>."
+    },
+    "lunarShort": "{date} âm"
   },
   "review": {
     "title": "Tổng kết",

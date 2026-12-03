@@ -421,7 +421,16 @@
     "years": "{years} years",
     "todayTasks": "Today's tasks",
     "todayTasksEmpty": "Nothing due today.",
-    "allTasks": "All tasks"
+    "allTasks": "All tasks",
+    "day": {
+      "label": "Today's calendar page",
+      "lunar": "Lunar",
+      "lunarDate": "{day}/{month}",
+      "leap": "leap",
+      "lunarYear": "year {name}",
+      "newMoon": "The 1st of lunar month {month} falls on <b>{date}</b>."
+    },
+    "lunarShort": "lunar {date}"
   },
   "review": {
     "title": "Review",

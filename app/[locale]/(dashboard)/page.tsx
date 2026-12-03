@@ -5,6 +5,7 @@ import { useQueries } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { ArrowRight, CalendarClock, Landmark, Plus, Repeat, Wallet } from "lucide-react";
 
+import { DaySheet } from "@/components/home/day-sheet";
 import { FocusToday } from "@/components/home/focus-today";
 import { TodayTasks } from "@/components/home/today-tasks";
 import { OrgOverview } from "@/components/philand/org-overview";
@@ -15,15 +16,18 @@ import { routes } from "@/constants/routes";
 import { useRouter } from "@/i18n/navigation";
 import { useAuthStore } from "@/lib/auth-store";
 import { acceptsManualEntries } from "@/lib/budget-types";
+import { isFeatureEnabled } from "@/lib/features";
 import { todayYmd } from "@/lib/date/calendar";
 import { formatCurrency, useFormatLocale } from "@/lib/format";
 import { greetingKey, mergeUpcoming, upcomingFromDates, upcomingFromDebts, upcomingFromRecurring } from "@/lib/home/upcoming";
+import { formatLunar, toLunar } from "@/lib/lunar";
 import { KIND_ICON } from "@/lib/planner/dates";
 import { addDays } from "@/lib/date/calendar";
 import { useOccurrencesQuery } from "@/modules/planner/hooks";
 import { debtKeys } from "@/lib/query-keys";
 import { debtService } from "@/services/debt-service";
 import { MODULE_META } from "@/lib/modules";
+import { cn } from "@/lib/utils";
 import { useBudgetsQuery } from "@/modules/budget/hooks";
 import { useTenantContext } from "@/modules/tenant/use-tenant-context";
 import { useRecurringTransactionsQuery } from "@/modules/transaction/hooks";
@@ -74,6 +78,12 @@ export default function HomePage() {
     return <EmptyState title={tShell("noOrganization")} description={t("subtitle")} />;
   }
 
+  const refreshed = isFeatureEnabled("uiRefresh");
+  // ", 27/10 âm" after the due text: households plan by both calendars.
+  const lunarSuffix = (ymd: string) => {
+    const l = toLunar(ymd);
+    return l ? `, ${t("lunarShort", { date: formatLunar(l, { leapLabel: t("day.leap") }) })}` : "";
+  };
   const comingSoon = MODULE_ORDER.filter((m) => visible.has(m) && !SHIPPED_MODULES.includes(m));
 
   const whenText = (days: number) => {
@@ -83,27 +93,40 @@ export default function HomePage() {
     return t("inDays", { days });
   };
 
+  const greeting = (
+    <header className={cn("surface-panel rounded-2xl p-5 md:p-6", refreshed && "ui-card flex flex-col justify-center")}>
+      {/* With the day sheet beside it the date line would repeat the sheet. */}
+      {refreshed ? null : <p className="text-sm capitalize text-muted-foreground">{dateText}</p>}
+      <h1 className="mt-1 text-2xl font-semibold text-foreground md:text-3xl">
+        {t(`greeting.${greetingKey(now.getHours())}`, { name: profile?.displayName ?? "" })}
+      </h1>
+      <p className="mt-1 text-sm text-muted-foreground">
+        {t("orgLine", { org: tenant.selectedOrganization?.name ?? "" })}
+      </p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Button size="sm" onClick={() => router.push(ledgers.length === 1 ? routes.budgetDetail(ledgers[0].id) : routes.finance)}>
+          <Plus className="mr-1 h-4 w-4" />
+          {t("quickAddTransaction")}
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => router.push(routes.finance)}>
+          <Wallet className="mr-1 h-4 w-4" />
+          {t("openFinance")}
+        </Button>
+      </div>
+    </header>
+  );
+
   return (
     <div className="animate-fade-in-up space-y-5">
-      <header className="surface-panel rounded-2xl p-5 md:p-6">
-        <p className="text-sm capitalize text-muted-foreground">{dateText}</p>
-        <h1 className="mt-1 text-2xl font-semibold text-foreground md:text-3xl">
-          {t(`greeting.${greetingKey(now.getHours())}`, { name: profile?.displayName ?? "" })}
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {t("orgLine", { org: tenant.selectedOrganization?.name ?? "" })}
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button size="sm" onClick={() => router.push(ledgers.length === 1 ? routes.budgetDetail(ledgers[0].id) : routes.finance)}>
-            <Plus className="mr-1 h-4 w-4" />
-            {t("quickAddTransaction")}
-          </Button>
-          <Button size="sm" variant="outline" onClick={() => router.push(routes.finance)}>
-            <Wallet className="mr-1 h-4 w-4" />
-            {t("openFinance")}
-          </Button>
+      {refreshed ? (
+        // ADR-0006: the day sheet beside the greeting, as on the canvas home.
+        <div className="grid gap-5 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
+          <DaySheet />
+          {greeting}
         </div>
-      </header>
+      ) : (
+        greeting
+      )}
 
       {visible.has("planner") ? <TodayTasks orgId={orgId} /> : null}
       {visible.has("focus") ? <FocusToday orgId={orgId} /> : null}
@@ -163,6 +186,7 @@ export default function HomePage() {
                     <p className="truncate text-sm font-medium text-foreground">{it.title || t("untitled")}</p>
                     <p className={it.daysAway < 0 ? "text-xs text-destructive" : "text-xs text-muted-foreground"}>
                       {whenText(it.daysAway)}
+                      {refreshed ? <span className="text-muted-foreground">{lunarSuffix(addDays(today, it.daysAway))}</span> : null}
                     </p>
                   </div>
                   {it.amount !== undefined ? (
