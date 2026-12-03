@@ -358,6 +358,41 @@ html[data-skin] :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--font-num, inherit);
   font-variant-numeric: tabular-nums;
 }
+/* Shape and surface from the skin: controls take the control radius, cards the card radius,
+   border and shadow. Gradients and glass give way to flat token colours. */
+html[data-skin] .ui-control { border-radius: var(--radius-control); }
+html[data-skin] .ui-card {
+  border-radius: var(--radius-card);
+  border-width: var(--card-border);
+  box-shadow: var(--shadow-card);
+}
+html[data-skin] .bg-brand-gradient {
+  background-image: none;
+  background-color: hsl(var(--primary));
+}
+html[data-skin] .glass-panel {
+  background: hsl(var(--card));
+  backdrop-filter: none;
+}
+html[data-skin] .surface-soft { background: hsl(var(--card)); }
+html[data-skin] .hover-lift:hover {
+  transform: none;
+  box-shadow: var(--shadow-card);
+}
+/* Navigation: the active item sits on the tint in ink; group names are plain small text. */
+html[data-skin] .ui-sidebar { box-shadow: none; }
+html[data-skin] .ui-nav-item { border-radius: var(--r-md); }
+html[data-skin] .ui-nav-item[data-active="true"] {
+  background: hsl(var(--wash));
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+html[data-skin] .ui-nav-item[data-active="true"] svg { color: hsl(var(--primary)); }
+html[data-skin] .ui-nav-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.75rem;
+}
 html[data-skin="high-contrast"] :focus-visible {
   outline: 3px solid #ffbf00;
   outline-offset: 2px;

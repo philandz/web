@@ -79,7 +79,7 @@ function SelectNative({
         disabled={disabled}
         aria-label={ariaLabel ?? placeholder}
         onChange={(e) => onValueChange(e.target.value)}
-        className="h-10 w-full appearance-none rounded-xl border border-input bg-background px-3 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+        className="ui-control h-10 w-full appearance-none rounded-xl border border-input bg-background px-3 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
       >
         {placeholder && !value ? <option value="" disabled>{placeholder}</option> : null}
         {children}

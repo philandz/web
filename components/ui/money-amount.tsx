@@ -49,7 +49,7 @@ export function MoneyAmount({
   }
 
   return (
-    <span className={`tabular-nums ${sizeClasses[size]} ${colorClass}`}>
+    <span className={`font-num tabular-nums ${sizeClasses[size]} ${colorClass}`}>
       {formatted}
     </span>
   );

@@ -75,8 +75,9 @@ function NavItem({
   return (
     <button
       onClick={onClick}
+      data-active={active ? "true" : undefined}
       className={cn(
-        "group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150",
+        "ui-nav-item group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150",
         active
           ? "bg-primary/10 text-primary"
           : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -111,7 +112,7 @@ function NavItem({
 function NavGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="pt-3">
-      <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/80">{label}</p>
+      <p className="ui-nav-label px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/80">{label}</p>
       <div className="space-y-0.5">{children}</div>
     </div>
   );
@@ -172,7 +173,7 @@ export function SidebarNav({
   const selectedOrg = organizations.find((o) => o.id === selectedOrgId) ?? organizations[0] ?? null;
 
   return (
-    <aside className="surface-panel flex h-full flex-col rounded-2xl p-3 shadow-soft">
+    <aside className="ui-sidebar surface-panel flex h-full flex-col rounded-2xl p-3 shadow-soft">
 
       {/* Brand header */}
       <div className="mb-5 flex items-center gap-2.5 px-2 pt-1">
@@ -186,7 +187,7 @@ export function SidebarNav({
           visibleAdminNav(isFeatureEnabled).map((group) => (
             <div key={group.key} className={cn(group.key !== "overview" && "pt-3")}>
               {group.key !== "overview" ? (
-                <p className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/80">
+                <p className="ui-nav-label px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/80">
                   {tAdminNav(`groups.${group.key}`)}
                 </p>
               ) : null}
