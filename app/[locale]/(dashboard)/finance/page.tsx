@@ -8,6 +8,8 @@ import { Wallet } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { OverviewTab } from "@/components/philand/overview-tab";
 import { OrgOverview } from "@/components/philand/org-overview";
+import { PeriodLedger } from "@/components/philand/period-ledger";
+import { isFeatureEnabled } from "@/lib/features";
 import { EmptyState } from "@/components/state/empty-state";
 import { acceptsManualEntries } from "@/lib/budget-types";
 import { SelectNative } from "@/components/ui/select";
@@ -40,6 +42,9 @@ export default function FinanceOverviewPage() {
     if (!ledgerBudgets.length) return null;
     return ledgerBudgets.find((b) => b.id === selectedBudgetId) ?? ledgerBudgets[0];
   }, [ledgerBudgets, selectedBudgetId]);
+
+  const ledgerFirst =
+    isFeatureEnabled("uiRefresh") && isFeatureEnabled("periodPlanning") && selectedBudget?.type === "standard";
 
   // Keep the URL canonical when budgets load.
   useEffect(() => {
@@ -76,12 +81,26 @@ export default function FinanceOverviewPage() {
         ) : null}
       />
 
-      {!isLoading && budgets.length > 0 ? <OrgOverview budgets={budgets} /> : null}
+      {!isLoading && budgets.length > 0 && !ledgerFirst ? <OrgOverview budgets={budgets} /> : null}
 
       {isLoading ? (
         <div className="surface-panel rounded-2xl p-6">
           <p className="text-sm text-muted-foreground">{tCommon("loading")}</p>
         </div>
+      ) : selectedBudget && ledgerFirst ? (
+        // ADR-0006 (canvas "Tài chính"): the period ledger leads; the month view stays below it.
+        <>
+          <PeriodLedger
+            budgetId={selectedBudget.id}
+            currency={selectedBudget.currency}
+            onEditPlan={() => router.push(`${routes.budgetDetail(selectedBudget.id)}?tab=plan`)}
+          />
+          <OrgOverview budgets={budgets} />
+          <section aria-labelledby="finance-month" className="space-y-3">
+            <h2 id="finance-month" className="text-base font-semibold text-foreground">{t("monthView")}</h2>
+            <OverviewTab budget={selectedBudget} />
+          </section>
+        </>
       ) : selectedBudget ? (
         <OverviewTab budget={selectedBudget} />
       ) : (

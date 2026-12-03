@@ -588,7 +588,11 @@
     "save": "Add",
     "saving": "Adding...",
     "success": "Transaction added",
-    "error": "Failed to add transaction"
+    "error": "Failed to add transaction",
+    "quick": "Quick entry",
+    "quickPlaceholder": "e.g. coffee 45k yesterday",
+    "quickHint": "Type an amount, a description and a day; the fields below fill in.",
+    "understood": "Read as: <b>{what}</b>. The fields below are filled in and can be changed."
   },
   "quickEntry": {
     "title": "Quick Add",
@@ -917,7 +921,29 @@
     "noCategories": "No categories to show for this period",
     "unallocated": "Unallocated",
     "carryIn": "Carried over",
-    "dailySpending": "Daily spending"
+    "dailySpending": "Daily spending",
+    "ledger": {
+      "leftTitle": "Left to spend this period",
+      "perDay": "<b>{amount}</b> a day for the {days} days left",
+      "plan": "Planned spending",
+      "transferOut": "Moved to other budgets",
+      "transferIn": "Received from other budgets",
+      "transfersNote": "Moving money between budgets counts as neither income nor spending.",
+      "chartTitle": "Running spend against the plan",
+      "chartLabel": "{used}% of the plan used after {pace}% of the period",
+      "ahead": "Spending {amount} ahead of plan.",
+      "behind": "Spending {amount} behind plan.",
+      "keep": "Stay under {amount} a day to end the period on plan.",
+      "tableHint": "The mark is the period pace, day {day} of {total}",
+      "colCategory": "Category",
+      "colPlanned": "Planned",
+      "colSpent": "Spent",
+      "colLeft": "Left",
+      "colUsed": "Used",
+      "faster": "Faster than pace",
+      "total": "Total",
+      "idle": "{count} other categories have no plan or spending this period."
+    }
   },
   "plan": {
     "category": "Category",
@@ -1176,7 +1202,11 @@
         "error": "Couldn't load payments.",
         "retry": "Retry",
         "noMatch": "No payments match these filters."
-      }
+      },
+      "nextRows": "Next instalments",
+      "allRows": "See all {count}",
+      "upcoming": "Upcoming",
+      "principalGrows": "Each instalment repays a little more principal and a little less interest."
     },
     "card": {
       "repaid": "{pct}% repaid",

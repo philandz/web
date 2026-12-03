@@ -14,7 +14,7 @@ import { isFeatureEnabled } from "@/lib/features";
 import { formatCurrency, formatShortDate } from "@/lib/format";
 import { planKeys } from "@/lib/query-keys";
 import { periodPacePct } from "@/lib/budget/progress";
-import { todayYmd } from "@/lib/date/calendar";
+import { addDays, todayYmd } from "@/lib/date/calendar";
 import { sumFundValue, sumPeriodSummaries } from "@/lib/budget/org-totals";
 import { useDebtSummaries } from "@/modules/debt/hooks";
 import { useFundSummaries } from "@/modules/portfolio/hooks";
@@ -114,7 +114,7 @@ export function OrgOverview({ budgets }: { budgets: Budget[] }) {
                       spent={summary?.totalSpent ?? 0}
                       planned={summary?.totalAvailable ?? 0}
                       label={budget.name}
-                      pace={refreshed && summary ? periodPacePct(summary.periodFrom, summary.periodTo, today) : undefined}
+                      pace={refreshed && summary ? periodPacePct(summary.periodFrom, addDays(summary.periodTo, -1), today) : undefined}
                     />
                     {refreshed && summary && summary.daysLeft > 0 ? (
                       <p className="mt-1.5 text-xs text-muted-foreground">

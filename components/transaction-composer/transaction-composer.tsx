@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
 
 import { AmountInput } from "@/components/ui/amount-input";
@@ -15,6 +15,9 @@ import { SelectNative } from "@/components/ui/select";
 import { useToast } from "@/components/state/toast-provider";
 import { TransferForm } from "@/components/philand/transfer-dialog";
 import { isFeatureEnabled } from "@/lib/features";
+import { formatCurrency } from "@/lib/format";
+import { quickParse } from "@/lib/transactions/quick-parse";
+import { cn } from "@/lib/utils";
 import {
   pickDefaultCategory,
   readLastCategory,
@@ -51,6 +54,38 @@ export function TransactionComposer({ budgetId, currency, canWrite = true }: Tra
   const [description, setDescription] = useState("");
   const [categoryId, setCategoryId] = useState("");
   const [date, setDate] = useState(today());
+  // ADR-0006 (canvas "Ghi giao dịch"): one line that fills the fields below.
+  const refreshed = isFeatureEnabled("uiRefresh");
+  const locale = useLocale();
+  const [quick, setQuick] = useState("");
+  const [understood, setUnderstood] = useState<string | null>(null);
+  const quickCategory = useRef(false);
+
+  function applyQuick(text: string) {
+    setQuick(text);
+    if (!text.trim()) {
+      setUnderstood(null);
+      return;
+    }
+    const p = quickParse(text, today(), categories.filter((c) => !c.archived));
+    setMode(p.type);
+    if (p.amount !== null) setAmount(String(p.amount));
+    setDescription(p.description ? p.description[0].toUpperCase() + p.description.slice(1) : "");
+    setDate(p.date);
+    quickCategory.current = Boolean(p.categoryId);
+    if (p.categoryId) setCategoryId(p.categoryId);
+    const cat = categories.find((c) => c.id === p.categoryId);
+    const day = new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", { weekday: "long", day: "numeric", month: "numeric" }).format(new Date(`${p.date}T00:00:00`));
+    setUnderstood(
+      [
+        `${p.type === "income" ? t("income") : t("expense")}${p.amount !== null ? ` ${formatCurrency(p.amount, currency, locale)}` : ""}`,
+        cat?.name,
+        day,
+      ]
+        .filter(Boolean)
+        .join(", "),
+    );
+  }
 
   useEffect(() => {
     if (!canWrite) return;
@@ -71,6 +106,8 @@ export function TransactionComposer({ budgetId, currency, canWrite = true }: Tra
   // Smart default: the category used last time for this type in this budget.
   useEffect(() => {
     if (!open || mode === "transfer") return;
+    // A category read from the quick line wins over the remembered one.
+    if (quickCategory.current) return;
     setCategoryId(pickDefaultCategory(categories, mode, readLastCategory(budgetId, mode)));
   }, [open, mode, categories, budgetId]);
 
@@ -81,6 +118,9 @@ export function TransactionComposer({ budgetId, currency, canWrite = true }: Tra
     setDescription("");
     setCategoryId("");
     setDate(today());
+    setQuick("");
+    setUnderstood(null);
+    quickCategory.current = false;
   }
 
   function submit(e: React.FormEvent) {
@@ -133,6 +173,22 @@ export function TransactionComposer({ budgetId, currency, canWrite = true }: Tra
             <DialogTitle>{t("title")}</DialogTitle>
           </DialogHeader>
 
+          {refreshed && mode !== "transfer" ? (
+            <div className="space-y-1.5">
+              <Label htmlFor="composer-quick">{t("quick")}</Label>
+              <Input
+                id="composer-quick"
+                value={quick}
+                onChange={(e) => applyQuick(e.target.value)}
+                placeholder={t("quickPlaceholder")}
+                autoComplete="off"
+              />
+              <p className="text-xs text-muted-foreground" aria-live="polite">
+                {understood ? t.rich("understood", { what: understood, b: (c) => <strong className="text-foreground">{c}</strong> }) : t("quickHint")}
+              </p>
+            </div>
+          ) : null}
+
           <SegmentedControl
             options={options}
             value={mode}
@@ -155,16 +211,39 @@ export function TransactionComposer({ budgetId, currency, canWrite = true }: Tra
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5">
+                <div className={cn("space-y-1.5", refreshed && "col-span-2")}>
                   <Label>{t("category")}</Label>
-                  <SelectNative value={categoryId} onValueChange={setCategoryId}>
-                    <option value="">{t("noCategory")}</option>
-                    {visibleCategories.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.icon} {c.name}
-                      </option>
-                    ))}
-                  </SelectNative>
+                  {refreshed && visibleCategories.length > 0 ? (
+                    <div role="group" aria-label={t("category")} className="flex flex-wrap gap-1.5">
+                      {visibleCategories.map((c) => (
+                        <button
+                          key={c.id}
+                          type="button"
+                          aria-pressed={categoryId === c.id}
+                          onClick={() => setCategoryId(categoryId === c.id ? "" : c.id)}
+                          className={cn(
+                            "ui-control min-h-9 rounded-full border px-3 text-sm transition-colors",
+                            categoryId === c.id ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted",
+                          )}
+                        >
+                          {c.icon} {c.name}
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                  {refreshed && visibleCategories.length > 0 ? null : (
+                    <SelectNative
+                      value={categoryId}
+                      onValueChange={setCategoryId}
+                    >
+                      <option value="">{t("noCategory")}</option>
+                      {visibleCategories.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.icon} {c.name}
+                        </option>
+                      ))}
+                    </SelectNative>
+                  )}
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="composer-date">{t("date")}</Label>

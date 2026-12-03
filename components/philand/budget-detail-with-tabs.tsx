@@ -16,6 +16,7 @@ import { TransactionsTab } from "@/components/philand/transactions-tab";
 
 import { budgetTypeMeta } from "@/lib/budget-types";
 import { isFeatureEnabled } from "@/lib/features";
+import { PeriodLedger } from "./period-ledger";
 import { PeriodOverview } from "./period-overview";
 import { TransactionComposer } from "@/components/transaction-composer/transaction-composer";
 import { PlanTab } from "./plan-tab";
@@ -481,7 +482,11 @@ export function BudgetDetailMockup({ budget, activeTab, onTab }: { budget: Budge
       <div className="mt-4">
         {activeTab === "overview" ? (
           planningEnabled ? (
-            <PeriodOverview budgetId={budget.id} currency={budget.currency} onEditPlan={() => onTab("plan")} />
+            isFeatureEnabled("uiRefresh") ? (
+              <PeriodLedger budgetId={budget.id} currency={budget.currency} onEditPlan={() => onTab("plan")} />
+            ) : (
+              <PeriodOverview budgetId={budget.id} currency={budget.currency} onEditPlan={() => onTab("plan")} />
+            )
           ) : (
             <BudgetOverviewMock budgetId={budget.id} currency={budget.currency} onViewAll={() => onTab("transactions")} />
           )

@@ -25,3 +25,24 @@ export function iconToneClass(k: TransactionKind): string {
     ? "bg-good/10 text-good"
     : "bg-bad/10 text-bad";
 }
+
+/**
+ * Splits a date-sorted list into runs of the same day, each with its net amount
+ * (inflows minus outflows). Order is kept, so a list sorted newest first stays that way.
+ */
+export function groupByDay<T extends { date: string; type: TransactionKind; amount: number }>(
+  rows: T[],
+): { date: string; rows: T[]; net: number }[] {
+  const out: { date: string; rows: T[]; net: number }[] = [];
+  for (const r of rows) {
+    const day = r.date.slice(0, 10);
+    let g = out.at(-1);
+    if (!g || g.date !== day) {
+      g = { date: day, rows: [], net: 0 };
+      out.push(g);
+    }
+    g.rows.push(r);
+    g.net += isInflow(r.type) ? r.amount : -r.amount;
+  }
+  return out;
+}

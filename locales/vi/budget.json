@@ -588,7 +588,11 @@
     "save": "Thêm",
     "saving": "Đang thêm...",
     "success": "Đã thêm giao dịch",
-    "error": "Không thể thêm giao dịch"
+    "error": "Không thể thêm giao dịch",
+    "quick": "Gõ nhanh",
+    "quickPlaceholder": "Ví dụ: cà phê 45k hôm qua",
+    "quickHint": "Gõ số tiền, mô tả và ngày; các ô bên dưới tự điền.",
+    "understood": "Đã hiểu: <b>{what}</b>. Các ô bên dưới đã điền sẵn, sửa được."
   },
   "quickEntry": {
     "title": "Thêm nhanh",
@@ -917,7 +921,29 @@
     "noCategories": "Kỳ này chưa có danh mục nào",
     "unallocated": "Chưa phân bổ",
     "carryIn": "Chuyển từ kỳ trước",
-    "dailySpending": "Chi tiêu theo ngày"
+    "dailySpending": "Chi tiêu theo ngày",
+    "ledger": {
+      "leftTitle": "Còn có thể chi kỳ này",
+      "perDay": "<b>{amount}</b> mỗi ngày trong {days} ngày còn lại",
+      "plan": "Kế hoạch chi",
+      "transferOut": "Chuyển sang ngân sách khác",
+      "transferIn": "Nhận từ ngân sách khác",
+      "transfersNote": "Chuyển tiền giữa các ngân sách không tính là thu hay chi.",
+      "chartTitle": "Chi cộng dồn so với kế hoạch",
+      "chartLabel": "Đã dùng {used}% kế hoạch sau {pace}% thời gian của kỳ",
+      "ahead": "Đang chi nhanh hơn kế hoạch {amount}.",
+      "behind": "Đang chi chậm hơn kế hoạch {amount}.",
+      "keep": "Giữ dưới {amount} mỗi ngày để hết kỳ vừa đủ.",
+      "tableHint": "Vạch nhấn là nhịp kỳ, ngày {day} trên {total}",
+      "colCategory": "Danh mục",
+      "colPlanned": "Kế hoạch",
+      "colSpent": "Đã chi",
+      "colLeft": "Còn lại",
+      "colUsed": "Đã dùng",
+      "faster": "Nhanh hơn nhịp",
+      "total": "Tổng",
+      "idle": "{count} danh mục khác chưa có kế hoạch hay khoản chi trong kỳ."
+    }
   },
   "plan": {
     "category": "Danh mục",
@@ -1176,7 +1202,11 @@
         "error": "Không tải được các khoản thanh toán.",
         "retry": "Thử lại",
         "noMatch": "Không có khoản thanh toán nào khớp bộ lọc."
-      }
+      },
+      "nextRows": "Các kỳ sắp tới",
+      "allRows": "Xem cả {count} kỳ",
+      "upcoming": "Sắp tới",
+      "principalGrows": "Phần trả gốc tăng dần mỗi kỳ, phần lãi giảm dần."
     },
     "card": {
       "repaid": "Đã trả {pct}%",

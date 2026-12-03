@@ -11,6 +11,7 @@ import { useAuthStore } from "@/lib/auth-store";
 import { readSharingSession } from "@/lib/sharing/session";
 import type { Expense } from "@/services/sharing-service";
 import { cn } from "@/lib/utils";
+import { isFeatureEnabled } from "@/lib/features";
 
 import { SharingPageHeader } from "./sharing-page-header";
 import { SharingBottomBar } from "./sharing-bottom-bar";
@@ -44,6 +45,7 @@ export function SharingBudgetView({
   budgetId,
   budgetName = "Sharing Budget",
 }: SharingBudgetViewProps) {
+  const refreshed = isFeatureEnabled("uiRefresh");
   const t = useTranslations("sharing");
   const toast = useToast();
   const token = useAuthStore((s) => s.token);
@@ -136,7 +138,9 @@ export function SharingBudgetView({
                 className={cn(
                   "flex shrink-0 items-center gap-1.5 rounded-lg min-h-[44px] px-3 py-2.5 text-xs font-medium transition-all",
                   isActive
-                    ? "bg-warn/12 text-warn"
+                    ? refreshed
+                      ? "bg-wash font-semibold text-foreground"
+                      : "bg-warn/12 text-warn"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted/60",
                 )}
               >
@@ -151,6 +155,18 @@ export function SharingBudgetView({
       <main className="mx-auto max-w-5xl min-h-[calc(100vh-12rem)] px-4 pb-32 pt-4 [padding-bottom:calc(8rem+env(safe-area-inset-bottom))] sm:px-6 sm:pb-24 lg:pb-10 lg:[padding-bottom:2.5rem]">
         {/* Tab content */}
         <div className="space-y-4">
+          {tab === "expenses" && refreshed && (
+            // ADR-0006 (canvas "Nhóm"): who pays whom and each person's share lead the group page.
+            <>
+              <SharingSettlementCard
+                budgetId={budgetId}
+                budgetName={budget?.name ?? budgetName}
+                totalSpent={totalSpent}
+                readOnly={isArchived}
+              />
+              <BalancesTab budgetId={budgetId} isGuest={isGuest} isPrivate={isPrivate} />
+            </>
+          )}
           {tab === "expenses" && (
             <SharingExpensesList
               budgetId={budgetId}

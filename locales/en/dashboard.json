@@ -72,7 +72,8 @@
     "byCategory": "By Category",
     "emptyTitle": "Welcome to Philand",
     "emptyBody": "Create your first budget to start tracking income and spending. Templates come with categories.",
-    "emptyAction": "Create your first budget"
+    "emptyAction": "Create your first budget",
+    "monthView": "By month"
   },
   "selectOrganization": {
     "context": "Normal User Context",

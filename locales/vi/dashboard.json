@@ -72,7 +72,8 @@
     "byCategory": "Theo danh mục",
     "emptyTitle": "Chào mừng bạn đến với Philand",
     "emptyBody": "Tạo ngân sách đầu tiên để bắt đầu theo dõi thu chi. Bạn có thể dùng mẫu có sẵn danh mục.",
-    "emptyAction": "Tạo ngân sách đầu tiên"
+    "emptyAction": "Tạo ngân sách đầu tiên",
+    "monthView": "Theo tháng"
   },
   "selectOrganization": {
     "context": "Ngữ cảnh người dùng thường",

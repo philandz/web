@@ -16,6 +16,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/state/toast-provider";
 import { cn } from "@/lib/utils";
+import { isFeatureEnabled } from "@/lib/features";
 import { formatCurrency, formatIsoDate } from "@/lib/format";
 import { useDebtEventsQuery, useDebtLifecycle, useDebtScheduleQuery } from "@/modules/debt/hooks";
 import type { DebtAccount, DebtEvent, DebtPaymentKind } from "@/services/debt-service";
@@ -54,6 +55,7 @@ export function AccountDetail({ budgetId, account, canManage, canPay, onBack }: 
   const [showAll, setShowAll] = useState(false);
   const active = account.status === "active";
   const fail = () => toast.error(t("error"));
+  const refreshed = isFeatureEnabled("uiRefresh");
   const rows = schedule.data?.rows ?? [];
   const shown = showAll ? rows : rows.slice(0, 12);
   const overdue = isOverdue(account);
@@ -182,6 +184,54 @@ export function AccountDetail({ budgetId, account, canManage, canPay, onBack }: 
             />
           </dl>
           {scheduled ? <BalanceChart values={[account.outstandingMinor, ...rows.map((r) => r.balanceAfterMinor)]} label={t("balanceChart")} /> : null}
+          {refreshed && scheduled && rows.length > 0 ? (
+            // ADR-0006 (canvas "Nợ"): the next instalments sit on the overview, the first one payable in place.
+            <section aria-labelledby="debt-next-rows" className="surface-panel ui-card rounded-2xl p-4">
+              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+                <h3 id="debt-next-rows" className="text-sm font-semibold text-foreground">{t("nextRows")}</h3>
+                <button type="button" onClick={() => setSection("schedule")} className="text-sm font-medium text-primary underline-offset-4 hover:underline">
+                  {t("allRows", { count: rows.length })}
+                </button>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[480px] text-sm" data-testid="debt-next-rows">
+                  <thead>
+                    <tr className="text-left text-xs text-muted-foreground">
+                      <th scope="col" className="py-1.5 font-medium">#</th>
+                      <th scope="col" className="font-medium">{t("colDate")}</th>
+                      <th scope="col" className="text-right font-medium">{t("colPrincipal")}</th>
+                      <th scope="col" className="text-right font-medium">{t("colInterest")}</th>
+                      <th scope="col" className="text-right font-medium">{t("colBalance")}</th>
+                      <th scope="col" className="w-32"><span className="sr-only">{t("paySchedule")}</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.slice(0, 5).map((r, i) => (
+                      <tr key={r.seq} className="font-num border-t border-border">
+                        <td className="py-2">{r.seq}</td>
+                        <td className={cn(i === 0 && overdue && "font-medium text-bad")}>{formatIsoDate(r.dueDate, locale)}</td>
+                        <td className="text-right">{money(r.principalMinor)}</td>
+                        <td className="text-right">{money(r.interestMinor)}</td>
+                        <td className="text-right">{money(r.balanceAfterMinor)}</td>
+                        <td className="text-right">
+                          {i === 0 && canPay ? (
+                            <Button size="sm" variant="outline" onClick={() => setPay("scheduled")}>
+                              {t("paySchedule")}
+                            </Button>
+                          ) : (
+                            <span className="text-xs text-muted-foreground">{t("upcoming")}</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {rows.length > 1 && rows[1].principalMinor > rows[0].principalMinor ? (
+                <p className="mt-2 text-xs text-muted-foreground">{t("principalGrows")}</p>
+              ) : null}
+            </section>
+          ) : null}
         </div>
       ) : null}
 

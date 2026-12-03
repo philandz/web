@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
-import { useTranslations } from "next-intl";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import { canDeleteTransaction, canEditTransaction, canWriteTransactions } from "@/lib/budget/permissions";
 import type { BudgetRole } from "@/services/budget-service";
 import { useSearchParams } from "next/navigation";
@@ -71,7 +71,7 @@ import { ThemeArt } from "@/components/theme/theme-art";
 import { Feature } from "@/components/ui/feature";
 import { isFeatureEnabled } from "@/lib/features";
 import { TransferDialog } from "./transfer-dialog";
-import { amountSign, amountToneClass, iconToneClass, isInflow, isTransferKind } from "@/lib/transaction-kind";
+import { amountSign, amountToneClass, groupByDay, iconToneClass, isInflow, isTransferKind } from "@/lib/transaction-kind";
 import { formatIsoDate, formatShortDate } from "@/lib/format";
 import { usePathname, useRouter } from "@/i18n/navigation";
 
@@ -229,6 +229,15 @@ export function TransactionsTab({
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   // ── Handlers ────────────────────────────────────────────────────────────
+  const locale = useLocale();
+  const refreshed = isFeatureEnabled("uiRefresh");
+  // Day bands only make sense when the list runs by date.
+  const dayGroups = refreshed && applied.sortBy === "date" ? groupByDay(transactions) : null;
+  const dayLabel = (ymd: string) =>
+    new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", { weekday: "long", day: "numeric", month: "numeric" }).format(
+      new Date(`${ymd}T00:00:00`),
+    );
+
   function handleSort(key: TransactionDraft["sortBy"]) {
     const dir = applied.sortBy === key && applied.sortDir === "desc" ? "asc" : "desc";
     update({ sortBy: key, sortDir: dir });
@@ -721,105 +730,123 @@ export function TransactionsTab({
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/40">
-                {transactions.map((tx) => (
-                  <tr
-                    key={tx.id}
-                    className="group cursor-pointer transition-colors hover:bg-muted/40"
-                    onClick={() => {
-                      setDetailTx(tx);
-                      setDetailOpen(true);
-                    }}
-                  >
-                    <td
-                      className="px-4 py-3"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <input
-                        type="checkbox"
-                        aria-label={tTable("selectRow")}
-                        checked={selected.has(tx.id)}
-                        onChange={() => toggleSelect(tx.id)}
-                        disabled={!canDelete(tx)}
-                        className="rounded disabled:opacity-30"
-                      />
-                    </td>
-                    <td className="px-4 py-3 tabular-nums text-muted-foreground">
-                      {fmtDate(tx.date)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <StatusChip
-                        value={tx.type}
-                        label={isTransferKind(tx.type) ? (tx.type === "transfer_in" ? "Transfer in" : "Transfer out") : tx.type === "income" ? t("income") : t("expense")}
-                      />
-                    </td>
-                    <td className="max-w-[200px] px-4 py-3 font-medium text-foreground">
-                      <p className="truncate">{tx.description}</p>
-                    </td>
-                    <td className="px-4 py-3">
-                      {(() => {
-                        const cat = categoryMap.get(tx.categoryId ?? "");
-                        if (!cat) return <span className="text-muted-foreground">—</span>;
-                        return (
-                          <span
-                            className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold"
-                            style={{
-                              background: `${cat.color}18`,
-                              color: cat.color,
-                              border: `1px solid ${cat.color}33`,
-                            }}
-                          >
-                            {cat.icon && <span>{cat.icon}</span>}
-                            {cat.name}
+                {(dayGroups ?? [{ date: "", rows: transactions, net: 0 }]).map((g) => (
+                  <Fragment key={g.date || "all"}>
+                    {dayGroups ? (
+                      // ADR-0006 (canvas "Ngân sách"): one band per day with the day's net.
+                      <tr className="bg-muted/60" data-testid="tx-day">
+                        <th colSpan={members.length > 0 ? 9 : 8} scope="rowgroup" className="px-4 py-2 text-left">
+                          <span className="flex items-baseline justify-between gap-3">
+                            <span className="text-sm font-semibold capitalize text-foreground">{dayLabel(g.date)}</span>
+                            <span className={cn("font-num text-sm font-semibold", g.net < 0 ? "text-foreground" : "text-good")}>
+                              {g.net < 0 ? "−" : "+"}
+                              {fmt(Math.abs(g.net), currency)}
+                            </span>
                           </span>
-                        );
-                      })()}
-                    </td>
-                    <td
-                      className={cn(
-                        "px-4 py-3 text-right font-semibold tabular-nums",
-                        amountToneClass(tx.type),
-                      )}
-                    >
-                      {amountSign(tx.type)}
-                      {fmt(tx.amount, currency)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex flex-wrap gap-1">
-                        {tx.tags.slice(0, 2).map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </td>
-                    {members.length > 0 && (() => {
-                      const creator = tx.createdBy ? memberMap.get(tx.createdBy) : undefined;
-                      return (
-                        <td className="px-4 py-3">
-                          {creator ? (
-                            <UserAvatar
-                              name={creator.displayName}
-                              src={creator.avatar}
-                              size={26}
-                              fallbackClassName="text-[10px] font-semibold"
-                              className="ring-1 ring-border/50"
-                            />
-                          ) : (
-                            <span className="text-muted-foreground/40">—</span>
-                          )}
+                        </th>
+                      </tr>
+                    ) : null}
+                    {g.rows.map((tx) => (
+                      <tr
+                        key={tx.id}
+                        className="group cursor-pointer transition-colors hover:bg-muted/40"
+                        onClick={() => {
+                          setDetailTx(tx);
+                          setDetailOpen(true);
+                        }}
+                      >
+                        <td
+                          className="px-4 py-3"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <input
+                            type="checkbox"
+                            aria-label={tTable("selectRow")}
+                            checked={selected.has(tx.id)}
+                            onChange={() => toggleSelect(tx.id)}
+                            disabled={!canDelete(tx)}
+                            className="rounded disabled:opacity-30"
+                          />
                         </td>
-                      );
-                    })()}
-                    <td className="px-4 py-3">
-                      <div className="flex gap-1 text-muted-foreground">
-                        {tx.isRecurring && <RefreshCw className="h-3.5 w-3.5" />}
-                        {tx.hasAttachment && <Paperclip className="h-3.5 w-3.5" />}
-                      </div>
-                    </td>
-                  </tr>
+                        <td className="px-4 py-3 tabular-nums text-muted-foreground">
+                          {fmtDate(tx.date)}
+                        </td>
+                        <td className="px-4 py-3">
+                          <StatusChip
+                            value={tx.type}
+                            label={isTransferKind(tx.type) ? (tx.type === "transfer_in" ? "Transfer in" : "Transfer out") : tx.type === "income" ? t("income") : t("expense")}
+                          />
+                        </td>
+                        <td className="max-w-[200px] px-4 py-3 font-medium text-foreground">
+                          <p className="truncate">{tx.description}</p>
+                        </td>
+                        <td className="px-4 py-3">
+                          {(() => {
+                            const cat = categoryMap.get(tx.categoryId ?? "");
+                            if (!cat) return <span className="text-muted-foreground">—</span>;
+                            return (
+                              <span
+                                className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold"
+                                style={{
+                                  background: `${cat.color}18`,
+                                  color: cat.color,
+                                  border: `1px solid ${cat.color}33`,
+                                }}
+                              >
+                                {cat.icon && <span>{cat.icon}</span>}
+                                {cat.name}
+                              </span>
+                            );
+                          })()}
+                        </td>
+                        <td
+                          className={cn(
+                            "px-4 py-3 text-right font-semibold tabular-nums",
+                            amountToneClass(tx.type),
+                          )}
+                        >
+                          {amountSign(tx.type)}
+                          {fmt(tx.amount, currency)}
+                        </td>
+                        <td className="px-4 py-3">
+                          <div className="flex flex-wrap gap-1">
+                            {tx.tags.slice(0, 2).map((tag) => (
+                              <span
+                                key={tag}
+                                className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        </td>
+                        {members.length > 0 && (() => {
+                          const creator = tx.createdBy ? memberMap.get(tx.createdBy) : undefined;
+                          return (
+                            <td className="px-4 py-3">
+                              {creator ? (
+                                <UserAvatar
+                                  name={creator.displayName}
+                                  src={creator.avatar}
+                                  size={26}
+                                  fallbackClassName="text-[10px] font-semibold"
+                                  className="ring-1 ring-border/50"
+                                />
+                              ) : (
+                                <span className="text-muted-foreground/40">—</span>
+                              )}
+                            </td>
+                          );
+                        })()}
+                        <td className="px-4 py-3">
+                          <div className="flex gap-1 text-muted-foreground">
+                            {tx.isRecurring && <RefreshCw className="h-3.5 w-3.5" />}
+                            {tx.hasAttachment && <Paperclip className="h-3.5 w-3.5" />}
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </Fragment>
                 ))}
               </tbody>
             </table>
