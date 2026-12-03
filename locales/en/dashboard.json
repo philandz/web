@@ -377,7 +377,9 @@
     "sharing": "Shared budgets",
     "sharingCount": "{count, plural, one {# active budget} other {# active budgets}}",
     "debt": "Debt",
-    "debtNext": "Next {date} · {amount}"
+    "debtNext": "Next {date} · {amount}",
+    "safeDaily": "{amount} a day is safe to spend for the {days} days left",
+    "paceHint": "The mark is the period pace: spending left of it is on pace."
   },
   "invitations": {
     "title": "{inviter} invited you to {org}",

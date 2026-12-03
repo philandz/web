@@ -377,7 +377,9 @@
     "sharing": "Chia tiền nhóm",
     "sharingCount": "{count} quỹ đang hoạt động",
     "debt": "Dư nợ",
-    "debtNext": "Kỳ tới {date} · {amount}"
+    "debtNext": "Kỳ tới {date} · {amount}",
+    "safeDaily": "Có thể chi {amount} mỗi ngày trong {days} ngày còn lại",
+    "paceHint": "Vạch nhấn là nhịp kỳ: phần đã chi nằm trước vạch là đúng nhịp."
   },
   "invitations": {
     "title": "{inviter} mời bạn tham gia {org}",
