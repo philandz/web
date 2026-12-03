@@ -25,6 +25,8 @@ export interface Scene {
   groundSprites: Sprite[];
   items: SceneItem[];
   box: { minX: number; minY: number; maxX: number; maxY: number };
+  /** Just the buildings (the whole ground when there are none): what a map first zooms to. */
+  content: { minX: number; minY: number; maxX: number; maxY: number };
 }
 
 const ASPHALT = "#8d9196";
@@ -92,7 +94,8 @@ export function buildScene(
     .filter((i) => i.sprite)
     .map((i) => ({ pts: [[i.sprite!.x, i.sprite!.y], [i.sprite!.x + i.sprite!.width, i.sprite!.y + i.sprite!.height]], fill: "none" }));
   const box = bounds([...ground, ...items.flatMap((i) => i.polys), ...spriteCorners]);
-  return { ground, groundSprites, items, box };
+  const content = items.length ? bounds([...items.flatMap((i) => i.polys), ...spriteCorners]) : box;
+  return { ground, groundSprites, items, box, content };
 }
 
 /**

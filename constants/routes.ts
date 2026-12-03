@@ -33,6 +33,7 @@ export const routes = {
   review: "/review",
   pomodoro: "/pomodoro",
   pomodoroCity: "/pomodoro/city",
+  pomodoroCollection: "/pomodoro/city/collection",
   habits: "/habits",
   notes: "/notes",
   inventory: "/inventory",

@@ -3,10 +3,10 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeft, Building2, ChevronLeft, ChevronRight, Move, Moon, Sun, Trash2, X } from "lucide-react";
+import { ArrowLeft, Building2, ChevronLeft, ChevronRight, LayoutGrid, Move, Moon, Sun, Trash2, X } from "lucide-react";
 
 import { BuildingSvg } from "@/components/focus/city/building-svg";
-import { CityMap } from "@/components/focus/city/city-map";
+import { CityMap, useCityNight } from "@/components/focus/city/city-map";
 import { GROUP_ICON } from "@/components/focus/city/city-pomodoro";
 import { ModuleGate } from "@/components/focus/module-gate";
 import { PageHeader } from "@/components/layout/page-header";
@@ -21,6 +21,7 @@ import { useAuthStore } from "@/lib/auth-store";
 import { formatDmy, todayYmd } from "@/lib/date/calendar";
 import { periodWindow, type CityPeriod } from "@/lib/focus/city/catalog";
 import { formatMinutes } from "@/lib/focus/timer";
+import { cn } from "@/lib/utils";
 import { useCityEnabled, useCityQuery, useClearRuinMutation, useMoveBuildingMutation } from "@/modules/focus/hooks";
 import { useOrgMembersQuery } from "@/modules/tenant/hooks";
 import type { Building } from "@/services/focus-service";
@@ -57,8 +58,7 @@ function CityBody({ orgId }: { orgId: string }) {
   const [step, setStep] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(params.get("b"));
   const [moving, setMoving] = useState<Building | null>(null);
-  const hour = new Date().getHours();
-  const [night, setNight] = useState(hour < 6 || hour >= 18);
+  const [night, setNight] = useCityNight();
 
   const buildings = useMemo(() => city?.buildings ?? [], [city]);
   const window = periodWindow(period, todayYmd(), step);
@@ -94,10 +94,16 @@ function CityBody({ orgId }: { orgId: string }) {
         title={mine ? t("title") : t("titleOf", { name: members.find((m) => m.userId === viewing)?.displayName ?? "" })}
         description={t("subtitle")}
         actions={
-          <Button variant="outline" onClick={() => router.push(routes.pomodoro)}>
-            <ArrowLeft className="mr-1 h-4 w-4" />
-            {t("backToTimer")}
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" onClick={() => router.push(routes.pomodoroCollection)}>
+              <LayoutGrid className="mr-1 h-4 w-4" />
+              {t("collection")}
+            </Button>
+            <Button variant="outline" onClick={() => router.push(routes.pomodoro)}>
+              <ArrowLeft className="mr-1 h-4 w-4" />
+              {t("backToTimer")}
+            </Button>
+          </div>
         }
       />
 
@@ -144,6 +150,7 @@ function CityBody({ orgId }: { orgId: string }) {
       <p className="text-sm text-muted-foreground">
         {t("summary", { count: built.length, time: fm(minutes) })}
         {ruins ? ` · ${t("ruins", { count: ruins })}` : ""}
+        {buildings.length && !selected ? ` · ${t("pickHint")}` : ""}
       </p>
 
       {moving ? (
@@ -165,7 +172,8 @@ function CityBody({ orgId }: { orgId: string }) {
           action={mine ? <Button onClick={() => router.push(routes.pomodoro)}>{t("startFirst")}</Button> : undefined}
         />
       ) : (
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
+        // The details column only appears once a building is picked; until then the map takes it all.
+        <div className={cn("grid gap-4", selected && "lg:grid-cols-[minmax(0,1fr)_18rem]")}>
           <CityMap
             className="h-[62vh] min-h-[360px]"
             buildings={buildings}
@@ -186,8 +194,8 @@ function CityBody({ orgId }: { orgId: string }) {
               )
             }
           />
-          <aside className="surface-panel h-fit space-y-3 rounded-2xl p-4">
-            {selected ? (
+          {selected ? (
+            <aside className="surface-panel h-fit space-y-3 rounded-2xl p-4">
               <>
                 <div className="flex items-start gap-2">
                   <div className="min-w-0 flex-1">
@@ -250,10 +258,8 @@ function CityBody({ orgId }: { orgId: string }) {
                   </div>
                 ) : null}
               </>
-            ) : (
-              <p className="text-sm text-muted-foreground">{t("pickHint")}</p>
-            )}
-          </aside>
+            </aside>
+          ) : null}
         </div>
       )}
     </>

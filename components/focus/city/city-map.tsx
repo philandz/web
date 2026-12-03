@@ -2,6 +2,7 @@
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useTheme } from "next-themes";
 import { Crosshair, Minus, Plus } from "lucide-react";
 
 import { Polys, SpriteImage, useCityAssets } from "@/components/focus/city/building-svg";
@@ -10,12 +11,46 @@ import { buildScene, lotToWorld, unproject, worldToLot, type PlacedBuilding, typ
 import { cn } from "@/lib/utils";
 
 const MIN_ZOOM = 0.25;
+/** Room around the buildings when the map opens, and its smallest size (scene units). */
+const FIT_PAD = 48;
+const FIT_MIN_W = 420;
+const FIT_MIN_H = 240;
 const MAX_ZOOM = 3;
 
 interface View {
   scale: number;
   tx: number;
   ty: number;
+}
+
+const NIGHT_KEY = "philandz.city.night";
+
+/**
+ * Day or night for the city: follows the app's dark/light theme until the person picks one, then
+ * remembers that pick (this browser).
+ */
+export function useCityNight(): [boolean, (night: boolean) => void] {
+  const { resolvedTheme } = useTheme();
+  const [pick, setPick] = useState<"day" | "night" | null>(null);
+  useEffect(() => {
+    try {
+      const v = window.localStorage.getItem(NIGHT_KEY);
+      if (v === "day" || v === "night") setPick(v);
+    } catch {
+      // Storage blocked: follow the theme.
+    }
+  }, []);
+  const night = pick ? pick === "night" : resolvedTheme === "dark";
+  const set = useCallback((n: boolean) => {
+    const v = n ? "night" : "day";
+    setPick(v);
+    try {
+      window.localStorage.setItem(NIGHT_KEY, v);
+    } catch {
+      // Kept for this visit.
+    }
+  }, []);
+  return [night, set];
 }
 
 /** Lots taken by buildings other than `except`. */
@@ -108,9 +143,16 @@ export function CityMap({
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const drag = useRef<{ moved: number; pinch?: number } | null>(null);
 
-  const pad = 40;
-  const vb = scene.box;
-  const viewBox = `${vb.minX - pad} ${vb.minY - pad} ${vb.maxX - vb.minX + 2 * pad} ${vb.maxY - vb.minY + 2 * pad}`;
+  // Open on the buildings, not on the whole ground: one house shouldn't be a speck in nine blocks.
+  // A small city still gets some room around it (at least about two blocks wide).
+  const viewBox = useMemo(() => {
+    const c = scene.content;
+    const cx = (c.minX + c.maxX) / 2;
+    const cy = (c.minY + c.maxY) / 2;
+    const w = Math.max(c.maxX - c.minX + 2 * FIT_PAD, FIT_MIN_W);
+    const h = Math.max(c.maxY - c.minY + 2 * FIT_PAD, FIT_MIN_H);
+    return `${cx - w / 2} ${cy - h / 2} ${w} ${h}`;
+  }, [scene]);
 
   /** Client point → scene coordinates (before pan/zoom). */
   const toScene = useCallback(
@@ -283,9 +325,14 @@ export function CityMap({
 export function CityThumbnail({ buildings, className, label }: { buildings: PlacedBuilding[]; className?: string; label: string }) {
   const assets = useCityAssets();
   const scene = useMemo(() => buildScene(buildings, { assets }), [buildings, assets]);
-  const b = scene.box;
+  // Framed on the buildings (at least about a block and a half), not on all the ground.
+  const c = scene.content;
+  const w = Math.max(c.maxX - c.minX + 24, 300);
+  const h = Math.max(c.maxY - c.minY + 24, 150);
+  const cx = (c.minX + c.maxX) / 2;
+  const cy = (c.minY + c.maxY) / 2;
   return (
-    <svg viewBox={`${b.minX - 10} ${b.minY - 10} ${b.maxX - b.minX + 20} ${b.maxY - b.minY + 20}`} className={className} role="img" aria-label={label}>
+    <svg viewBox={`${cx - w / 2} ${cy - h / 2} ${w} ${h}`} className={className} role="img" aria-label={label}>
       <Polys polys={scene.ground} />
       {scene.groundSprites.map((g, i) => (
         <SpriteImage key={i} s={g} />

@@ -11,12 +11,21 @@ test.describe('Life OS: Focus City', () => {
     await expect(page).toHaveURL(/\/pomodoro$/);
   });
 
-  test('the timer offers building groups and durations', async ({ page }) => {
+  test('the timer folds what to build into one line that opens to groups and durations', async ({ page }) => {
     await loginAs(page, 'member');
     await page.goto('/en/pomodoro');
+    await expect(page.getByRole('radiogroup', { name: 'What to build' })).toHaveCount(0);
+    await page.getByRole('button', { name: /Change/ }).click();
     await expect(page.getByRole('radiogroup', { name: 'What to build' })).toBeVisible();
-    const durations = page.getByRole('radiogroup', { name: 'Duration' });
-    await expect(durations).toBeVisible();
+    await expect(page.getByRole('radiogroup', { name: 'Duration' })).toBeVisible();
     await expect(page.getByText(/Builds: .+ · \d+ min/)).toBeVisible();
+  });
+
+  test('the collection lists every building', async ({ page }) => {
+    await loginAs(page, 'member');
+    await page.goto('/en/pomodoro/city/collection');
+    await expect(page.getByRole('heading', { name: 'Collection' })).toBeVisible();
+    await expect(page.getByText(/\d+ of 30 collected/)).toBeVisible();
+    await expect(page.getByText('Little hut')).toBeVisible();
   });
 });
