@@ -7,6 +7,14 @@ test.describe('Life OS: Pomodoro', () => {
     const cur = await api('admin', 'GET', '/focus/sessions/current');
     const id = cur.body?.session?.id;
     if (id) await api('admin', 'POST', `/focus/sessions/${id}/cancel`, {});
+    // A session an earlier run left running finishes on its own; its "built while you were
+    // away" result would cover the page. Mark every unseen result as seen.
+    for (let i = 0; i < 10; i++) {
+      const unseen = await api('admin', 'GET', '/focus/sessions/unseen');
+      const done = unseen.body?.session?.id;
+      if (!done) break;
+      await api('admin', 'POST', `/focus/sessions/${done}/seen`, {});
+    }
   });
 
   test('start, pause, resume, then give up', async ({ page }) => {
@@ -40,5 +48,7 @@ test.describe('Life OS: Pomodoro', () => {
     await expect(page.getByText('Running').first()).toBeVisible();
     const cur = await api('admin', 'GET', '/focus/sessions/current');
     expect(cur.body?.session?.status).toBe('running');
+    // Do not leave it running: it would finish later and surprise the next run.
+    await api('admin', 'POST', `/focus/sessions/${cur.body.session.id}/cancel`, {});
   });
 });
