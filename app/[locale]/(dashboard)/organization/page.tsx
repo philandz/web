@@ -62,8 +62,8 @@ function roleLabel(role: AppOrgRole, t: (k: string) => string) {
 }
 
 function roleBadgeClass(role: AppOrgRole) {
-  if (role === "owner") return "border-amber-200 bg-amber-500/10 text-amber-700 dark:border-amber-800 dark:text-amber-400";
-  if (role === "admin") return "border-blue-200 bg-blue-500/10 text-blue-600 dark:border-blue-800 dark:text-blue-400";
+  if (role === "owner") return "border-warn/30 bg-warn/10 text-warn";
+  if (role === "admin") return "border-info/30 bg-info/10 text-info";
   return "";
 }
 
@@ -88,13 +88,13 @@ function RolesMatrix() {
     if (value === "yes") {
       return (
         <span className="inline-flex items-center justify-center">
-          <Check className="h-3.5 w-3.5 text-emerald-500" />
+          <Check className="h-3.5 w-3.5 text-good" />
         </span>
       );
     }
     if (value === "partial") {
       return (
-        <span className="text-[11px] font-medium text-amber-700 dark:text-amber-400">
+        <span className="text-[11px] font-medium text-warn">
           {label}
         </span>
       );

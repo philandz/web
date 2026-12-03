@@ -2,9 +2,9 @@ import { cn } from "@/lib/utils";
 import { progressPct, progressStatus, type ProgressStatus } from "@/lib/budget/progress";
 
 const BAR: Record<ProgressStatus, string> = {
-  ok: "bg-emerald-500",
-  warn: "bg-amber-500",
-  over: "bg-red-500",
+  ok: "bg-good",
+  warn: "bg-warn",
+  over: "bg-bad",
 };
 
 type ProgressBarProps = {

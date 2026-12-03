@@ -52,7 +52,7 @@ const config: Config = {
         highlight: "hsl(var(--highlight))",
         income: "hsl(var(--income))",
         expense: "hsl(var(--expense))",
-        info: "hsl(var(--info))",
+        info: "hsl(var(--info) / <alpha-value>)",
         // ADR-0006: status, tint and mark take an opacity modifier (bg-good/10)
         good: "hsl(var(--good) / <alpha-value>)",
         warn: "hsl(var(--warn) / <alpha-value>)",

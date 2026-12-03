@@ -323,7 +323,7 @@ export default function CalendarPage() {
             </div>
           </div>
           {layers.has("finance") && finance.length ? (
-            <p className={cn("text-xs", financeTotal < 0 ? "text-muted-foreground" : "text-emerald-600")}>
+            <p className={cn("text-xs", financeTotal < 0 ? "text-muted-foreground" : "text-good")}>
               {t("layer.finance")}: {formatCurrency(financeTotal, "VND", fmtLocale)}
             </p>
           ) : null}

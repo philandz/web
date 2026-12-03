@@ -71,7 +71,7 @@ function PublishDialog({
     broadcast.severity === "critical"
       ? "border-destructive/40 bg-destructive/10"
       : broadcast.severity === "warning"
-        ? "border-amber-500/40 bg-amber-500/10"
+        ? "border-warn/40 bg-warn/10"
         : "border-border bg-muted/40";
   const Icon = broadcast.severity === "info" ? Info : TriangleAlert;
   return (

@@ -29,6 +29,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Theme colours (ADR-0006)
+        run: npm run check:colors
+
       - name: Test
         run: npm run test
 

@@ -37,7 +37,7 @@ function ActionBadge({ action }: { action: string }) {
   return (
     <Badge
       variant={create ? "default" : destructive ? "secondary" : "outline"}
-      className={cn("capitalize", destructive && "border-red-200 text-red-700 dark:border-red-800 dark:text-red-400")}
+      className={cn("capitalize", destructive && "border-bad/30 text-bad")}
     >
       {action.replace(/_/g, " ").toLowerCase()}
     </Badge>
@@ -110,7 +110,7 @@ export function SharingDetailSheet({ budget, onClose }: SharingDetailSheetProps)
                         </span>
                       </span>
                       {m.revoked ? (
-                        <Badge variant="secondary" className="border-red-200 text-xs text-red-700 dark:border-red-800 dark:text-red-400">{t("revoked")}</Badge>
+                        <Badge variant="secondary" className="border-bad/30 text-xs text-bad">{t("revoked")}</Badge>
                       ) : (
                         <Badge variant="default" className="text-xs">{t("active")}</Badge>
                       )}

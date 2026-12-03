@@ -18,10 +18,10 @@ import type { SharingBudgetSummary } from "@/modules/sharing/hooks";
 
 
 const ROLE_STYLES: Record<BudgetRole, string> = {
-  owner:       "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20",
-  manager:     "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20",
-  contributor: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20",
-  viewer:      "bg-slate-500/8 text-slate-500 border-slate-400/20",
+  owner:       "bg-warn/10 text-warn border-warn/20",
+  manager:     "bg-info/10 text-info border-info/20",
+  contributor: "bg-good/10 text-good border-good/20",
+  viewer:      "bg-muted text-muted-foreground border-border/20",
 };
 
 function formatCurrency(amount: number, currency: string) {
@@ -70,14 +70,14 @@ export function BudgetCard({ budget, onClick, fund, sharingSummary }: BudgetCard
 
   const barColor =
     spendPct == null  ? "" :
-    spendPct >= 100   ? "bg-red-500" :
-    spendPct >= 80    ? "bg-amber-500" :
+    spendPct >= 100   ? "bg-bad" :
+    spendPct >= 80    ? "bg-warn" :
     "bg-primary";
 
   const pctColor =
     spendPct == null  ? "text-muted-foreground" :
-    spendPct >= 100   ? "text-red-500" :
-    spendPct >= 80    ? "text-amber-700 dark:text-amber-400" :
+    spendPct >= 100   ? "text-bad" :
+    spendPct >= 80    ? "text-warn" :
     "text-muted-foreground";
 
   // A fund without a loaded summary and without a known value shows "—",

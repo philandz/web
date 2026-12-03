@@ -364,13 +364,13 @@ export function TransactionDetailDrawer({
             <div className={cn(
               "relative overflow-hidden rounded-2xl p-5 text-center",
               isIncome
-                ? "bg-emerald-500/10 dark:bg-emerald-500/15"
-                : "bg-red-500/10 dark:bg-red-500/15",
+                ? "bg-good/10"
+                : "bg-bad/10",
             )}>
               {/* Background icon */}
               <div className={cn(
                 "absolute right-4 top-4 opacity-10",
-                isIncome ? "text-emerald-500" : "text-red-500",
+                isIncome ? "text-good" : "text-bad",
               )}>
                 {isIncome
                   ? <ArrowUpRight className="h-16 w-16" />
@@ -381,8 +381,8 @@ export function TransactionDetailDrawer({
               <span className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold",
                 isIncome
-                  ? "bg-emerald-500/20 text-emerald-700 dark:text-emerald-400"
-                  : "bg-red-500/20 text-red-700 dark:text-red-400",
+                  ? "bg-good/20 text-good"
+                  : "bg-bad/20 text-bad",
               )}>
                 {isIncome
                   ? <ArrowUpRight className="h-3 w-3" />
@@ -394,8 +394,8 @@ export function TransactionDetailDrawer({
               <p className={cn(
                 "mt-3 text-4xl font-bold tracking-tight tabular-nums",
                 isIncome
-                  ? "text-emerald-700 dark:text-emerald-400"
-                  : "text-red-700 dark:text-red-400",
+                  ? "text-good"
+                  : "text-bad",
               )}>
                 {isIncome ? "+" : "−"}{fmt(transaction.amount, currency)}
               </p>

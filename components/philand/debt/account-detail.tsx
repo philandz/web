@@ -84,7 +84,7 @@ export function AccountDetail({ budgetId, account, canManage, canPay, onBack }: 
         <CardContent className="space-y-3">
           <div>
             <div className="h-2 w-full overflow-hidden rounded-full bg-muted" aria-hidden>
-              <div className="h-full bg-emerald-500" style={{ width: `${repaidPct(account)}%` }} />
+              <div className="h-full bg-good" style={{ width: `${repaidPct(account)}%` }} />
             </div>
             <p className="mt-1 text-xs text-muted-foreground">{t("repaidPct", { pct: repaidPct(account), opening: money(account.openingOutstandingMinor) })}</p>
           </div>
@@ -93,7 +93,7 @@ export function AccountDetail({ budgetId, account, canManage, canPay, onBack }: 
             <div
               className={cn(
                 "flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3 text-sm",
-                overdue ? "border-red-300 bg-red-50 dark:bg-red-950/30" : "border-border bg-muted/30",
+                overdue ? "border-bad/30 bg-bad/10" : "border-border bg-muted/30",
               )}
               data-testid="debt-next-due"
             >
@@ -102,7 +102,7 @@ export function AccountDetail({ budgetId, account, canManage, canPay, onBack }: 
                   {t("nextDue")}: {formatIsoDate(account.nextDue.dueDate, locale)} · {money(account.nextDue.totalMinor)}
                   {account.nextDue.estimated ? " ≈" : ""}
                 </p>
-                <p className={cn("text-xs", overdue ? "font-medium text-red-700" : "text-muted-foreground")}>
+                <p className={cn("text-xs", overdue ? "font-medium text-bad" : "text-muted-foreground")}>
                   {dueIn === null ? "" : overdue ? t("overdueBy", { days: -dueIn }) : dueIn === 0 ? t("dueToday") : t("dueIn", { days: dueIn })}
                 </p>
               </div>
@@ -210,9 +210,9 @@ export function AccountDetail({ budgetId, account, canManage, canPay, onBack }: 
                   </thead>
                   <tbody>
                     {shown.map((r, i) => (
-                      <tr key={r.seq} className={cn("tabular-nums", rateChangeAt(shown, i) ? "border-t-2 border-amber-300" : "border-t border-border")}>
+                      <tr key={r.seq} className={cn("tabular-nums", rateChangeAt(shown, i) ? "border-t-2 border-warn/30" : "border-t border-border")}>
                         <td className="py-1">{r.seq}</td>
-                        <td className={cn(i === 0 && overdue && "font-medium text-red-700")}>{formatIsoDate(r.dueDate, locale)}</td>
+                        <td className={cn(i === 0 && overdue && "font-medium text-bad")}>{formatIsoDate(r.dueDate, locale)}</td>
                         <td className="text-right text-muted-foreground">{r.annualRate}%{r.estimated ? " ≈" : ""}</td>
                         <td className="text-right">{money(r.principalMinor)}</td>
                         <td className="text-right">{money(r.interestMinor)}</td>
@@ -226,7 +226,7 @@ export function AccountDetail({ budgetId, account, canManage, canPay, onBack }: 
                   {shown.map((r, i) => (
                     <li key={r.seq} className="rounded-lg border border-border p-3 text-sm">
                       <div className="flex justify-between">
-                        <span className={cn("font-medium", i === 0 && overdue && "text-red-700")}>
+                        <span className={cn("font-medium", i === 0 && overdue && "text-bad")}>
                           #{r.seq} · {formatIsoDate(r.dueDate, locale)}
                         </span>
                         <span className="font-semibold tabular-nums">{money(r.totalMinor)}</span>

@@ -27,23 +27,23 @@ export interface BudgetTypeMeta {
 export const BUDGET_TYPE_META: Record<BudgetType, BudgetTypeMeta> = {
   standard: {
     label: "Standard", labelKey: "budget.list.typeStandard", Icon: LayoutGrid, emoji: "⊞",
-    iconBg: "bg-sky-500/12 text-sky-700 dark:text-sky-400",
-    badge: "border-sky-200 bg-sky-500/10 text-sky-700 dark:border-sky-800 dark:text-sky-400",
-    stripe: "bg-sky-500",
+    iconBg: "bg-info/12 text-info",
+    badge: "border-info/30 bg-info/10 text-info",
+    stripe: "bg-info",
     hex: { stripe: "#38bdf8", iconBg: "#e0f2fe", iconFg: "#0369a1" },
   },
   saving: {
     label: "Saving", labelKey: "budget.list.typeSaving", Icon: PiggyBank, emoji: "🐷",
-    iconBg: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400",
-    badge: "border-emerald-200 bg-emerald-500/10 text-emerald-700 dark:border-emerald-800 dark:text-emerald-400",
-    stripe: "bg-emerald-500",
+    iconBg: "bg-good/12 text-good",
+    badge: "border-good/30 bg-good/10 text-good",
+    stripe: "bg-good",
     hex: { stripe: "#22c984", iconBg: "#dcfce7", iconFg: "#15803d" },
   },
   debt: {
     label: "Debt", labelKey: "budget.list.typeDebt", Icon: CreditCard, emoji: "💳",
-    iconBg: "bg-red-500/12 text-red-700 dark:text-red-400",
-    badge: "border-red-200 bg-red-500/10 text-red-700 dark:border-red-800 dark:text-red-400",
-    stripe: "bg-red-500",
+    iconBg: "bg-bad/12 text-bad",
+    badge: "border-bad/30 bg-bad/10 text-bad",
+    stripe: "bg-bad",
     hex: { stripe: "#f05c6e", iconBg: "#fee2e2", iconFg: "#b91c1c" },
   },
   invest: {
@@ -55,9 +55,9 @@ export const BUDGET_TYPE_META: Record<BudgetType, BudgetTypeMeta> = {
   },
   sharing: {
     label: "Sharing", labelKey: "budget.list.typeSharing", Icon: Share2, emoji: "🤝",
-    iconBg: "bg-amber-500/12 text-amber-600 dark:text-amber-400",
-    badge: "border-amber-200 bg-amber-500/10 text-amber-600 dark:border-amber-800 dark:text-amber-400",
-    stripe: "bg-amber-500",
+    iconBg: "bg-warn/12 text-warn",
+    badge: "border-warn/30 bg-warn/10 text-warn",
+    stripe: "bg-warn",
     hex: { stripe: "#f59e0b", iconBg: "#fef3c7", iconFg: "#b45309" },
   },
 };

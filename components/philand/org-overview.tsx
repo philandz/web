@@ -123,7 +123,7 @@ export function OrgOverview({ budgets }: { budgets: Budget[] }) {
             label={t("fund")}
             value={
               <span className="inline-flex items-center gap-2">
-                <PiggyBank className="h-5 w-5 text-emerald-500" aria-hidden />
+                <PiggyBank className="h-5 w-5 text-good" aria-hidden />
                 {money(fund.value, fund.currency)}
               </span>
             }
@@ -134,7 +134,7 @@ export function OrgOverview({ budgets }: { budgets: Budget[] }) {
             label={t("debt")}
             value={
               <span className="inline-flex items-center gap-2" data-testid="org-debt-total">
-                <CreditCard className="h-5 w-5 text-red-500" aria-hidden />
+                <CreditCard className="h-5 w-5 text-bad" aria-hidden />
                 {debtSummaries.some((q) => q.isLoading) ? "…" : money(debtTotal, debtCurrency)}
               </span>
             }
@@ -150,7 +150,7 @@ export function OrgOverview({ budgets }: { budgets: Budget[] }) {
             label={t("sharing")}
             value={
               <span className="inline-flex items-center gap-2">
-                <Share2 className="h-5 w-5 text-amber-500" aria-hidden />
+                <Share2 className="h-5 w-5 text-warn" aria-hidden />
                 {t("sharingCount", { count: sharing.length })}
               </span>
             }

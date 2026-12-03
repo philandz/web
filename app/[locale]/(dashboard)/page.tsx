@@ -166,7 +166,7 @@ export default function HomePage() {
                     </p>
                   </div>
                   {it.amount !== undefined ? (
-                    <span className={it.type === "income" ? "text-sm font-semibold text-emerald-600 dark:text-emerald-400" : "text-sm font-semibold text-foreground"}>
+                    <span className={it.type === "income" ? "text-sm font-semibold text-good" : "text-sm font-semibold text-foreground"}>
                       {it.type === "income" ? "+" : "−"}
                       {formatCurrency(it.amount, it.currency ?? currencyOf.get(it.budgetId ?? "") ?? "VND", locale)}
                     </span>

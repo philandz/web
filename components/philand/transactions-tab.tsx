@@ -551,12 +551,12 @@ export function TransactionsTab({
       {transactions.length > 0 && (
         <div className="sticky top-0 z-10 flex items-center gap-3 rounded-xl border border-border bg-muted/60 backdrop-blur-sm px-4 py-2.5 text-sm">
           {filteredIncome > 0 && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-good/30 bg-good/10 px-3 py-1 text-xs font-semibold text-good">
               ↑ {fmt(filteredIncome, currency)}
             </span>
           )}
           {filteredExpense > 0 && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-bad/30 bg-bad/10 px-3 py-1 text-xs font-semibold text-bad">
               ↓ {fmt(filteredExpense, currency)}
             </span>
           )}

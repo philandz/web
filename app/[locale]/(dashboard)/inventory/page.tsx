@@ -142,7 +142,7 @@ export default function InventoryPage() {
         <p className="text-sm text-muted-foreground">
           {t("summary", { count: items.length })}
           {value.length ? ` · ${value.map(([cur, v]) => formatCurrency(v, cur, fmtLocale)).join(" + ")}` : ""}
-          {soon ? <span className="text-amber-600 dark:text-amber-400"> · {t("warrantySoonCount", { count: soon })}</span> : null}
+          {soon ? <span className="text-warn"> · {t("warrantySoonCount", { count: soon })}</span> : null}
         </p>
       ) : null}
 
@@ -201,8 +201,8 @@ export default function InventoryPage() {
                           w.state === "expired"
                             ? "bg-muted text-muted-foreground"
                             : w.state === "soon"
-                              ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
-                              : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+                              ? "bg-warn/15 text-warn"
+                              : "bg-good/15 text-good",
                         )}
                         title={formatDmy(it.warranty_until)}
                       >

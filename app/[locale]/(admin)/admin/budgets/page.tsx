@@ -69,7 +69,7 @@ export default function AdminBudgetsPage() {
           className={cn(
             "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium",
             b.myRole === "owner" && "bg-primary/10 text-primary",
-            b.myRole === "manager" && "bg-amber-500/10 text-amber-700 dark:text-amber-400",
+            b.myRole === "manager" && "bg-warn/10 text-warn",
             b.myRole === "contributor" && "bg-muted text-foreground",
             b.myRole === "viewer" && "bg-muted text-muted-foreground",
           )}
@@ -88,7 +88,7 @@ export default function AdminBudgetsPage() {
           description={t("subtitle")}
           eyebrow={t("badge")}
           icon={<Wallet className="h-5 w-5" />}
-          actions={<Badge className="bg-highlight text-slate-900">{t("total", { count: total })}</Badge>}
+          actions={<Badge className="bg-highlight text-foreground">{t("total", { count: total })}</Badge>}
         />
       </StaggerItem>
 

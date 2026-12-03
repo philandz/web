@@ -86,7 +86,7 @@ export function ConfirmDialog({
           </Button>
           <Button
             variant={destructive ? "outline" : "default"}
-            className={destructive ? "border-red-200 text-red-700 hover:bg-red-50 hover:text-red-700 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950" : undefined}
+            className={destructive ? "border-bad/30 text-bad hover:bg-bad/10 hover:text-bad" : undefined}
             onClick={onConfirm}
             disabled={loading || blocked}
           >

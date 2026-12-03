@@ -206,9 +206,9 @@ export function BalancesTab({ budgetId, isGuest = false, isPrivate = false }: Ba
 
       {/* All settled banner */}
       {!hasSuggestedTransfers && (balances ?? []).some((b) => b.netBalance !== 0) && (
-        <div className="flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3">
-          <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
-          <p className="text-sm text-emerald-700 dark:text-emerald-300">
+        <div className="flex items-center gap-2 rounded-xl border border-good/20 bg-good/10 p-3">
+          <CheckCircle2 className="h-4 w-4 text-good" />
+          <p className="text-sm text-good">
             {t("settlement.allSettled")}
           </p>
         </div>

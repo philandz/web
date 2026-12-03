@@ -25,7 +25,7 @@ export function GuestViewBanner({ budgetId, displayName }: GuestViewBannerProps)
   if (!isGuest) return null;
 
   return (
-    <div className="flex items-center gap-2.5 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-800 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+    <div className="flex items-center gap-2.5 rounded-lg border border-warn/30 bg-warn/10 px-3.5 py-2.5 text-xs text-warn">
       <AlertCircle className="h-4 w-4 shrink-0" />
       <span className="flex flex-wrap items-center gap-1">
         <span>
@@ -33,11 +33,11 @@ export function GuestViewBanner({ budgetId, displayName }: GuestViewBannerProps)
         </span>
         <Badge
           variant="outline"
-          className="border-amber-300 bg-amber-100/60 text-[10px] font-normal dark:border-amber-700 dark:bg-amber-900/40"
+          className="border-warn/30 bg-warn/60 text-[10px] font-normal"
         >
           {t("guest.guestLabel")}
         </Badge>
-        <span className="text-amber-700 dark:text-amber-400">
+        <span className="text-warn">
           {t("guest.limitation")}
         </span>
       </span>

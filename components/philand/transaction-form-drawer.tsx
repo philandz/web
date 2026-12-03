@@ -361,8 +361,8 @@ export function TransactionFormDrawer({
                       "flex-1 rounded-xl border py-2 text-sm font-medium transition-colors",
                       type === v
                         ? v === "expense"
-                          ? "border-red-500/50 bg-red-500/10 text-red-700 dark:text-red-400"
-                          : "border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                          ? "border-bad/50 bg-bad/10 text-bad"
+                          : "border-good/50 bg-good/10 text-good"
                         : "border-border text-muted-foreground hover:bg-muted",
                     )}
                   >
@@ -531,7 +531,7 @@ export function TransactionFormDrawer({
                       const diff = Math.abs(legTotal - total);
                       if (total > 0 && diff > 1) {
                         return (
-                          <p className="text-xs text-amber-700 dark:text-amber-400">
+                          <p className="text-xs text-warn">
                             {t("splitMismatch", { diff: diff.toLocaleString() })}
                           </p>
                         );

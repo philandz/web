@@ -39,7 +39,7 @@ export function CopyButton({ value, className, label }: { value: string; classNa
       aria-label={text}
       title={text}
     >
-      {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
+      {copied ? <Check className="h-3.5 w-3.5 text-good" aria-hidden /> : <Copy className="h-3.5 w-3.5" aria-hidden />}
     </button>
   );
 }

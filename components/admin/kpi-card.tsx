@@ -19,7 +19,7 @@ interface KpiCardProps {
 
 const TONES = {
   default: "text-foreground",
-  warning: "text-amber-600 dark:text-amber-400",
+  warning: "text-warn",
   danger: "text-destructive",
 } as const;
 

@@ -61,7 +61,7 @@ export function SharingPageHeader({
   return (
     <div className="surface-panel sticky top-0 z-30 overflow-hidden border-b border-border/60 backdrop-blur-md">
       {/* Amber stripe — matches the sharing type accent across the app */}
-      <div className="h-1 bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500" />
+      <div className="h-1 bg-gradient-to-r from-warn via-warn to-warn" />
 
       <div className="px-4 py-3 sm:px-6 sm:py-4">
         {/* Breadcrumb back-link */}
@@ -79,7 +79,7 @@ export function SharingPageHeader({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
           {/* Icon + name */}
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/12 text-amber-700 dark:text-amber-400">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-warn/12 text-warn">
               <Share2 className="h-5 w-5" strokeWidth={1.75} />
             </div>
             <div className="min-w-0 flex-1">
@@ -89,7 +89,7 @@ export function SharingPageHeader({
                 </h1>
                 <Badge
                   variant="outline"
-                  className="border-amber-200 bg-amber-500/10 text-[10px] text-amber-700 dark:border-amber-800 dark:text-amber-400 sm:text-xs"
+                  className="border-warn/30 bg-warn/10 text-[10px] text-warn sm:text-xs"
                 >
                   {currency}
                 </Badge>

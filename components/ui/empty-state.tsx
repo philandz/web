@@ -19,7 +19,7 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div className="flex flex-col items-center justify-center text-center max-w-xs mx-auto">
-      <div className="mb-4 flex items-center justify-center w-16 h-16 rounded-full bg-teal-50 dark:bg-teal-950/30 text-[#0d9488]">
+      <div className="mb-4 flex items-center justify-center w-16 h-16 rounded-full bg-good/10 text-[#0d9488]">
         {icon}
       </div>
       <h3 className="font-semibold text-foreground mb-1">{title}</h3>

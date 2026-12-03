@@ -378,7 +378,7 @@ export function NoteEditor({
       </div>
 
       {status === "conflict" ? (
-        <div className="flex flex-wrap items-center gap-2 border-b border-amber-500/30 bg-amber-500/10 px-4 py-2 text-sm text-foreground">
+        <div className="flex flex-wrap items-center gap-2 border-b border-warn/30 bg-warn/10 px-4 py-2 text-sm text-foreground">
           <span className="flex-1">{t("conflict")}</span>
           <Button
             size="sm"

@@ -79,8 +79,8 @@ export function BudgetDetailHeader({
   const spendPct = envelope?.burnRatePct ?? null;
   const barColor =
     spendPct == null ? "" :
-    spendPct >= 100  ? "bg-red-500" :
-    spendPct >= 80   ? "bg-amber-500" :
+    spendPct >= 100  ? "bg-bad" :
+    spendPct >= 80   ? "bg-warn" :
     "bg-primary";
 
   const fmt = (n: number) =>
@@ -176,8 +176,8 @@ export function BudgetDetailHeader({
                 <p className="text-[10px] text-muted-foreground sm:text-xs">{tFund("growth")}</p>
                 <p className={cn(
                   "text-xs tabular-nums",
-                  (fund.data?.growth ?? 0) > 0 ? "text-emerald-700 dark:text-emerald-400" :
-                  (fund.data?.growth ?? 0) < 0 ? "text-red-500" : "text-foreground",
+                  (fund.data?.growth ?? 0) > 0 ? "text-good" :
+                  (fund.data?.growth ?? 0) < 0 ? "text-bad" : "text-foreground",
                 )}>
                   {fund.data ? `${fund.data.growth > 0 ? "+" : ""}${fmt(fund.data.growth)}` : "—"}
                 </p>
@@ -205,7 +205,7 @@ export function BudgetDetailHeader({
                 <p className="text-[10px] text-muted-foreground sm:text-xs">
                   {t("totalIncome")}
                 </p>
-                <p className="text-xs tabular-nums text-emerald-700 dark:text-emerald-400">
+                <p className="text-xs tabular-nums text-good">
                   {(() => {
                     if (summary.isPending || summary.isError) return "—";
                     return fmt(summary.data?.totalIncome ?? 0);
@@ -216,7 +216,7 @@ export function BudgetDetailHeader({
                 <p className="text-[10px] text-muted-foreground sm:text-xs">
                   {t("totalExpense")}
                 </p>
-                <p className="text-xs tabular-nums text-red-500">
+                <p className="text-xs tabular-nums text-bad">
                   {(() => {
                     if (summary.isPending || summary.isError) return "—";
                     return fmt(summary.data?.totalExpense ?? 0);
@@ -271,8 +271,8 @@ export function BudgetDetailHeader({
               </div>
               <span className={cn(
                 "text-sm font-bold tabular-nums",
-                spendPct >= 100 ? "text-red-500" :
-                spendPct >= 80  ? "text-amber-700 dark:text-amber-400" :
+                spendPct >= 100 ? "text-bad" :
+                spendPct >= 80  ? "text-warn" :
                 "text-foreground",
               )}>
                 {Math.round(spendPct)}%
@@ -291,11 +291,11 @@ export function BudgetDetailHeader({
             <div className="mt-2 flex items-center justify-between text-[11px]">
               <span className="text-muted-foreground">{t("spentThisMonth")}</span>
               {envelope.monthlyLimit > envelope.currentSpend ? (
-                <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                <span className="font-semibold text-good">
                   {fmt(envelope.monthlyLimit - envelope.currentSpend)}&nbsp;{t("remaining")}
                 </span>
               ) : (
-                <span className="font-semibold text-red-500">
+                <span className="font-semibold text-bad">
                   {fmt(envelope.currentSpend - envelope.monthlyLimit)}&nbsp;{t("overBudget")}
                 </span>
               )}

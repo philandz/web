@@ -72,7 +72,7 @@ export default function AdminSharingPage() {
           description={t("subtitle")}
           eyebrow={t("badge")}
           icon={<Users className="h-5 w-5" />}
-          actions={<Badge className="bg-highlight text-slate-900">{t("total", { count: total })}</Badge>}
+          actions={<Badge className="bg-highlight text-foreground">{t("total", { count: total })}</Badge>}
         />
       </StaggerItem>
 

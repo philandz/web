@@ -249,7 +249,7 @@ export function ExpenseDetailSheet({
               )}
               <Button
                 variant="outline"
-                className="text-destructive hover:bg-red-50 hover:text-destructive"
+                className="text-destructive hover:bg-bad/10 hover:text-destructive"
                 onClick={() => setShowDeleteConfirm(true)}
               >
                 <Trash2 className="h-4 w-4 mr-1.5" />

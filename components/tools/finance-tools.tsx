@@ -140,7 +140,7 @@ export function SavingsTool(_props: ToolProps) {
         <Field id="s-rate" label={t("rate")} inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value)} />
         <Field id="s-months" label={t("months")} type="number" min={1} max={600} value={months} onChange={(e) => setMonths(e.target.value)} />
       </div>
-      {need > 0 ? <Stat label={t("needMonthly")} value={money(need)} /> : <p className="text-sm text-emerald-600">{t("reached")}</p>}
+      {need > 0 ? <Stat label={t("needMonthly")} value={money(need)} /> : <p className="text-sm text-good">{t("reached")}</p>}
     </div>
   );
 }

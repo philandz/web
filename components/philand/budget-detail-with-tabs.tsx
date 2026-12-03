@@ -192,7 +192,7 @@ function BudgetOverviewMock({
     ...(remaining != null && spendRate != null
       ? [
           { label: t("remaining"), value: fmtShort(remaining, currency), color: "text-foreground" },
-          { label: t("spendRate"), value: `${spendRate}%`, color: spendRate >= 80 ? "text-amber-700 dark:text-amber-400" : "text-foreground" },
+          { label: t("spendRate"), value: `${spendRate}%`, color: spendRate >= 80 ? "text-warn" : "text-foreground" },
         ]
       : []),
   ];
@@ -318,7 +318,7 @@ function BudgetOverviewMock({
               >
                 <div className={cn(
                   "grid h-[34px] w-[34px] place-items-center rounded-full text-[14px]",
-                  isTransferKind(tx.type) ? "bg-sky-500/10 text-sky-700 dark:text-sky-400" : isIncome ? "bg-income/10 text-income" : "bg-expense/10 text-expense",
+                  isTransferKind(tx.type) ? "bg-info/10 text-info" : isIncome ? "bg-income/10 text-income" : "bg-expense/10 text-expense",
                 )}>
                   {isTransferKind(tx.type)
                     ? "⇄"
@@ -427,7 +427,7 @@ export function BudgetDetailMockup({ budget, activeTab, onTab }: { budget: Budge
               {spendPct != null ? (
                 <span className={cn(
                   "text-[13px] font-bold tabular-nums",
-                  spendPct >= 80 ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground",
+                  spendPct >= 80 ? "text-warn" : "text-muted-foreground",
                 )}>
                   {tDetail("usedPct", { pct: Math.round(spendPct) })}
                 </span>

@@ -77,7 +77,7 @@ export function TransferOwnershipDialog({
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-400">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-warn/15 text-warn">
               <Crown className="h-4 w-4" />
             </span>
             {t("transferOwnership.title")}
@@ -129,7 +129,7 @@ export function TransferOwnershipDialog({
 
           {/* Warning shown after selection */}
           {selectedMember && (
-            <div className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-amber-700 dark:text-amber-400">
+            <div className="flex items-start gap-2 rounded-xl border border-warn/30 bg-warn/10 p-3 text-warn">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               <p className="text-xs leading-relaxed">
                 {t("transferOwnership.warning", {

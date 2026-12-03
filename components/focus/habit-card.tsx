@@ -63,7 +63,7 @@ export function HabitCard({
           <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
             <span>{goal(h)}</span>
             {h.streak > 0 ? (
-              <span className="inline-flex items-center gap-0.5 font-medium text-orange-600 dark:text-orange-400" title={t("bestStreak", { count: h.best_streak })}>
+              <span className="inline-flex items-center gap-0.5 font-medium text-warn" title={t("bestStreak", { count: h.best_streak })}>
                 <Flame className="h-3.5 w-3.5" />
                 {h.period === "week" ? t("streakWeeks", { count: h.streak }) : t("streakDays", { count: h.streak })}
               </span>

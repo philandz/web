@@ -52,7 +52,7 @@ export function FocusToday({ orgId }: { orgId: string }) {
           <strong className="font-semibold text-foreground">{formatMinutes(minutes, ts("h"), ts("m"))}</strong>
         </p>
         {stats?.streak_days ? (
-          <p className="inline-flex items-center gap-1 text-sm font-medium text-orange-600 dark:text-orange-400">
+          <p className="inline-flex items-center gap-1 text-sm font-medium text-warn">
             <Flame className="h-4 w-4" />
             {ts("days", { count: stats.streak_days })}
           </p>

@@ -15,9 +15,9 @@ export function useAuditActionLabel() {
 }
 
 const TONES = {
-  success: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 border-emerald-500/25",
-  warning: "bg-amber-500/12 text-amber-700 dark:text-amber-400 border-amber-500/25",
-  danger: "bg-red-500/12 text-red-500 border-red-500/25",
+  success: "bg-good/12 text-good border-good/25",
+  warning: "bg-warn/12 text-warn border-warn/25",
+  danger: "bg-bad/12 text-bad border-bad/25",
 } as const;
 
 export function AuditStatusChip({ status }: { status: number }) {

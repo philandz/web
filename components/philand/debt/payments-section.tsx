@@ -113,7 +113,7 @@ export function PaymentsSection({ budgetId, account }: { budgetId: string; accou
                 <p className="font-medium">
                   {tk(`payKind.${p.kind}`)}
                   {p.status !== "completed" ? (
-                    <span className="ml-2 rounded bg-amber-100 px-1.5 py-0.5 text-[11px] text-amber-800">{t(`payStatus.${p.status}`)}</span>
+                    <span className="ml-2 rounded bg-warn/10 px-1.5 py-0.5 text-[11px] text-warn">{t(`payStatus.${p.status}`)}</span>
                   ) : null}
                 </p>
                 <p className="text-xs text-muted-foreground">

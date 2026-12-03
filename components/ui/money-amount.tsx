@@ -17,8 +17,8 @@ const sizeClasses = {
 
 const signColorClasses = {
   auto: "", // applied dynamically below
-  positive: "text-emerald-700",
-  negative: "text-red-700",
+  positive: "text-good",
+  negative: "text-bad",
   neutral: "text-foreground",
 };
 
@@ -40,9 +40,9 @@ export function MoneyAmount({
   let colorClass: string;
   if (sign === "auto") {
     colorClass = value > 0
-      ? "text-emerald-700"
+      ? "text-good"
       : value < 0
-        ? "text-red-700"
+        ? "text-bad"
         : "text-foreground";
   } else {
     colorClass = signColorClasses[sign];

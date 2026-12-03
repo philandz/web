@@ -26,22 +26,22 @@ import type { SortDir } from "@/hooks/use-table-state";
 // ---------------------------------------------------------------------------
 
 const STATUS_STYLES: Record<string, string> = {
-  active:      "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 border-emerald-500/25",
-  disabled:    "bg-slate-500/10 text-slate-500 border-slate-400/25",
-  pending:     "bg-amber-500/12 text-amber-700 dark:text-amber-400 border-amber-500/25",
-  invited:     "bg-blue-500/12 text-blue-600 dark:text-blue-400 border-blue-500/25",
-  deleted:     "bg-red-500/12 text-red-500 border-red-500/25",
-  blocked:     "bg-red-500/12 text-red-500 border-red-500/25",
-  income:      "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400 border-emerald-500/25",
-  expense:     "bg-red-500/12 text-red-500 border-red-500/25",
+  active:      "bg-good/12 text-good border-good/25",
+  disabled:    "bg-muted text-muted-foreground border-border/25",
+  pending:     "bg-warn/12 text-warn border-warn/25",
+  invited:     "bg-info/12 text-info border-info/25",
+  deleted:     "bg-bad/12 text-bad border-bad/25",
+  blocked:     "bg-bad/12 text-bad border-bad/25",
+  income:      "bg-good/12 text-good border-good/25",
+  expense:     "bg-bad/12 text-bad border-bad/25",
 };
 
 const TYPE_STYLES: Record<string, string> = {
   super_admin: "bg-violet-500/12 text-violet-600 dark:text-violet-400 border-violet-500/25",
-  normal:      "bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/20",
-  owner:       "bg-amber-500/12 text-amber-700 dark:text-amber-400 border-amber-500/25",
-  admin:       "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20",
-  member:      "bg-slate-500/10 text-slate-500 border-slate-400/25",
+  normal:      "bg-info/10 text-info border-info/20",
+  owner:       "bg-warn/12 text-warn border-warn/25",
+  admin:       "bg-warn/10 text-warn border-warn/20",
+  member:      "bg-muted text-muted-foreground border-border/25",
 };
 
 export function StatusChip({ value, label }: { value: string; label: string }) {

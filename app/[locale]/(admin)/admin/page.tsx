@@ -49,7 +49,7 @@ export default function AdminPage() {
           description={t("loggedInAs", { name: profile?.displayName ?? t("role"), email: profile?.email ?? "-" })}
           eyebrow={t("badge")}
           icon={<ShieldCheck className="h-5 w-5" />}
-          actions={<Badge className="bg-highlight text-slate-900"><ShieldCheck className="mr-1 h-3.5 w-3.5" /> {t("role")}</Badge>}
+          actions={<Badge className="bg-highlight text-foreground"><ShieldCheck className="mr-1 h-3.5 w-3.5" /> {t("role")}</Badge>}
         />
       </StaggerItem>
 
@@ -79,7 +79,7 @@ export default function AdminPage() {
               <Mail className="mt-0.5 h-4 w-4 text-muted-foreground" aria-hidden />
               <div className="min-w-0 text-sm">
                 <p className="text-foreground">{t("emailLabel")}</p>
-                <p className={resend.data?.configured ? "text-muted-foreground" : "text-amber-600 dark:text-amber-400"}>
+                <p className={resend.data?.configured ? "text-muted-foreground" : "text-warn"}>
                   {resend.isLoading
                     ? "…"
                     : resend.data?.configured

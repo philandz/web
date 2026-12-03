@@ -90,7 +90,7 @@ function OverviewSection({
             <span className={cn(
               "font-mono text-sm font-semibold tabular-nums",
               item.label.includes("Pnl") && item.value !== "—" && parseFloat(item.value.replace(/[^0-9.-]/g, "")) < 0
-                ? "text-red-500"
+                ? "text-bad"
                 : "text-foreground"
             )}>
               {item.value}
@@ -158,7 +158,7 @@ function AssetsTable({
               <td className="px-4 py-3 text-right font-mono tabular-nums text-muted-foreground">
                 {formatCurrency(asset.costBasis, asset.currency || budgetCurrency, locale)}
               </td>
-              <td className={cn("px-4 py-3 text-right tabular-nums font-medium", asset.returnPct < 0 ? "text-red-500" : "text-green-600")}>
+              <td className={cn("px-4 py-3 text-right tabular-nums font-medium", asset.returnPct < 0 ? "text-bad" : "text-good")}>
                 {asset.returnPct.toFixed(2)}%
               </td>
             </tr>
@@ -360,7 +360,7 @@ export default function AdminPortfolioDetailPage() {
             <Badge variant="outline" className="capitalize">{budget.type}</Badge>
             <Button
               variant="outline"
-              className="border-red-200 text-red-700 hover:bg-red-50 hover:text-red-700 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950"
+              className="border-bad/30 text-bad hover:bg-bad/10 hover:text-bad"
               onClick={() => setShowForceClose(true)}
             >
               {t("forceClose")}

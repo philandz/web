@@ -49,7 +49,7 @@ function LoadingState() {
   return (
     <Card>
       <div className="flex flex-col items-center gap-4 py-4 text-center">
-        <Loader2 className="h-10 w-10 animate-spin text-teal-600" />
+        <Loader2 className="h-10 w-10 animate-spin text-good" />
         <p className="text-sm text-muted-foreground">{t("verifying")}</p>
       </div>
     </Card>
@@ -67,7 +67,7 @@ function InvalidState() {
   return (
     <Card>
       <div className="flex flex-col items-center gap-4 py-4 text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-50 dark:bg-red-950/30 text-red-700">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-bad/10 text-bad">
           <ShieldAlert className="h-8 w-8" />
         </div>
         <div className="space-y-1">
@@ -146,7 +146,7 @@ function ValidFormState({
     return (
       <Card>
         <div className="flex flex-col items-center gap-4 py-6 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-teal-50 dark:bg-teal-950/30 text-teal-600">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-good/10 text-good">
             <Check className="h-8 w-8 animate-in fade-in zoom-in duration-300" />
           </div>
           <div className="space-y-1">
@@ -195,14 +195,14 @@ function ValidFormState({
               disabled={isJoining}
               placeholder={t("namePlaceholder")}
               maxLength={60}
-              className="w-full rounded-xl border border-border bg-background px-3 py-2 pr-12 text-sm text-foreground placeholder:text-muted-foreground focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-xl border border-border bg-background px-3 py-2 pr-12 text-sm text-foreground placeholder:text-muted-foreground focus:border-good/60 focus:outline-none focus:ring-2 focus:ring-good/20 disabled:cursor-not-allowed disabled:opacity-50"
             />
             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">
               {nameLen} / 60
             </span>
           </div>
           {nameError && (
-            <p className="text-xs text-red-500">{nameError}</p>
+            <p className="text-xs text-bad">{nameError}</p>
           )}
         </div>
 

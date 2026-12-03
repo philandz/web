@@ -84,7 +84,7 @@ export function BudgetDeleteDialog({ open, budgetId, budgetName, onClose, onSucc
             <Button
               type="submit"
               variant="outline"
-            className="border-red-200 text-red-700 hover:bg-red-50 hover:text-red-700 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950"
+            className="border-bad/30 text-bad hover:bg-bad/10 hover:text-bad"
               disabled={mutation.isPending || !isConfirmValid}
             >
               {mutation.isPending ? t("deleting") : t("confirm")}

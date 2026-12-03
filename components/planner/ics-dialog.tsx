@@ -49,7 +49,7 @@ export function IcsDialog({ open, orgId, onClose }: { open: boolean; orgId: stri
         </DialogHeader>
         <div className="space-y-4 py-1 text-sm">
           <p className="text-muted-foreground">{t("body")}</p>
-          <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-amber-700 dark:text-amber-300">{t("warning")}</p>
+          <p className="rounded-lg bg-warn/10 px-3 py-2 text-warn">{t("warning")}</p>
           <form
             className="flex gap-2"
             onSubmit={(e) => {

@@ -151,7 +151,7 @@ export function moveInOrder(ids: string[], id: string, step: -1 | 1): string[] {
 
 export const PRIORITY_CLASS: Record<number, string> = {
   0: "border-border",
-  1: "border-sky-500",
-  2: "border-amber-500",
-  3: "border-red-500",
+  1: "border-info/60",
+  2: "border-warn/60",
+  3: "border-bad/60",
 };

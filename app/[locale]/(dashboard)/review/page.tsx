@@ -153,7 +153,7 @@ export default function ReviewPage() {
               <div className="rounded-xl bg-muted/60 p-3">
                 <p className="text-xs text-muted-foreground">{t("expense")}</p>
                 <p className="text-lg font-semibold text-foreground">{money(now.expense, currency)}</p>
-                <p className={cn("text-xs", (change(now.expense, prev?.expense ?? 0) ?? 0) > 0 ? "text-destructive" : "text-emerald-600")}>
+                <p className={cn("text-xs", (change(now.expense, prev?.expense ?? 0) ?? 0) > 0 ? "text-destructive" : "text-good")}>
                   {t("vsPrevious", { pct: pct(change(now.expense, prev?.expense ?? 0)) })}
                 </p>
               </div>
@@ -164,7 +164,7 @@ export default function ReviewPage() {
               </div>
               <div className="rounded-xl bg-muted/60 p-3">
                 <p className="text-xs text-muted-foreground">{t("net")}</p>
-                <p className={cn("text-lg font-semibold", net < 0 ? "text-destructive" : "text-emerald-600")}>{money(net, currency)}</p>
+                <p className={cn("text-lg font-semibold", net < 0 ? "text-destructive" : "text-good")}>{money(net, currency)}</p>
                 <p className="text-xs text-muted-foreground">{t("entries", { count: now.count })}</p>
               </div>
             </div>

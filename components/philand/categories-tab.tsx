@@ -44,8 +44,8 @@ function CategoryRow({ category, currency, onEdit, onDetail, onArchive, onDelete
   const t = useTranslations("budget.categories");
   const usagePct = category.usagePct ?? 0;
   const barColor =
-    usagePct >= 100 ? "bg-red-500" :
-    usagePct >= 80  ? "bg-amber-500" :
+    usagePct >= 100 ? "bg-bad" :
+    usagePct >= 80  ? "bg-warn" :
     "bg-primary";
 
   return (
@@ -75,8 +75,8 @@ function CategoryRow({ category, currency, onEdit, onDetail, onArchive, onDelete
           {category.plannedAmount && (
             <span className={cn(
               "ml-1.5 font-medium",
-              usagePct >= 100 ? "text-red-500" :
-              usagePct >= 80  ? "text-amber-700 dark:text-amber-400" :
+              usagePct >= 100 ? "text-bad" :
+              usagePct >= 80  ? "text-warn" :
               "text-muted-foreground",
             )}>
               {Math.round(usagePct)}%
@@ -112,8 +112,8 @@ function CategoryRow({ category, currency, onEdit, onDetail, onArchive, onDelete
             <div className="mb-1 flex justify-between text-[10px]">
               <span className={cn(
                 "font-medium",
-                usagePct >= 100 ? "text-red-500" :
-                usagePct >= 80  ? "text-amber-700 dark:text-amber-400" :
+                usagePct >= 100 ? "text-bad" :
+                usagePct >= 80  ? "text-warn" :
                 "text-muted-foreground",
               )}>
                 {Math.round(usagePct)}%

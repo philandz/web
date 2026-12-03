@@ -19,6 +19,7 @@
     "lint": "next lint",
     "gen:themes": "GEN_THEMES=1 vitest run lib/themes/themes.test.ts",
     "check:contrast": "vitest run lib/themes/themes.test.ts",
+    "check:colors": "node scripts/check-raw-colors.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },

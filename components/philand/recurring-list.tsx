@@ -88,9 +88,9 @@ export function RecurringList({ budgets }: { budgets: BudgetRef[] }) {
                 </div>
                 <div className="w-40 text-right text-xs">
                   <p className="text-foreground">{it.nextOccurrence ? formatIsoDate(it.nextOccurrence, locale) : "—"}</p>
-                  <p className={overdue ? "font-medium text-red-700" : "text-muted-foreground"}>{whenText(it.nextOccurrence)}</p>
+                  <p className={overdue ? "font-medium text-bad" : "text-muted-foreground"}>{whenText(it.nextOccurrence)}</p>
                 </div>
-                <p className={`w-36 text-right text-sm font-semibold tabular-nums ${it.type === "income" ? "text-emerald-700" : "text-foreground"}`}>
+                <p className={`w-36 text-right text-sm font-semibold tabular-nums ${it.type === "income" ? "text-good" : "text-foreground"}`}>
                   {it.type === "income" ? "+" : "−"}
                   {formatCurrency(it.amount, budget?.currency ?? "VND", locale)}
                 </p>
