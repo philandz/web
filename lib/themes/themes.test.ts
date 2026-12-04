@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { buildThemeCss, contrast, hexToHslTriplet, LABEL_TINT, mixHex, neutralOf, STATUS, textMin, textTokens } from "./css";
+import { buildThemeCss, CONTROL_EDGE_MIN, contrast, controlBorder, hexToHslTriplet, LABEL_TINT, mixHex, neutralOf, STATUS, textMin, textTokens } from "./css";
 import { LEGACY_SKIN, skinOf } from "./registry";
 import { SKINS } from "./tokens";
 
@@ -40,6 +40,9 @@ describe("theme contrast (WCAG, ADR-0006 §8)", () => {
           ["ink on tint", p.ink, p.wash, min],
           ["muted on neutral", p.muted, neutralOf(p), min],
           ["mark on card", p.acc, p.surf, 3],
+          // Inputs and selects: the edge is what shows there is a field (QA: Candy 1.16–1.37:1).
+          ["field edge on card", controlBorder(p), p.surf, CONTROL_EDGE_MIN],
+          ["field edge on page", controlBorder(p), p.bg, CONTROL_EDGE_MIN],
         ];
         // Coloured labels: card, page, wash, and their own tint over card and page.
         for (const [name, fill] of [

@@ -44,6 +44,25 @@ export function contrast(a: string, b: string): number {
   return (x + 0.05) / (y + 0.05);
 }
 
+/**
+ * Dark and light ink for text on a colour the user or the data picked (calendar events). Pure
+ * black and white: on any colour one of them reaches at least 4.58:1 (a softer dark ink does not,
+ * e.g. #D63A72 gives 4.46:1 with white and 4.05:1 with #111827).
+ */
+export const INK_ON_COLOUR = { dark: "#000000", light: "#FFFFFF" } as const;
+
+/**
+ * The ink that reads best on `background` (a `#rgb` / `#rrggbb` colour): one of the two always
+ * clears 4.5:1. Returns undefined for anything else (CSS variables), leaving the default.
+ */
+export function inkOnColour(background: string | null | undefined): string | undefined {
+  const m = background?.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (!m) return undefined;
+  const hex = m[1].length === 3 ? `#${[...m[1]].map((c) => c + c).join("")}` : `#${m[1]}`;
+  const { dark, light } = INK_ON_COLOUR;
+  return contrast(dark, hex) >= contrast(light, hex) ? dark : light;
+}
+
 /** Status colours: the same for every theme, one set on light grounds and one on dark. */
 export const STATUS = {
   light: { good: "#047857", warn: "#B45309", bad: "#B91C1C", info: "#0369A1" },
@@ -104,6 +123,21 @@ export function readableText(color: string, p: Palette, min: number): string {
   return p.ink;
 }
 
+/** WCAG 1.4.11: the edge that marks an input or a select reads at 3:1 next to its grounds. */
+export const CONTROL_EDGE_MIN = 3;
+
+/**
+ * Border of inputs and selects (`--input`): the theme's rule line, moved toward the ink until it
+ * reaches 3:1 against the card and the page. Cards and dialogs keep the lighter rule (`--border`).
+ */
+export function controlBorder(p: Palette): string {
+  for (let i = 0; i <= 40; i++) {
+    const c = mixHex(p.ink, p.rule, i / 40);
+    if (contrast(c, p.surf) >= CONTROL_EDGE_MIN && contrast(c, p.bg) >= CONTROL_EDGE_MIN) return c;
+  }
+  return p.ink;
+}
+
 function inkOn(bg: string, palette: Palette): string {
   return contrast(palette.ink, bg) >= contrast(palette.surf, bg) ? palette.ink : palette.surf;
 }
@@ -144,7 +178,7 @@ function paletteVars(p: Palette, dark: boolean, min: number): string[] {
     `--accent: ${hsl(p.acc)};`,
     `--accent-foreground: ${hsl(inkOn(p.acc, p))};`,
     `--border: ${hsl(p.rule)};`,
-    `--input: ${hsl(p.rule)};`,
+    `--input: ${hsl(controlBorder(p))};`,
     `--ring: ${hsl(p.pri)};`,
     `--highlight: ${hsl(p.acc)};`,
     `--mark: ${hsl(p.acc)};`,
