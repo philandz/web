@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { DEFAULT_PREFERENCES, writeCachedPreferences, type ModuleKey, type Preferences } from "@/lib/appearance";
+import { createLatestSaver } from "@/lib/latest-saver";
 import { useAuthStore } from "@/lib/auth-store";
 import { workspaceKeys } from "@/lib/query-keys";
 import { workspaceService, type OrgModule } from "@/services/workspace-service";
@@ -24,26 +25,36 @@ export function usePreferencesQuery() {
   });
 }
 
+/**
+ * One save queue for every screen that edits preferences (theme picker, settings, modules):
+ * the last choice is the one stored, and a slower earlier response cannot overwrite it.
+ */
+const savePreferences = createLatestSaver((p: Preferences) => workspaceService.updatePreferences(p));
+
 export function useUpdatePreferencesMutation() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (p: Preferences) => workspaceService.updatePreferences(p),
+    mutationFn: (p: Preferences) => savePreferences(p),
     // Apply at once; roll back if the save fails.
     onMutate: async (p) => {
       await qc.cancelQueries({ queryKey: workspaceKeys.preferences() });
       const previous = qc.getQueryData<Preferences>(workspaceKeys.preferences());
       qc.setQueryData(workspaceKeys.preferences(), p);
       writeCachedPreferences(p);
-      return { previous };
+      return { previous, wanted: p };
     },
     onError: (_e, _p, ctx) => {
+      // Only undo if nothing newer was chosen meanwhile.
+      if (qc.getQueryData<Preferences>(workspaceKeys.preferences()) !== ctx?.wanted) return;
       const prev = ctx?.previous ?? DEFAULT_PREFERENCES;
       qc.setQueryData(workspaceKeys.preferences(), prev);
       writeCachedPreferences(prev);
     },
-    onSuccess: (saved) => {
-      qc.setQueryData(workspaceKeys.preferences(), saved);
-      writeCachedPreferences(saved);
+    onSuccess: (outcome) => {
+      // An outdated response would repaint an older choice over the newer one.
+      if (!outcome.latest) return;
+      qc.setQueryData(workspaceKeys.preferences(), outcome.result);
+      writeCachedPreferences(outcome.result);
     },
   });
 }
