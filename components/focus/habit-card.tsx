@@ -154,10 +154,20 @@ export function HabitCard({
               </p>
             </div>
           ) : null}
-          <div className="flex gap-1" aria-label={t("last7")}>
+          {/* A small chart: one named image for screen readers, the bars themselves hidden. */}
+          <div
+            className="flex gap-1"
+            role="img"
+            aria-label={t("last7Summary", {
+              label: t("last7"),
+              met: h.last7.filter((v) => dayMet(h, v)).length,
+              total: h.last7.length,
+            })}
+          >
             {h.last7.map((v, i) => (
               <span
                 key={i}
+                aria-hidden="true"
                 className={cn("h-1.5 flex-1 rounded-full", dayMet(h, v) ? "" : v > 0 ? "opacity-40" : "bg-muted")}
                 style={v > 0 ? { background: color } : undefined}
               />

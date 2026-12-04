@@ -171,6 +171,18 @@ describe("HabitCard", () => {
     expect(onSet).toHaveBeenLastCalledWith(4);
   });
 
+  it("names the last-7-days chart for screen readers, with no ARIA axe rejects (QA 2026-12-04)", async () => {
+    const h = normalizeHabit({ id: "r", name: "Read", kind: "check", last7: [1, 0, 1, 1, 0, 1, 1] });
+    const { container } = wrap(
+      <HabitCard habit={h} today="2026-12-02" canEdit onSet={vi.fn()} onOpen={vi.fn()} onEdit={vi.fn()} onDelete={vi.fn()} />,
+    );
+    const chart = screen.getByRole("img", { name: "Last 7 days: goal met on 5 of 7 days" });
+    expect(chart.querySelectorAll('[aria-hidden="true"]')).toHaveLength(7);
+    const axe = (await import("axe-core")).default;
+    const res = await axe.run(container, { runOnly: ["aria-prohibited-attr", "aria-allowed-attr", "role-img-alt"] });
+    expect(res.violations.map((v) => v.id)).toEqual([]);
+  });
+
   it("is read-only for other people's habits", () => {
     const onSet = vi.fn();
     const h = normalizeHabit({ id: "r", name: "Read", kind: "check" });

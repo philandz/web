@@ -212,7 +212,8 @@
       "save": "Save",
       "clear": "Clear this day",
       "saveError": "Couldn't save."
-    }
+    },
+    "last7Summary": "{label}: goal met on {met} of {total} days"
   },
   "home": {
     "title": "Focus & habits",

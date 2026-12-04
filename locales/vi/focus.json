@@ -212,7 +212,8 @@
       "save": "Lưu",
       "clear": "Xóa ngày này",
       "saveError": "Không lưu được."
-    }
+    },
+    "last7Summary": "{label}: đạt mục tiêu {met}/{total} ngày"
   },
   "home": {
     "title": "Tập trung & thói quen",
