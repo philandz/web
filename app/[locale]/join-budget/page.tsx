@@ -7,7 +7,7 @@ import { Loader2, ShieldAlert, Check, ArrowRight } from "lucide-react";
 
 import { useAuthStore } from "@/lib/auth-store";
 import { sanitizeReturnTo } from "@/modules/auth/return-to";
-import { usePreviewJoinLinkMutation, useJoinAsGuestMutation } from "@/modules/sharing/hooks";
+import { useAcceptJoinLinkMutation, usePreviewJoinLinkMutation, useJoinAsGuestMutation } from "@/modules/sharing/hooks";
 import type { JoinLinkPreview } from "@/services/sharing-service";
 
 // ---------------------------------------------------------------------------
@@ -230,6 +230,61 @@ function ValidFormState({
 }
 
 // ---------------------------------------------------------------------------
+// Step 3b — Signed-in user: join with the account, no guest name needed
+// ---------------------------------------------------------------------------
+
+function MemberJoinState({
+  preview,
+  token,
+  locale,
+  returnTo,
+}: {
+  preview: JoinLinkPreview;
+  token: string;
+  locale: string;
+  returnTo: string | null;
+}) {
+  const router = useRouter();
+  const t = useTranslations("sharing.join");
+  const accept = useAcceptJoinLinkMutation();
+  const isJoining = accept.status === "pending";
+
+  return (
+    <Card>
+      <div className="space-y-4">
+        <div className="space-y-1">
+          <h2 className="text-lg font-semibold text-foreground">{t("title")}</h2>
+          <p className="text-sm text-muted-foreground">
+            {preview.currency} · {t("members", { count: preview.memberCount })}
+          </p>
+          <p className="text-sm text-muted-foreground">{t("memberBody")}</p>
+        </div>
+        {accept.isError ? (
+          <p role="alert" className="text-sm text-bad">
+            {t("memberError")}
+          </p>
+        ) : null}
+        <button
+          type="button"
+          data-testid="join-as-member"
+          disabled={isJoining}
+          onClick={() =>
+            accept.mutate(
+              { token, budgetId: preview.budgetId },
+              { onSuccess: ({ budgetId }) => router.push(returnTo ?? `/${locale}/sharing/${budgetId}`) },
+            )
+          }
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:brightness-105 disabled:opacity-60"
+        >
+          {isJoining ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
+          {isJoining ? t("joining") : t("memberCta")}
+        </button>
+      </div>
+    </Card>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Page root
 // ---------------------------------------------------------------------------
 
@@ -247,13 +302,6 @@ export default function JoinBudgetPage() {
   const [preview, setPreview] = useState<JoinLinkPreview | null>(null);
 
   const previewMutation = usePreviewJoinLinkMutation();
-
-  // Logged-in users don't need the guest form — send them straight to the
-  // intended destination (preserved return_to, or the canonical sharing page).
-  useEffect(() => {
-    if (!authToken) return;
-    router.replace(returnTo ?? `/${locale}/sharing`);
-  }, [authToken, returnTo, locale, router]);
 
   useEffect(() => {
     if (!token) {
@@ -275,16 +323,17 @@ export default function JoinBudgetPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
-  if (authToken) {
-    return <LoadingState />;
-  }
-
   if (state === "loading" || !token) {
     return <LoadingState />;
   }
 
   if (state === "invalid") {
     return <InvalidState />;
+  }
+
+  // Signed-in users join with their account (no guest name).
+  if (state === "form" && preview && authToken) {
+    return <MemberJoinState preview={preview} token={token} locale={locale} returnTo={returnTo} />;
   }
 
   if (state === "form" && preview) {

@@ -22,7 +22,10 @@
     "nameLabel": "Your display name",
     "namePlaceholder": "e.g. Alex",
     "joining": "Joining…",
-    "join": "Join this trip"
+    "join": "Join this trip",
+    "memberBody": "You are signed in, so you join with your account and your own name.",
+    "memberCta": "Join with my account",
+    "memberError": "Could not join. The link may have expired; ask for a new one."
   },
   "budget": {
     "title": "Sharing budget",
