@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 
+import { flagsScript, readEnvFlags } from "@/lib/features";
 import { AppProviders } from "@/providers/app-providers";
 
 import "./globals.css";
@@ -23,6 +24,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang={htmlLang} suppressHydrationWarning>
+      <head>
+        {/* Feature flags of this server, read per request (cookies() above makes the layout dynamic). */}
+        <script dangerouslySetInnerHTML={{ __html: flagsScript(readEnvFlags()) }} />
+      </head>
       <body>
         <AppProviders>{children}</AppProviders>
       </body>

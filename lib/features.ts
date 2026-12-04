@@ -1,7 +1,11 @@
 /**
- * Feature flags for the budget refactor (plan §9). Flags are read from
- * NEXT_PUBLIC_FEATURE_* at build time; unset means off. Keep the list small and
- * remove a flag once its release is stable.
+ * Feature flags, read at **run time** so one image serves every combination.
+ *
+ * The server reads `FEATURE_<NAME>` (or the older `NEXT_PUBLIC_FEATURE_<NAME>`) from its environment
+ * on every request; the root layout writes the result into the page as `window.__PHILANDZ_FLAGS__`
+ * before the app starts, and the browser reads that. On the homelab the values come from the
+ * `web-flags` ConfigMap in `infra/deploy/web`. Unset means off. Remove a flag once its release is
+ * stable.
  */
 export type FeatureFlag =
   | "transfers"
@@ -13,22 +17,51 @@ export type FeatureFlag =
   | "notifications"
   | "focusCity";
 
-// Literal `process.env.X` accesses are required so Next can inline them.
-const RAW: Record<FeatureFlag, string | undefined> = {
-  transfers: process.env.NEXT_PUBLIC_FEATURE_TRANSFERS,
-  savingFund: process.env.NEXT_PUBLIC_FEATURE_SAVING_FUND,
-  periodPlanning: process.env.NEXT_PUBLIC_FEATURE_PERIOD_PLANNING,
-  sharingV2: process.env.NEXT_PUBLIC_FEATURE_SHARING_V2,
-  debtV2: process.env.NEXT_PUBLIC_FEATURE_DEBT_V2,
-  uiRefresh: process.env.NEXT_PUBLIC_FEATURE_UI_REFRESH,
-  notifications: process.env.NEXT_PUBLIC_FEATURE_NOTIFICATIONS,
-  focusCity: process.env.NEXT_PUBLIC_FEATURE_FOCUS_CITY,
+export type FeatureFlags = Record<FeatureFlag, boolean>;
+
+/** Environment name of each flag, without the `FEATURE_` / `NEXT_PUBLIC_FEATURE_` prefix. */
+const ENV_NAME: Record<FeatureFlag, string> = {
+  transfers: "TRANSFERS",
+  savingFund: "SAVING_FUND",
+  periodPlanning: "PERIOD_PLANNING",
+  sharingV2: "SHARING_V2",
+  debtV2: "DEBT_V2",
+  uiRefresh: "UI_REFRESH",
+  notifications: "NOTIFICATIONS",
+  focusCity: "FOCUS_CITY",
 };
+
+export const FEATURE_FLAGS = Object.keys(ENV_NAME) as FeatureFlag[];
+
+declare global {
+  interface Window {
+    __PHILANDZ_FLAGS__?: Partial<FeatureFlags>;
+  }
+}
 
 export function parseFlag(v: string | undefined): boolean {
   return v === "1" || v?.toLowerCase() === "true";
 }
 
+/** Reads the flags from the environment of the running process (server, tests). */
+export function readEnvFlags(env: Record<string, string | undefined> = process.env): FeatureFlags {
+  const out = {} as FeatureFlags;
+  for (const flag of FEATURE_FLAGS) {
+    const name = ENV_NAME[flag];
+    // Dynamic lookups on purpose: Next must not inline a build-time value.
+    out[flag] = parseFlag(env[`FEATURE_${name}`] ?? env[`NEXT_PUBLIC_FEATURE_${name}`]);
+  }
+  return out;
+}
+
+/** The script the root layout puts in <head>; keys and values are fixed, so the JSON is safe. */
+export function flagsScript(flags: FeatureFlags): string {
+  return `window.__PHILANDZ_FLAGS__=${JSON.stringify(flags)};`;
+}
+
 export function isFeatureEnabled(flag: FeatureFlag): boolean {
-  return parseFlag(RAW[flag]);
+  if (typeof window !== "undefined" && window.__PHILANDZ_FLAGS__) {
+    return Boolean(window.__PHILANDZ_FLAGS__[flag]);
+  }
+  return readEnvFlags()[flag];
 }

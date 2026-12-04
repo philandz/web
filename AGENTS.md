@@ -21,7 +21,7 @@ npm run build        # works offline: fonts are self-hosted via @fontsource
 - Permission checks use `useTenantContext()`; server data via React Query with keys from `lib/query-keys.ts`.
 - UI text goes into **both** `locales/vi/*.json` and `locales/en/*.json`.
 - Colours come from semantic tokens (`bg-background`, `text-primary`…), never raw hex or Tailwind palette colours.
-- New behaviour ships behind a build-time flag in `lib/features.ts` (`NEXT_PUBLIC_FEATURE_*`); add it to the `Dockerfile` ARG/ENV list and to `.github/workflows/release-main.yml`.
+- New behaviour ships behind a flag in `lib/features.ts`, read at **run time** (`FEATURE_*` env on the server, written into the page as `window.__PHILANDZ_FLAGS__`). Add the env name there and to `infra/deploy/web/flags.env`; nothing goes into the Dockerfile.
 - Do not run prettier over the whole repo.
 - Git flow and commit format as in the services: commit to `develop`, `<type>(<scope>): <subject>`, no feature branches.
 
