@@ -182,7 +182,9 @@ export function SidebarNav({
       </div>
 
       {/* Primary nav */}
-      <nav className="space-y-0.5 px-1" aria-label={tCommon("app.name")}>
+      {/* The list scrolls inside the panel so the profile menu (sign out, switch workspace) stays
+          reachable on short screens with every module on. */}
+      <nav className="min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain px-1" aria-label={tCommon("app.name")}>
         {userType === "super_admin" ? (
           visibleAdminNav(isFeatureEnabled).map((group) => (
             <div key={group.key} className={cn(group.key !== "overview" && "pt-3")}>
@@ -364,10 +366,13 @@ export function SidebarNav({
       </nav>
 
       {/* User menu — bottom */}
-      <div ref={profileRef} className="relative mt-auto px-1 pt-4">
+      <div ref={profileRef} className="relative mt-auto shrink-0 px-1 pt-4">
         <div className="border-t border-border/50 pt-4">
           <button
             onClick={() => setProfileOpen((p) => !p)}
+            data-testid="profile-menu"
+            aria-haspopup="menu"
+            aria-expanded={profileOpen}
             className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition hover:bg-muted"
           >
             <UserAvatar name={profileName} src={profileAvatar} size={32} fallbackClassName="text-[11px]" />
