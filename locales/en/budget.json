@@ -630,7 +630,9 @@
     "descriptionPlaceholder": "e.g. Lunch",
     "amountPlaceholder": "e.g. 50k",
     "removeRow": "Remove row",
-    "hint": "Amounts accept shorthand: 50k, 1tr5. Rows without a description or amount are skipped."
+    "hint": "Amounts accept shorthand: 50k, 1tr5. Rows without a description or amount are skipped.",
+    "partialSaved": "Saved {saved}; {failed} rows were not saved. Fix the rows marked below and save again.",
+    "rowError": "Not saved: {reason}"
   },
   "bulkImport": {
     "title": "Import Transactions",

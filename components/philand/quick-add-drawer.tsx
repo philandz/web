@@ -27,6 +27,8 @@ export interface QuickAddRow {
   description: string;
   categoryId: string;
   amount: string;
+  /** Why the server refused this row on the last save; cleared when the row is edited. */
+  error?: string;
 }
 
 interface QuickAddDrawerProps {
@@ -68,17 +70,70 @@ export function isRowValid(row: QuickAddRow, currency = "VND"): boolean {
   return row.date !== "" && amount !== null && amount > 0 && row.description.trim() !== "";
 }
 
-export function mapRow(row: QuickAddRow, currency = "VND"): BulkImportRow {
+/** Short stable hash of a string (FNV-1a), hex. */
+function hash8(text: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, "0");
+}
+
+/**
+ * Idempotency key of a row: the row's id plus its content. Saving the same row again (a retry
+ * after a lost response) sends the same key, so the server does not store it twice; a row edited
+ * after a failure is a new transaction and gets a new key.
+ */
+export function rowKey(row: QuickAddRow, currency = "VND"): string {
+  const { entry_date, amount, kind, description, category_id } = mapRowFields(row, currency);
+  return `${row.id}-${hash8(JSON.stringify([entry_date, amount, kind, description, category_id ?? ""]))}`;
+}
+
+function mapRowFields(row: QuickAddRow, currency: string) {
   return {
     entry_date: row.date,
     amount: Math.round(parseRowAmount(row.amount, currency) ?? 0),
     kind: row.type === "income" ? 2 : 1,
     description: row.description,
     category_id: row.categoryId || undefined,
-    tags: [],
-    notes: "",
   };
 }
+
+export function mapRow(row: QuickAddRow, currency = "VND"): BulkImportRow {
+  return {
+    ...mapRowFields(row, currency),
+    tags: [],
+    notes: "",
+    client_key: rowKey(row, currency),
+  };
+}
+
+/**
+ * Applies a save's per-row results: saved rows leave the table, refused rows stay with the
+ * server's reason so they can be fixed. `sent` are the rows that were sent, in request order.
+ */
+export function applyResults(
+  rows: QuickAddRow[],
+  sent: QuickAddRow[],
+  results: { rowIndex: number; success: boolean; error: string }[],
+): { rows: QuickAddRow[]; saved: number; failed: number } {
+  const saved = new Set<string>();
+  const failed = new Map<string, string>();
+  for (const r of results) {
+    const row = sent[r.rowIndex];
+    if (!row) continue;
+    if (r.success) saved.add(row.id);
+    else failed.set(row.id, r.error || "error");
+  }
+  // A row the server did not answer for counts as not saved.
+  for (const row of sent) if (!saved.has(row.id) && !failed.has(row.id)) failed.set(row.id, "error");
+  const left = rows
+    .filter((row) => !saved.has(row.id))
+    .map((row) => (failed.has(row.id) ? { ...row, error: failed.get(row.id) } : row));
+  return { rows: left, saved: saved.size, failed: failed.size };
+}
+
 
 // ---------------------------------------------------------------------------
 // Component
@@ -113,8 +168,9 @@ export function QuickAddDrawer({
   // ---------------------------------------------------------------------------
 
   function updateRow(id: string, patch: Partial<QuickAddRow>) {
+    // Editing a row clears the reason it was refused.
     setRows((prev) =>
-      prev.map((r) => (r.id === id ? { ...r, ...patch } : r))
+      prev.map((r) => (r.id === id ? { ...r, ...patch, error: undefined } : r))
     );
   }
 
@@ -149,13 +205,22 @@ export function QuickAddDrawer({
   // ---------------------------------------------------------------------------
 
   function handleSave() {
-    const payload = rows.filter((r) => isRowValid(r, currency)).map((r) => mapRow(r, currency));
+    const sent = rows.filter((r) => isRowValid(r, currency));
+    const payload = sent.map((r) => mapRow(r, currency));
     mutation.mutate(payload, {
-      onSuccess: () => {
-        toast.success(t("saveSuccess"));
-        onClose();
+      onSuccess: (res) => {
+        const out = applyResults(rows, sent, res.results);
+        if (out.failed === 0) {
+          toast.success(t("saveSuccess"));
+          onClose();
+          return;
+        }
+        // Keep the drawer open: saved rows leave, refused rows stay with their reason.
+        setRows(out.rows.length ? out.rows : [makeEmptyRow()]);
+        toast.error(t("partialSaved", { saved: out.saved, failed: out.failed }));
       },
       onError: () => {
+        // Nothing is lost: the rows stay, and saving again cannot store them twice.
         toast.error(t("saveError"));
       },
     });
@@ -250,8 +315,15 @@ export function QuickAddDrawer({
                             updateRow(row.id, { description: e.target.value })
                           }
                           placeholder={t("descriptionPlaceholder")}
-                          className="w-full rounded-lg border border-border/60 bg-background px-2 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30"
+                          aria-invalid={row.error ? true : undefined}
+                          aria-describedby={row.error ? `qa-err-${row.id}` : undefined}
+                          className="w-full rounded-lg border border-input bg-background px-2 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30"
                         />
+                        {row.error ? (
+                          <p id={`qa-err-${row.id}`} role="alert" className="mt-1 text-xs text-bad" data-testid="quick-add-row-error">
+                            {t("rowError", { reason: row.error })}
+                          </p>
+                        ) : null}
                       </td>
 
                       {/* Category */}
@@ -261,7 +333,7 @@ export function QuickAddDrawer({
                           onChange={(e) =>
                             updateRow(row.id, { categoryId: e.target.value })
                           }
-                          className="w-full rounded-lg border border-border/60 bg-background px-2 py-1.5 text-xs text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30"
+                          className="w-full rounded-lg border border-input bg-background px-2 py-1.5 text-xs text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30"
                         >
                           <option value="">{t("noCategory")}</option>
                           {categories.map((c) => (
@@ -290,7 +362,7 @@ export function QuickAddDrawer({
                           onKeyDown={(e) => handleAmountKeyDown(e, idx)}
                           placeholder={t("amountPlaceholder")}
                           aria-invalid={touched && row.amount.trim() !== "" && parseRowAmount(row.amount, currency) === null}
-                          className="w-full rounded-lg border border-border/60 bg-background px-2 py-1.5 text-right text-xs tabular-nums text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30 aria-[invalid=true]:border-destructive"
+                          className="w-full rounded-lg border border-input bg-background px-2 py-1.5 text-right text-xs tabular-nums text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary/30 aria-[invalid=true]:border-destructive"
                         />
                       </td>
 

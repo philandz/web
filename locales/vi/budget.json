@@ -630,7 +630,9 @@
     "descriptionPlaceholder": "VD: Ăn trưa",
     "amountPlaceholder": "VD: 50k",
     "removeRow": "Xoá dòng",
-    "hint": "Số tiền gõ tắt được: 50k, 1tr5. Dòng thiếu mô tả hoặc số tiền sẽ được bỏ qua."
+    "hint": "Số tiền gõ tắt được: 50k, 1tr5. Dòng thiếu mô tả hoặc số tiền sẽ được bỏ qua.",
+    "partialSaved": "Đã lưu {saved} giao dịch, {failed} dòng chưa lưu được. Sửa các dòng báo lỗi rồi lưu lại.",
+    "rowError": "Chưa lưu: {reason}"
   },
   "bulkImport": {
     "title": "Nhập giao dịch",

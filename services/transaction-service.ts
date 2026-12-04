@@ -90,6 +90,8 @@ export interface BulkImportRow {
   category_id?: string;
   tags?: string[];
   notes?: string;
+  /** Same value on every retry of the row: the server hands back the entry it already stored. */
+  client_key?: string;
 }
 
 export interface TransactionAttachment {
