@@ -43,6 +43,7 @@ import { ApiError } from "@/lib/http/errors";
 import { downloadText, fileName, insertAt, noteToMarkdown, parseTags } from "@/lib/notes/markdown";
 import { cn } from "@/lib/utils";
 import { useDeleteNoteMutation, useNoteQuery, useSaveNoteMutation } from "@/modules/notes/hooks";
+import { dropDraft, keepDraft, keptDraft, queueNoteUpdate, rememberVersion } from "@/modules/notes/save-queue";
 import { useTaskQuery, useTasksQuery } from "@/modules/planner/hooks";
 import { useVisibleModules } from "@/modules/workspace/hooks";
 import { normalizeNote, notesService, type LinkKind, type Note, type NoteInput, type NoteLink } from "@/services/notes-service";
@@ -144,7 +145,17 @@ export function NoteEditor({
   }, [noteId, seed]);
   useEffect(() => {
     if (loaded && loaded.id === noteId && (!base || base.id !== loaded.id)) {
+      rememberVersion(loaded.id, loaded.version);
       setBase(loaded);
+      // Text that could not be saved last time (see the cleanup below) comes back, flagged.
+      const kept = keptDraft(loaded.id);
+      if (kept && !same(kept, inputOf(loaded))) {
+        setDraft(kept);
+        setView("edit");
+        setStatus("conflict");
+        return;
+      }
+      if (kept) dropDraft(loaded.id);
       setDraft(inputOf(loaded));
       setView(loaded.body.trim() ? "preview" : "edit");
     }
@@ -162,6 +173,7 @@ export function NoteEditor({
         { id: base?.id, input, expectedVersion: expectedVersion ?? base?.version ?? 0 },
         {
           onSuccess: (n) => {
+            dropDraft(n.id);
             setBase(n);
             setStatus("saved");
             if (!base) {
@@ -201,7 +213,13 @@ export function NoteEditor({
   useEffect(
     () => () => {
       const p = pending.current;
-      if (p.dirty && p.id && p.id !== justCreated.current) void notesService.update(p.id, p.draft, p.version).catch(() => undefined);
+      if (!p.dirty || !p.id || p.id === justCreated.current) return;
+      // Kept on this device first, so a failed save (409, offline) never loses the text: the
+      // note shows it again, as a conflict, when it is reopened.
+      keepDraft(p.id, p.draft);
+      void queueNoteUpdate(p.id, p.draft, p.version)
+        .then(() => dropDraft(p.id))
+        .catch(() => undefined);
     },
     [noteId],
   );
@@ -386,6 +404,7 @@ export function NoteEditor({
             onClick={async () => {
               const fresh = await refetch();
               if (fresh.data) {
+                dropDraft(fresh.data.id);
                 setBase(fresh.data);
                 setDraft(inputOf(fresh.data));
               }

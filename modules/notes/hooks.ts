@@ -1,3 +1,4 @@
+import { queueNoteUpdate } from "@/modules/notes/save-queue";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { notesKeys } from "@/lib/query-keys";
@@ -59,7 +60,7 @@ export function useSaveNoteMutation(orgId: string) {
   const after = useAfterSave();
   return useMutation({
     mutationFn: ({ id, input, expectedVersion }: { id?: string; input: NoteInput; expectedVersion?: number }) =>
-      id ? notesService.update(id, input, expectedVersion ?? 0) : notesService.create(orgId, input),
+      id ? queueNoteUpdate(id, input, expectedVersion ?? 0) : notesService.create(orgId, input),
     onSuccess: after,
   });
 }
