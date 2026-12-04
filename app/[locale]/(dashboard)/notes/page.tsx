@@ -166,7 +166,7 @@ function NotesBody({ orgId }: { orgId: string }) {
                     </span>
                     {n.excerpt ? <span className="mt-0.5 line-clamp-2 block text-xs text-muted-foreground">{n.excerpt}</span> : null}
                     {n.tags.length ? (
-                      <span className="mt-1 block truncate text-[11px] text-muted-foreground/80">{n.tags.map((x) => `#${x}`).join(" ")}</span>
+                      <span className="mt-1 block truncate text-[11px] text-muted-foreground">{n.tags.map((x) => `#${x}`).join(" ")}</span>
                     ) : null}
                   </button>
                 </li>

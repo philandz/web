@@ -112,7 +112,7 @@ function NavItem({
 function NavGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="pt-3">
-      <p className="ui-nav-label px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/80">{label}</p>
+      <p className="ui-nav-label px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{label}</p>
       <div className="space-y-0.5">{children}</div>
     </div>
   );
@@ -189,7 +189,7 @@ export function SidebarNav({
           visibleAdminNav(isFeatureEnabled).map((group) => (
             <div key={group.key} className={cn(group.key !== "overview" && "pt-3")}>
               {group.key !== "overview" ? (
-                <p className="ui-nav-label px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground/80">
+                <p className="ui-nav-label px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                   {tAdminNav(`groups.${group.key}`)}
                 </p>
               ) : null}

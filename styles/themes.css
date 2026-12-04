@@ -43,6 +43,11 @@ html[data-skin="almanac"] body {
   --expense: 0 73.7% 41.8%;
   --destructive: 0 73.7% 41.8%;
   --destructive-foreground: 216 33.3% 97.1%;
+  --primary-text: 329.7 68.8% 33.9%;
+  --good-text: 165.5 84.5% 20.2%;
+  --warn-text: 25.6 75.3% 28.6%;
+  --bad-text: 359 68.9% 35.3%;
+  --info-text: 201.5 89.8% 26.9%;
 }
 
 html.dark[data-skin="almanac"],
@@ -73,6 +78,11 @@ html.dark[data-skin="almanac"] body {
   --expense: 0 90.6% 70.8%;
   --destructive: 0 90.6% 70.8%;
   --destructive-foreground: 213.8 21.6% 14.5%;
+  --primary-text: 334.6 63% 71.4%;
+  --good-text: 158.1 64.4% 51.6%;
+  --warn-text: 43.3 96.4% 56.3%;
+  --bad-text: 359.5 86.8% 73.3%;
+  --info-text: 198.4 93.2% 59.6%;
 }
 
 html[data-skin="private-bank"],
@@ -118,6 +128,11 @@ html[data-skin="private-bank"] body {
   --expense: 0 73.7% 41.8%;
   --destructive: 0 73.7% 41.8%;
   --destructive-foreground: 40 52.9% 96.7%;
+  --primary-text: 157 43.9% 21%;
+  --good-text: 163 82.1% 22%;
+  --warn-text: 26.9 79.9% 31.2%;
+  --bad-text: 0 70.9% 39%;
+  --info-text: 200.6 89.1% 28.8%;
 }
 
 html.dark[data-skin="private-bank"],
@@ -148,6 +163,11 @@ html.dark[data-skin="private-bank"] body {
   --expense: 0 90.6% 70.8%;
   --destructive: 0 90.6% 70.8%;
   --destructive-foreground: 150 17.2% 11.4%;
+  --primary-text: 152.6 30.9% 56.9%;
+  --good-text: 158.1 64.4% 51.6%;
+  --warn-text: 43.3 96.4% 56.3%;
+  --bad-text: 0.5 88.7% 72.2%;
+  --info-text: 198.4 93.2% 59.6%;
 }
 
 html[data-skin="ledger-blue"],
@@ -193,6 +213,11 @@ html[data-skin="ledger-blue"] body {
   --expense: 0 73.7% 41.8%;
   --destructive: 0 73.7% 41.8%;
   --destructive-foreground: 0 0% 100%;
+  --primary-text: 223.8 74.2% 47.1%;
+  --good-text: 165.7 89.4% 22.2%;
+  --warn-text: 25 76% 32.7%;
+  --bad-text: 359.2 72.7% 40.2%;
+  --info-text: 201.6 94.8% 30.4%;
 }
 
 html.dark[data-skin="ledger-blue"],
@@ -223,6 +248,11 @@ html.dark[data-skin="ledger-blue"] body {
   --expense: 0 90.6% 70.8%;
   --destructive: 0 90.6% 70.8%;
   --destructive-foreground: 220 50.6% 15.1%;
+  --primary-text: 223.6 100% 74.9%;
+  --good-text: 158.1 64.4% 51.6%;
+  --warn-text: 43.3 96.4% 56.3%;
+  --bad-text: 359.5 88.9% 71.8%;
+  --info-text: 198.4 93.2% 59.6%;
 }
 
 html[data-skin="celadon"],
@@ -268,6 +298,11 @@ html[data-skin="celadon"] body {
   --expense: 0 73.7% 41.8%;
   --destructive: 0 73.7% 41.8%;
   --destructive-foreground: 80 17.6% 96.7%;
+  --primary-text: 171.6 39.9% 28%;
+  --good-text: 162.8 77% 22.2%;
+  --warn-text: 27.3 72.7% 30.2%;
+  --bad-text: 0 68% 38%;
+  --info-text: 200.6 86.2% 28.4%;
 }
 
 html.dark[data-skin="celadon"],
@@ -298,6 +333,11 @@ html.dark[data-skin="celadon"] body {
   --expense: 0 90.6% 70.8%;
   --destructive: 0 90.6% 70.8%;
   --destructive-foreground: 166.7 13% 13.5%;
+  --primary-text: 170 39% 60.8%;
+  --good-text: 158.1 64.4% 51.6%;
+  --warn-text: 43.3 96.4% 56.3%;
+  --bad-text: 0 85.1% 73.7%;
+  --info-text: 198.4 93.2% 59.6%;
 }
 
 html[data-skin="deep-night"],
@@ -343,6 +383,11 @@ html[data-skin="deep-night"] body {
   --expense: 0 90.6% 70.8%;
   --destructive: 0 90.6% 70.8%;
   --destructive-foreground: 222.9 43.8% 12.5%;
+  --primary-text: 36.9 86.5% 62.4%;
+  --good-text: 158.1 64.4% 51.6%;
+  --warn-text: 43.3 96.4% 56.3%;
+  --bad-text: 0 90.6% 70.8%;
+  --info-text: 198.4 93.2% 59.6%;
 }
 
 html.dark[data-skin="deep-night"],
@@ -373,6 +418,11 @@ html.dark[data-skin="deep-night"] body {
   --expense: 0 90.6% 70.8%;
   --destructive: 0 90.6% 70.8%;
   --destructive-foreground: 222.9 43.8% 12.5%;
+  --primary-text: 36.9 86.5% 62.4%;
+  --good-text: 158.1 64.4% 51.6%;
+  --warn-text: 43.3 96.4% 56.3%;
+  --bad-text: 0 90.6% 70.8%;
+  --info-text: 198.4 93.2% 59.6%;
 }
 
 html[data-skin="candy"],
@@ -418,6 +468,11 @@ html[data-skin="candy"] body {
   --expense: 0 73.7% 41.8%;
   --destructive: 0 73.7% 41.8%;
   --destructive-foreground: 0 0% 100%;
+  --primary-text: 8.9 55.3% 40.4%;
+  --good-text: 164.7 78.3% 23.5%;
+  --warn-text: 24.1 73.4% 33.9%;
+  --bad-text: 359.2 71.6% 40%;
+  --info-text: 202 87.4% 31.2%;
 }
 
 html.dark[data-skin="candy"],
@@ -448,6 +503,11 @@ html.dark[data-skin="candy"] body {
   --expense: 0 90.6% 70.8%;
   --destructive: 0 90.6% 70.8%;
   --destructive-foreground: 273.3 20% 17.6%;
+  --primary-text: 15.7 100% 76.1%;
+  --good-text: 158.1 64.4% 51.6%;
+  --warn-text: 43.3 96.4% 56.3%;
+  --bad-text: 358.9 87.3% 75.3%;
+  --info-text: 198.4 93.2% 59.6%;
 }
 
 html[data-skin="neon"],
@@ -493,6 +553,11 @@ html[data-skin="neon"] body {
   --expense: 0 73.7% 41.8%;
   --destructive: 0 73.7% 41.8%;
   --destructive-foreground: 0 0% 100%;
+  --primary-text: 328.5 72.6% 38.6%;
+  --good-text: 165.3 87.5% 22%;
+  --warn-text: 24.1 79.5% 32.5%;
+  --bad-text: 358.8 73% 39.2%;
+  --info-text: 201.9 93.5% 30.4%;
 }
 
 html.dark[data-skin="neon"],
@@ -523,6 +588,11 @@ html.dark[data-skin="neon"] body {
   --expense: 0 90.6% 70.8%;
   --destructive: 0 90.6% 70.8%;
   --destructive-foreground: 252.5 38.7% 12.2%;
+  --primary-text: 331.4 100% 66.3%;
+  --good-text: 158.1 64.4% 51.6%;
+  --warn-text: 43.3 96.4% 56.3%;
+  --bad-text: 0 90.6% 70.8%;
+  --info-text: 198.4 93.2% 59.6%;
 }
 
 html[data-skin="notebook"],
@@ -568,6 +638,11 @@ html[data-skin="notebook"] body {
   --expense: 0 73.7% 41.8%;
   --destructive: 0 73.7% 41.8%;
   --destructive-foreground: 0 0% 100%;
+  --primary-text: 224.2 59.6% 34.9%;
+  --good-text: 175 81.4% 23.1%;
+  --warn-text: 21.2 54.8% 36.5%;
+  --bad-text: 358.4 71.2% 40.8%;
+  --info-text: 204.2 89.2% 32.7%;
 }
 
 html.dark[data-skin="notebook"],
@@ -598,6 +673,11 @@ html.dark[data-skin="notebook"] body {
   --expense: 0 90.6% 70.8%;
   --destructive: 0 90.6% 70.8%;
   --destructive-foreground: 152 17.2% 17.1%;
+  --primary-text: 46.7 87.1% 69.6%;
+  --good-text: 158.1 64.4% 51.6%;
+  --warn-text: 43.3 96.4% 56.3%;
+  --bad-text: 1.8 83.3% 76.5%;
+  --info-text: 197.8 89% 64.3%;
 }
 
 html[data-skin="tropical"],
@@ -643,6 +723,11 @@ html[data-skin="tropical"] body {
   --expense: 0 73.7% 41.8%;
   --destructive: 0 73.7% 41.8%;
   --destructive-foreground: 0 0% 100%;
+  --primary-text: 147.6 51.4% 28.2%;
+  --good-text: 162.5 88% 22.9%;
+  --warn-text: 26.8 84.4% 32.7%;
+  --bad-text: 0 73.2% 41%;
+  --info-text: 201 93.6% 30.6%;
 }
 
 html.dark[data-skin="tropical"],
@@ -673,6 +758,11 @@ html.dark[data-skin="tropical"] body {
   --expense: 0 90.6% 70.8%;
   --destructive: 0 90.6% 70.8%;
   --destructive-foreground: 148.4 30.2% 12.4%;
+  --primary-text: 145 50.9% 58.4%;
+  --good-text: 158.1 64.4% 51.6%;
+  --warn-text: 43.3 96.4% 56.3%;
+  --bad-text: 0.5 89.8% 73.1%;
+  --info-text: 198.4 93.2% 59.6%;
 }
 
 html[data-skin="paper"],
@@ -718,6 +808,11 @@ html[data-skin="paper"] body {
   --expense: 0 73.7% 41.8%;
   --destructive: 0 73.7% 41.8%;
   --destructive-foreground: 0 0% 100%;
+  --primary-text: 219.6 65% 47.1%;
+  --good-text: 163.2 91.5% 22.9%;
+  --warn-text: 26 88.2% 33.3%;
+  --bad-text: 0 73.7% 41.8%;
+  --info-text: 201 96.3% 31.4%;
 }
 
 html.dark[data-skin="paper"],
@@ -748,6 +843,11 @@ html.dark[data-skin="paper"] body {
   --expense: 0 90.6% 70.8%;
   --destructive: 0 90.6% 70.8%;
   --destructive-foreground: 0 0% 5.9%;
+  --primary-text: 221.4 100% 71.6%;
+  --good-text: 158.1 64.4% 51.6%;
+  --warn-text: 43.3 96.4% 56.3%;
+  --bad-text: 0 90.6% 70.8%;
+  --info-text: 198.4 93.2% 59.6%;
 }
 
 html[data-skin="zen"],
@@ -793,6 +893,11 @@ html[data-skin="zen"] body {
   --expense: 0 73.7% 41.8%;
   --destructive: 0 73.7% 41.8%;
   --destructive-foreground: 40 47.4% 96.3%;
+  --primary-text: 91.4 12.3% 33.5%;
+  --good-text: 161.9 68.6% 23.7%;
+  --warn-text: 26.2 73% 32%;
+  --bad-text: 0 69% 39.2%;
+  --info-text: 201.1 81.7% 30%;
 }
 
 html.dark[data-skin="zen"],
@@ -823,6 +928,11 @@ html.dark[data-skin="zen"] body {
   --expense: 0 90.6% 70.8%;
   --destructive: 0 90.6% 70.8%;
   --destructive-foreground: 34.3 10.8% 12.7%;
+  --primary-text: 92.1 16.1% 65.9%;
+  --good-text: 158.1 64.4% 51.6%;
+  --warn-text: 43.3 96.4% 56.3%;
+  --bad-text: 0.5 88.6% 72.5%;
+  --info-text: 198.4 93.2% 59.6%;
 }
 
 html[data-skin="tet"],
@@ -868,6 +978,11 @@ html[data-skin="tet"] body {
   --expense: 0 73.7% 41.8%;
   --destructive: 0 73.7% 41.8%;
   --destructive-foreground: 0 0% 100%;
+  --primary-text: 350.7 82.7% 38.4%;
+  --good-text: 161.4 81.5% 23.3%;
+  --warn-text: 24.7 88% 32.5%;
+  --bad-text: 0 73.3% 39.6%;
+  --info-text: 201.4 91.1% 30.8%;
 }
 
 html.dark[data-skin="tet"],
@@ -898,6 +1013,11 @@ html.dark[data-skin="tet"] body {
   --expense: 0 90.6% 70.8%;
   --destructive: 0 90.6% 70.8%;
   --destructive-foreground: 4.6 44.8% 11.4%;
+  --primary-text: 358.8 98.7% 69.6%;
+  --good-text: 158.1 64.4% 51.6%;
+  --warn-text: 43.3 96.4% 56.3%;
+  --bad-text: 0 90.6% 70.8%;
+  --info-text: 198.4 93.2% 59.6%;
 }
 
 html[data-skin="high-contrast"],
@@ -943,6 +1063,11 @@ html[data-skin="high-contrast"] body {
   --expense: 0 73.7% 41.8%;
   --destructive: 0 73.7% 41.8%;
   --destructive-foreground: 0 0% 100%;
+  --primary-text: 220.2 100% 32.2%;
+  --good-text: 163.1 92.9% 16.5%;
+  --warn-text: 25.8 89.9% 23.3%;
+  --bad-text: 0 74% 30.2%;
+  --info-text: 201.1 96.5% 22.5%;
 }
 
 html.dark[data-skin="high-contrast"],
@@ -973,6 +1098,11 @@ html.dark[data-skin="high-contrast"] body {
   --expense: 0 90.6% 70.8%;
   --destructive: 0 90.6% 70.8%;
   --destructive-foreground: 0 0% 0%;
+  --primary-text: 218.4 100% 77.6%;
+  --good-text: 158.1 64.4% 51.6%;
+  --warn-text: 43.3 96.4% 56.3%;
+  --bad-text: 0 90.4% 79.6%;
+  --info-text: 198.5 93.7% 62.7%;
 }
 
 html[data-skin="almanac"] .ui-card {

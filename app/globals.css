@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 :root {
+  /* text-primary on cards and on primary tints (bg-primary/10): 4.5:1 (tailwind textColor). */
+  --primary-text: 221 62.8% 45.9%;
   /* Font faces: app/theme-fonts.ts (self-hosted). Skins override these on body. */
   --font-body: "Plus Jakarta Sans Variable";
   --font-heading: "Space Grotesk Variable";
@@ -38,12 +40,14 @@
 }
 
 .dark {
+  --primary-text: 220 89.7% 69.2%;
   --background: 236 34% 11%;
   --foreground: 220 20% 92%;
   --card: 236 30% 14%;
   --card-foreground: 220 20% 92%;
   --primary: 220 92% 66%;
-  --primary-foreground: 0 0% 100%;
+  /* Dark ink on the light blue: white on it was 3.15:1 (QA 2026-12-04). */
+  --primary-foreground: 222 47% 11%;
   --secondary: 236 24% 19%;
   --secondary-foreground: 220 18% 88%;
   --muted: 236 20% 18%;
@@ -75,6 +79,7 @@ html[data-font-scale="sm"] { font-size: 15px; }
 html[data-font-scale="lg"] { font-size: 17px; }
 
 html[data-theme="neon-lime"] {
+  --primary-text: 75 85% 62%;
   --background: 225 12% 6%;
   --foreground: 84 24% 96%;
   --card: 225 15% 11%;
@@ -95,11 +100,12 @@ html[data-theme="neon-lime"] {
 }
 
 html[data-theme="cotton-candy"] {
+  --primary-text: 335.9 60.8% 41.5%;
   --background: 333 100% 98%;
   --foreground: 286 35% 14%;
   --card: 0 0% 100%;
   --card-foreground: 286 35% 14%;
-  --primary: 338 66% 53%;
+  --primary: 338 66% 51%; /* was 53%: white text 4.49:1 → 4.72:1 */
   --primary-foreground: 0 0% 100%;
   --secondary: 331 78% 95%;
   --secondary-foreground: 315 36% 21%;
@@ -115,6 +121,7 @@ html[data-theme="cotton-candy"] {
 }
 
 html[data-theme="ocean"] {
+  --primary-text: 174.2 79.6% 23%;
   --background: 175 48% 95%;
   --foreground: 188 51% 12%;
   --card: 0 0% 100%;
@@ -135,6 +142,7 @@ html[data-theme="ocean"] {
 }
 
 html[data-theme="sunset"] {
+  --primary-text: 21 100% 65%;
   --background: 274 28% 10%;
   --foreground: 28 68% 95%;
   --card: 273 26% 14%;
@@ -394,6 +402,13 @@ html[data-skin] .ui-nav-item[data-active="true"] {
   font-weight: 600;
 }
 html[data-skin] .ui-nav-item[data-active="true"] svg { color: hsl(var(--primary)); }
+/* The budget-type chip takes fixed brand colours inline; high-contrast keeps it in ink (7:1). */
+html[data-skin="high-contrast"] .ui-type-chip {
+  background: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
+  border-color: hsl(var(--foreground)) !important;
+}
+
 html[data-skin] .ui-nav-label {
   text-transform: none;
   letter-spacing: 0;

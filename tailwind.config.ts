@@ -60,6 +60,19 @@ const config: Config = {
         mark: "hsl(var(--mark) / <alpha-value>)",
         wash: "hsl(var(--wash) / <alpha-value>)"
       },
+      // Text uses a readable variant of each colour (lib/themes/css.ts `readableText`): fills
+      // and borders keep the brand colour, labels on its tint still pass contrast. Without a
+      // skin (the pre-refresh palette) the variables fall back to the colour itself.
+      textColor: {
+        primary: { DEFAULT: "hsl(var(--primary-text, var(--primary)))" },
+        good: "hsl(var(--good-text, var(--good)) / <alpha-value>)",
+        warn: "hsl(var(--warn-text, var(--warn)) / <alpha-value>)",
+        bad: "hsl(var(--bad-text, var(--bad)) / <alpha-value>)",
+        info: "hsl(var(--info-text, var(--info)) / <alpha-value>)",
+        income: "hsl(var(--good-text, var(--income)))",
+        expense: "hsl(var(--bad-text, var(--expense)))",
+        destructive: { DEFAULT: "hsl(var(--bad-text, var(--destructive)))" },
+      },
       boxShadow: {
         soft: "var(--shadow-card, 0 2px 8px rgba(15, 23, 42, 0.06))",
         float: "var(--shadow-card, 0 10px 30px rgba(15, 23, 42, 0.08))"

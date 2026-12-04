@@ -849,7 +849,8 @@ export default function OrganizationPage() {
       {canManage ? <OrphansSection orgId={tenant.selectedOrgId} members={members} /> : null}
 
       {/* Bead 1 — Danger zone */}
-      <div className="rounded-2xl border border-destructive/25 bg-destructive/5 p-5 md:p-6">
+      {/* Card ground with a red edge: grey hints on a red tint fell under 4.5:1. */}
+      <div className="rounded-2xl border border-destructive/40 bg-card p-5 md:p-6">
         <div className="mb-4 flex items-start gap-3">
           <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
             <AlertTriangle className="h-4 w-4" />

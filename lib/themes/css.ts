@@ -70,6 +70,40 @@ export function fontVar(key: FontKey): string {
   return `"${FONT_FAMILY[key]}"`;
 }
 
+export function mixHex(a: string, b: string, share: number): string {
+  const [x, y] = [hexToRgb(a), hexToRgb(b)];
+  const c = x.map((v, i) => Math.round(v * share + y[i] * (1 - share)));
+  return `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`.toUpperCase();
+}
+
+/** Strongest tint a coloured label sits on (`bg-primary/20`, `bg-good/20`). */
+export const LABEL_TINT = 0.2;
+
+/** Text contrast a theme promises: 7:1 for high-contrast (ADR-0006 §8), 4.5:1 otherwise. */
+export function textMin(skinId: string): number {
+  return skinId === "high-contrast" ? 7 : 4.5;
+}
+
+/**
+ * `color` used as text: moved toward the theme's ink, in small steps, until it reads at `min`:1
+ * on the card, the page, the wash and its own tint over both. Fills keep the original colour;
+ * only `text-*` uses this (tailwind `textColor`).
+ */
+export function readableText(color: string, p: Palette, min: number): string {
+  const grounds = (c: string) => [
+    p.surf,
+    p.bg,
+    p.wash,
+    mixHex(color, p.surf, LABEL_TINT),
+    mixHex(color, p.bg, LABEL_TINT),
+  ];
+  for (let i = 0; i <= 40; i++) {
+    const c = mixHex(p.ink, color, i / 40);
+    if (grounds(c).every((g) => contrast(c, g) >= min)) return c;
+  }
+  return p.ink;
+}
+
 function inkOn(bg: string, palette: Palette): string {
   return contrast(palette.ink, bg) >= contrast(palette.surf, bg) ? palette.ink : palette.surf;
 }
@@ -79,10 +113,23 @@ export function neutralOf(p: Palette): string {
   return p.bg.toLowerCase() === p.surf.toLowerCase() ? p.wash : p.bg;
 }
 
-function paletteVars(p: Palette, dark: boolean): string[] {
+/** Colours used as text on the grounds above (see `readableText`). */
+export function textTokens(p: Palette, dark: boolean, min: number) {
+  const status = dark ? STATUS.dark : STATUS.light;
+  return {
+    primary: readableText(p.pri, p, min),
+    good: readableText(status.good, p, min),
+    warn: readableText(status.warn, p, min),
+    bad: readableText(status.bad, p, min),
+    info: readableText(status.info, p, min),
+  };
+}
+
+function paletteVars(p: Palette, dark: boolean, min: number): string[] {
   const status = dark ? STATUS.dark : STATUS.light;
   const hsl = hexToHslTriplet;
   const neutral = neutralOf(p);
+  const text = textTokens(p, dark, min);
   return [
     `--background: ${hsl(p.bg)};`,
     `--foreground: ${hsl(p.ink)};`,
@@ -110,6 +157,11 @@ function paletteVars(p: Palette, dark: boolean): string[] {
     `--expense: ${hsl(status.bad)};`,
     `--destructive: ${hsl(status.bad)};`,
     `--destructive-foreground: ${hsl(inkOn(status.bad, p))};`,
+    `--primary-text: ${hsl(text.primary)};`,
+    `--good-text: ${hsl(text.good)};`,
+    `--warn-text: ${hsl(text.warn)};`,
+    `--bad-text: ${hsl(text.bad)};`,
+    `--info-text: ${hsl(text.info)};`,
   ];
 }
 
@@ -147,8 +199,9 @@ export function buildThemeCss(skins: SkinTokens[] = SKINS): string {
   for (const t of skins) {
     const sel = `html[data-skin="${t.id}"]`;
     const light = t.light ?? t.dark;
-    parts.push(block([sel, `${sel} body`], [...shapeVars(t), ...paletteVars(light, t.light === null)]));
-    parts.push(block([`html.dark${sel.slice(4)}`, `html.dark${sel.slice(4)} body`], paletteVars(t.dark, true)));
+    const min = textMin(t.id);
+    parts.push(block([sel, `${sel} body`], [...shapeVars(t), ...paletteVars(light, t.light === null, min)]));
+    parts.push(block([`html.dark${sel.slice(4)}`, `html.dark${sel.slice(4)} body`], paletteVars(t.dark, true, min)));
   }
   // A "rule" card is a sheet under a top rule: heavy ink when the theme has borders, a hairline when it has none.
   for (const t of skins.filter((s) => s.cardStyle === "rule")) {

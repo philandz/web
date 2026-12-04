@@ -386,7 +386,7 @@ export function BudgetDetailMockup({ budget, activeTab, onTab }: { budget: Budge
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="break-words text-[20px] font-bold tracking-[-.3px] text-foreground">{budget.name}</h1>
                 <span
-                  className="rounded-full border px-2.5 py-1 text-[11px] font-bold"
+                  className="ui-type-chip rounded-full border px-2.5 py-1 text-[11px] font-bold"
                   style={{ background: cfg.iconBg, color: cfg.iconFg, borderColor: `${cfg.stripe}33` }}
                 >
                   {tRoot(cfg.labelKey)}

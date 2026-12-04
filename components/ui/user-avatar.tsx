@@ -14,17 +14,19 @@ type UserAvatarProps = {
   title?: string;
 };
 
+// The tint tells people apart; the initials use the theme's ink so they read at any tint
+// (small text needs 4.5:1, 7:1 on high-contrast).
 const AVATAR_PALETTES = [
-  "bg-violet-500/20 text-violet-600 dark:text-violet-400",
-  "bg-info/20 text-info",
-  "bg-good/20 text-good",
-  "bg-warn/20 text-warn",
-  "bg-bad/20 text-bad",
-  "bg-cyan-500/20 text-cyan-600 dark:text-cyan-400",
-  "bg-warn/20 text-warn",
-  "bg-good/20 text-good",
-  "bg-pink-500/20 text-pink-700 dark:text-pink-400",
-  "bg-indigo-500/20 text-indigo-600 dark:text-indigo-400",
+  "bg-violet-500/20 text-foreground",
+  "bg-info/20 text-foreground",
+  "bg-good/20 text-foreground",
+  "bg-warn/20 text-foreground",
+  "bg-bad/20 text-foreground",
+  "bg-cyan-500/20 text-foreground",
+  "bg-warn/25 text-foreground",
+  "bg-good/25 text-foreground",
+  "bg-pink-500/20 text-foreground",
+  "bg-indigo-500/20 text-foreground",
 ];
 
 function hashName(s: string): number {

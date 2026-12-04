@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import { buildThemeCss, contrast, hexToHslTriplet, neutralOf, STATUS } from "./css";
+import { buildThemeCss, contrast, hexToHslTriplet, LABEL_TINT, mixHex, neutralOf, STATUS, textMin, textTokens } from "./css";
 import { LEGACY_SKIN, skinOf } from "./registry";
 import { SKINS } from "./tokens";
 
@@ -23,26 +23,41 @@ describe("styles/themes.css", () => {
 
 describe("theme contrast (WCAG, ADR-0006 §8)", () => {
   for (const t of SKINS) {
-    const text = t.id === "high-contrast" ? 7 : 4.5;
+    // High-contrast promises 7:1 for every text/ground pair; the others 4.5:1.
+    const min = textMin(t.id);
     for (const [mode, p] of [["light", t.light], ["dark", t.dark]] as const) {
       if (!p) continue;
-      const status = mode === "dark" || !t.light ? STATUS.dark : STATUS.light;
+      const dark = mode === "dark" || !t.light;
+      const status = dark ? STATUS.dark : STATUS.light;
+      const text = textTokens(p, dark, min);
       it(`${t.id} ${mode}`, () => {
         const pairs: [string, string, string, number][] = [
-          ["ink on page", p.ink, p.bg, text],
-          ["ink on card", p.ink, p.surf, text],
-          ["muted on card", p.muted, p.surf, 4.5],
-          ["muted on page", p.muted, p.bg, 4.5],
-          ["button text", p.priInk, p.pri, 4.5],
-          ["primary as text", p.pri, p.surf, 4.5],
-          ["ink on tint", p.ink, p.wash, 4.5],
-          ["muted on neutral", p.muted, neutralOf(p), 4.5],
+          ["ink on page", p.ink, p.bg, min],
+          ["ink on card", p.ink, p.surf, min],
+          ["muted on card", p.muted, p.surf, min],
+          ["muted on page", p.muted, p.bg, min],
+          ["button text", p.priInk, p.pri, min],
+          ["ink on tint", p.ink, p.wash, min],
+          ["muted on neutral", p.muted, neutralOf(p), min],
           ["mark on card", p.acc, p.surf, 3],
-          ["good on card", status.good, p.surf, 4.5],
-          ["warn on card", status.warn, p.surf, 4.5],
-          ["bad on card", status.bad, p.surf, 4.5],
         ];
-        const failing = pairs.filter(([, a, b, min]) => contrast(a, b) < min).map(([name, a, b]) => `${name} ${contrast(a, b).toFixed(2)}`);
+        // Coloured labels: card, page, wash, and their own tint over card and page.
+        for (const [name, fill] of [
+          ["primary", p.pri],
+          ["good", status.good],
+          ["warn", status.warn],
+          ["bad", status.bad],
+          ["info", status.info],
+        ] as const) {
+          const c = text[name];
+          pairs.push([`${name} text on card`, c, p.surf, min]);
+          pairs.push([`${name} text on page`, c, p.bg, min]);
+          pairs.push([`${name} text on wash`, c, p.wash, min]);
+          pairs.push([`${name} text on its tint`, c, mixHex(fill, p.surf, LABEL_TINT), min]);
+        }
+        const failing = pairs
+          .filter(([, a, b, need]) => contrast(a, b) < need)
+          .map(([name, a, b]) => `${name} ${contrast(a, b).toFixed(2)}`);
         expect(failing).toEqual([]);
       });
     }
