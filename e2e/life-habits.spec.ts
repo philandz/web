@@ -8,7 +8,10 @@ test.describe('Life OS: habits', () => {
     expect((await api('member', 'POST', `/focus/orgs/${s.org_a}/habits`, { name, kind: 'check' })).status).toBe(200);
     await loginAs(page, 'member');
     await page.goto('/en/habits');
-    const card = page.locator('div', { has: page.getByText(name, { exact: true }) }).filter({ has: page.getByRole('button', { name: 'Mark done today' }) }).last();
+    const card = page.locator('div', { has: page.getByText(name, { exact: true }) })
+      // Match either label: the button flips between them, and the card must stay the same one.
+      .filter({ has: page.getByRole('button', { name: /^(Mark done|Unmark) today$/ }) })
+      .last();
     await card.getByRole('button', { name: 'Mark done today' }).click();
     await expect(card.getByRole('button', { name: 'Unmark today' })).toBeVisible();
     await card.getByRole('button', { name: 'Unmark today' }).click();

@@ -24,6 +24,8 @@ async function setTheme(theme: string, colorMode: 'light' | 'dark') {
 }
 
 test.describe('themes', () => {
+  // Both tests change the same account's theme: run them one after the other.
+  test.describe.configure({ mode: 'serial' });
   test.setTimeout(240_000);
   test.afterAll(async () => setTheme('almanac', 'light'));
 

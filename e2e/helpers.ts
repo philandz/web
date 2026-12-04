@@ -145,13 +145,16 @@ export async function expectVisibleError(page: Page) {
  * localStorage to avoid leaving stale state for the next test.
  */
 export async function logout(page: Page) {
-  // Try the UI logout first
-  const logoutBtn = page.getByRole('button', { name: /logout|sign out/i });
-  if (await logoutBtn.count() > 0) {
-    await logoutBtn.first().click();
-    await page.waitForURL(/login|signup|$/, { timeout: 5_000 }).catch(() => {});
+  // Sign out the way a person does: the profile menu at the bottom of the sidebar.
+  const menu = page.getByTestId('profile-menu');
+  // After sign-up the app may still be on its way to the home page.
+  await menu.first().waitFor({ state: 'visible', timeout: 8_000 }).catch(() => {});
+  if (await menu.first().isVisible().catch(() => false)) {
+    await menu.first().click();
+    await page.getByRole('button', { name: /^(sign out|log ?out|đăng xuất)$/i }).first().click();
+    await page.waitForURL(/\/login/, { timeout: 10_000 }).catch(() => {});
   }
-  // Force-clean
+  // Force-clean whatever is left (pages without the sidebar, or a failed click).
   await page.context().clearCookies();
   await page.evaluate(() => {
     try { localStorage.clear(); } catch {}
