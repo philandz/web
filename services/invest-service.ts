@@ -195,20 +195,28 @@ export const investService = {
   },
 
   async updateAsset(budgetId: string, assetId: string, input: Partial<InvestAsset>): Promise<InvestAsset> {
-    const raw = await apiClient.patch<{ asset: RawAsset }>(
+    // Every field the edit form shows; unset (undefined) fields are dropped from the JSON and kept.
+    const raw = await apiClient.patch<RawAsset | { asset: RawAsset }>(
       `${BASE}/budgets/${budgetId}/invest/assets/${assetId}`,
       {
         name: input.name,
+        principal: input.principal,
         annual_rate: input.annualRate,
+        interest_type: input.interestType,
+        start_date: input.startDate,
         maturity_date: input.maturityDate,
         bank_name: input.bankName,
         quantity: input.quantity,
         unit: input.unit,
         cost_basis_per_unit: input.costBasisPerUnit,
+        ticker: input.ticker,
+        exchange: input.exchange,
         avg_cost_per_share: input.avgCostPerShare,
+        purchase_date: input.purchaseDate,
       }
     );
-    return mapAsset(raw.asset);
+    // The gateway answers with the asset itself (as createAsset does), not { asset }.
+    return mapAsset("asset" in raw ? raw.asset : raw);
   },
 
   async deleteAsset(budgetId: string, assetId: string): Promise<void> {

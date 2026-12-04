@@ -157,8 +157,8 @@ function AssetCard({ asset, budgetId, myRole, onEdit, onDelete, onUpdatePrice, o
               {isOwner && (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="h-7 w-7 p-0">
-                      <ChevronDown className="h-3.5 w-3.5" />
+                    <Button variant="ghost" size="sm" className="h-7 w-7 p-0" aria-label={t("assetActions", { name: asset.name })}>
+                      <ChevronDown className="h-3.5 w-3.5" aria-hidden />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
@@ -452,15 +452,18 @@ function AddAssetDialog({
 
   const isPending = createMutation.isPending || updateMutation.isPending;
 
+  /** Money is whole đồng on the server (int64). */
+  const whole = (v: string) => Math.round(parseFloat(v)) || undefined;
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const base = { assetType, name: name.trim(), status: "active" as const, currentValue: 0, costBasis: 0, unrealizedPnl: 0, pnlPct: 0 };
     const payload =
       assetType === "savings_deposit"
-        ? { ...base, principal: parseFloat(principal) || undefined, annualRate: annualRate ? parseFloat(annualRate) / 100 : undefined, interestType: interestType as "simple" | "compound", startDate: startDate || undefined, maturityDate: maturityDate || undefined, bankName: bankName || undefined }
+        ? { ...base, principal: whole(principal), annualRate: annualRate ? parseFloat(annualRate) / 100 : undefined, interestType: interestType as "simple" | "compound", startDate: startDate || undefined, maturityDate: maturityDate || undefined, bankName: bankName || undefined }
         : assetType === "gold"
-        ? { ...base, quantity: parseFloat(quantity) || undefined, unit: unit || undefined, costBasisPerUnit: parseFloat(costBasisPerUnit) || undefined, purchaseDate: purchaseDate || undefined }
-        : { ...base, ticker: ticker.toUpperCase() || undefined, exchange: exchange || undefined, quantity: parseFloat(quantity) || undefined, avgCostPerShare: parseFloat(avgCostPerShare) || undefined, purchaseDate: purchaseDate || undefined };
+        ? { ...base, quantity: parseFloat(quantity) || undefined, unit: unit || undefined, costBasisPerUnit: whole(costBasisPerUnit), purchaseDate: purchaseDate || undefined }
+        : { ...base, ticker: ticker.toUpperCase() || undefined, exchange: exchange || undefined, quantity: parseFloat(quantity) || undefined, avgCostPerShare: whole(avgCostPerShare), purchaseDate: purchaseDate || undefined };
 
     if (isEdit) {
       updateMutation.mutate(payload, {

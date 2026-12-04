@@ -60,6 +60,9 @@ export function AssetEditDialog({ asset, budgetId, open, onOpenChange }: AssetEd
     onOpenChange(false);
   }
 
+  /** Money is whole đồng on the server (int64); a blank or zero field is left unchanged. */
+  const whole = (v: string) => Math.round(parseFloat(v)) || undefined;
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim()) return;
@@ -67,10 +70,10 @@ export function AssetEditDialog({ asset, budgetId, open, onOpenChange }: AssetEd
     const base = { assetType, name: name.trim(), status: "active" as const, currentValue: 0, costBasis: 0, unrealizedPnl: 0, pnlPct: 0 };
     const payload =
       assetType === "savings_deposit"
-        ? { ...base, principal: parseFloat(principal) || undefined, annualRate: annualRate ? parseFloat(annualRate) / 100 : undefined, interestType: interestType as "simple" | "compound", startDate: startDate || undefined, maturityDate: maturityDate || undefined, bankName: bankName || undefined }
+        ? { ...base, principal: whole(principal), annualRate: annualRate ? parseFloat(annualRate) / 100 : undefined, interestType: interestType as "simple" | "compound", startDate: startDate || undefined, maturityDate: maturityDate || undefined, bankName: bankName || undefined }
         : assetType === "gold"
-        ? { ...base, quantity: parseFloat(quantity) || undefined, unit: unit || undefined, costBasisPerUnit: parseFloat(costBasisPerUnit) || undefined, purchaseDate: purchaseDate || undefined }
-        : { ...base, ticker: ticker.toUpperCase() || undefined, exchange: exchange || undefined, quantity: parseFloat(quantity) || undefined, avgCostPerShare: parseFloat(avgCostPerShare) || undefined, purchaseDate: purchaseDate || undefined };
+        ? { ...base, quantity: parseFloat(quantity) || undefined, unit: unit || undefined, costBasisPerUnit: whole(costBasisPerUnit), purchaseDate: purchaseDate || undefined }
+        : { ...base, ticker: ticker.toUpperCase() || undefined, exchange: exchange || undefined, quantity: parseFloat(quantity) || undefined, avgCostPerShare: whole(avgCostPerShare), purchaseDate: purchaseDate || undefined };
 
     updateMutation.mutate(payload, {
       onSuccess: () => { toast.success(t("updateSuccess")); handleClose(); },
