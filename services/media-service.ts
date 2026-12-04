@@ -36,11 +36,23 @@ export type UploadResult = {
   url: string;
 };
 
-async function initUpload(file: File) {
+/**
+ * What an uploaded file belongs to. Media lets others read it only if they can read that
+ * resource: a budget (private budgets stay with their members) or a planner item (org members).
+ * Without one, only the uploader reads it (avatars).
+ */
+export type UploadScope =
+  | { orgId?: string; parentType: "budget"; parentId: string }
+  | { orgId: string; parentType: "item"; parentId: string };
+
+async function initUpload(file: File, scope?: UploadScope) {
   return apiClient.post<InitUploadResponse>(`${BASE_PATH}/uploads/init`, {
     file_name: file.name,
     content_type: file.type || "application/octet-stream",
-    size: file.size
+    size: file.size,
+    ...(scope
+      ? { org_id: scope.orgId || undefined, parent_type: scope.parentType, parent_id: scope.parentId }
+      : {}),
   });
 }
 
@@ -92,8 +104,8 @@ export const mediaService = {
    * Returns a presigned GET URL valid for the configured download TTL.
    * Use this for avatars and any file that needs to be displayed in the UI.
    */
-  async uploadImage(file: File): Promise<UploadResult> {
-    const init = await initUpload(file);
+  async uploadImage(file: File, scope?: UploadScope): Promise<UploadResult> {
+    const init = await initUpload(file, scope);
     await uploadToPresignedUrl(file, init);
     const completed = await completeUpload(init.upload_id);
     const download = await getDownloadUrl(completed.file_id);

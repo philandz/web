@@ -308,8 +308,13 @@ export function TransactionFormDrawer({
           if (existingAttachment) {
             await transactionService.removeAttachment(existingAttachment.id);
           }
-          // Upload + attach new file
-          const { fileId } = await mediaService.uploadImage(pendingFile);
+          // Upload + attach new file. Tied to the budget: whoever can see this budget's
+          // transactions can open the receipt, and nobody else (private budgets included).
+          const { fileId } = await mediaService.uploadImage(pendingFile, {
+            orgId: tenant.selectedOrgId ?? undefined,
+            parentType: "budget",
+            parentId: budgetId,
+          });
           await transactionService.attachFile(txId, fileId, pendingFile.name);
           attachmentChanged = true;
         } finally {
