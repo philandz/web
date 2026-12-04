@@ -9,6 +9,10 @@ let role: string = "owner";
 let dialogProps: Record<string, any> = {};
 
 vi.mock("@/i18n/navigation", () => ({ useRouter: () => ({ push }) }));
+vi.mock("@tanstack/react-query", async (orig) => ({
+  ...(await orig<typeof import("@tanstack/react-query")>()),
+  useQueryClient: () => ({ setQueryData: vi.fn(), invalidateQueries: vi.fn() }),
+}));
 vi.mock("@/modules/tenant/use-tenant-context", () => ({
   useTenantContext: () => ({ orgRole: role }),
 }));
