@@ -1,6 +1,7 @@
 import type { EventInput as FcEventInput } from "@fullcalendar/core";
 
 import { addDays, addMonths } from "@/lib/date/calendar";
+import { inkOnColour } from "@/lib/themes/css";
 import { parseRule } from "@/lib/transactions/recurrence";
 import type { DebtAccount } from "@/services/debt-service";
 import type { AgendaItem, CalendarEvent, EventInput } from "@/services/planner-service";
@@ -103,6 +104,9 @@ export function toFcEvents(
       allDay: !timed,
       backgroundColor: it.color || undefined,
       borderColor: it.color || undefined,
+      // Text picked against the event's own colour (user calendars included): white on a light
+      // green was 2.27:1.
+      textColor: inkOnColour(it.color),
       editable: (it.kind === "event" || (it.kind === "task" && !it.done)),
       durationEditable: it.kind === "event",
       classNames: [`cal-${it.kind}`, ...(it.done ? ["cal-done"] : [])],
@@ -118,6 +122,7 @@ export function toFcEvents(
         allDay: true,
         backgroundColor: FINANCE_COLOR,
         borderColor: FINANCE_COLOR,
+        textColor: inkOnColour(FINANCE_COLOR),
         editable: false,
         classNames: ["cal-finance"],
         extendedProps: { ref: { source: "finance", item: f } satisfies CalRef },

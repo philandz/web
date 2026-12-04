@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 
+import { contrast } from "@/lib/themes/css";
 import type { DebtAccount } from "@/services/debt-service";
 import type { AgendaItem, CalendarEvent } from "@/services/planner-service";
 import type { Transaction } from "@/services/transaction-service";
 
-import { dayAgenda, emptyEventForm, eventForm, financeItems, LAYERS, movedInput, toEventInput, toFcEvents } from "./calendar";
+import { dayAgenda, emptyEventForm, eventForm, FINANCE_COLOR, financeItems, LAYERS, movedInput, toEventInput, toFcEvents } from "./calendar";
+import { PROJECT_COLORS } from "@/components/planner/project-dialog";
 
 const item = (over: Partial<AgendaItem>): AgendaItem => ({
   kind: "event", id: "e1", occurrence_date: "2026-12-15", title: "Họp", calendar_id: "c1", color: "#2F62D9",
@@ -19,6 +21,34 @@ const event: CalendarEvent = {
 };
 
 describe("toFcEvents", () => {
+  it("picks the event text against the event's own colour (QA 2026-12-04)", () => {
+    // The two QA found, every calendar/project colour on offer, and a few a user could set.
+    const colours = ["#22c55e", "#d63a72", ...PROJECT_COLORS, "#ffffff", "#000000", "#777777", "#ffff00", "#2563eb"];
+    const fc = toFcEvents(
+      colours.map((color, i) => item({ id: `e${i}`, color })),
+      [],
+      new Set(["event"]),
+      new Set(),
+    );
+    // Every colour a user could pick, in steps: one of the two inks always reaches 4.5:1.
+    for (let v = 0; v < 0x1000; v += 7) {
+      const hex = `#${[...v.toString(16).padStart(3, "0")].map((c) => c + c).join("")}`;
+      const [one] = toFcEvents([item({ color: hex })], [], new Set(["event"]), new Set());
+      expect(contrast(String(one.textColor), hex), hex).toBeGreaterThanOrEqual(4.5);
+    }
+    for (const e of fc) {
+      expect(contrast(String(e.textColor), String(e.backgroundColor)), `${e.backgroundColor}`).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(fc[0].textColor).toBe("#000000"); // dark ink on the light green, not white
+    // No colour of its own: the theme's default (primary + primary-foreground) applies.
+    expect(toFcEvents([item({ color: "" })], [], new Set(["event"]), new Set())[0].textColor).toBeUndefined();
+  });
+
+  it("finance events read too", () => {
+    const fc = toFcEvents([], [{ kind: "recurring", id: "r", title: "Rent", date: "2026-12-15", amount: 1 } as never], new Set(["finance"]), new Set());
+    expect(contrast(String(fc[0].textColor), FINANCE_COLOR)).toBeGreaterThanOrEqual(4.5);
+  });
+
   it("maps layers, all-day ends and hidden calendars", () => {
     const fc = toFcEvents(
       [item({}), item({ kind: "date", id: "d1", all_day: true, start_time: "", end_time: "", color: "#D63A72" }), item({ calendar_id: "c2", id: "e2" })],

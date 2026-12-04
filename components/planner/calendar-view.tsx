@@ -80,6 +80,8 @@ export default function CalendarView({
         editable
         eventResizableFromStart={false}
         dayMaxEvents={4}
+        // FullCalendar's "+ more" is an <a> with aria-expanded but no role; it opens a popover.
+        moreLinkDidMount={(arg) => arg.el.setAttribute("role", "button")}
         slotMinTime="06:00:00"
         scrollTime="07:00:00"
         events={events}
