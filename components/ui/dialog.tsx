@@ -62,19 +62,24 @@ const DialogContent = React.forwardRef<
     role="dialog"
     aria-modal
     className={cn(
-      "relative z-10 w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-float animate-fade-in-up",
+      // Never taller than the screen (320×568 cut Create Budget off): the body scrolls inside,
+      // the close button and the footer stay in reach.
+      "relative z-10 max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-border bg-card p-6 shadow-float animate-fade-in-up",
       className
     )}
     {...props}
   >
     {onClose ? (
-      <button
-        onClick={onClose}
-        className="absolute right-4 top-4 rounded-lg p-1 opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring"
-        aria-label="Close"
-      >
-        <X className="h-4 w-4" />
-      </button>
+      // Zero-height sticky row: stays at the top while the body scrolls, takes no space.
+      <div className="pointer-events-none sticky top-0 z-20 -mr-2 -mt-2 flex h-0 justify-end">
+        <button
+          onClick={onClose}
+          className="pointer-events-auto rounded-lg bg-card p-1 opacity-70 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring"
+          aria-label="Close"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
     ) : null}
     {children}
   </div>
@@ -86,7 +91,13 @@ function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivEleme
 }
 
 function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)} {...props} />;
+  // Sticks to the bottom of a scrolling dialog so its actions stay reachable.
+  return (
+    <div
+      className={cn("sticky bottom-0 z-10 mt-4 flex flex-col-reverse gap-2 bg-card pt-2 sm:flex-row sm:justify-end", className)}
+      {...props}
+    />
+  );
 }
 
 function DialogTitle({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) {
