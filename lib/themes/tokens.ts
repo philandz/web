@@ -53,7 +53,7 @@ export interface SkinTokens {
   id: SkinId;
   group: SkinGroup;
   fonts: { heading: FontKey; body: FontKey; num: FontKey };
-  /** px; 999 = pill */
+  /** px; 999 = pill. Floors: control ≥ RADIUS_MIN.control, card ≥ RADIUS_MIN.card. */
   radius: { control: number; card: number };
   /** px; 0 = no borders, blocks are separated by space */
   borderWidth: number;
@@ -68,15 +68,18 @@ export interface SkinTokens {
   dark: Palette;
 }
 
+/** Every skin rounds its corners at least this much (px), so no theme looks sharp-edged. */
+export const RADIUS_MIN = { control: 6, card: 8 } as const;
+
 export const SKINS: SkinTokens[] = [
   {
     id: "almanac",
     group: "professional",
     fonts: { heading: "be-vietnam", body: "be-vietnam", num: "be-vietnam" },
-    radius: { control: 2, card: 0 },
+    radius: { control: 6, card: 8 },
     borderWidth: 1,
     shadow: "none",
-    cardStyle: "rule",
+    cardStyle: "box",
     baseSize: 16,
     pack: null,
     light: { bg: "#DCE1E8", surf: "#F5F7FA", ink: "#141C26", muted: "#55606E", rule: "#CBD2DC", pri: "#9C1B5B", priInk: "#FFF7FA", acc: "#9C1B5B", wash: "#F6E1EA" },
@@ -86,7 +89,7 @@ export const SKINS: SkinTokens[] = [
     id: "private-bank",
     group: "professional",
     fonts: { heading: "source-serif", body: "be-vietnam", num: "source-serif" },
-    radius: { control: 4, card: 4 },
+    radius: { control: 6, card: 8 },
     borderWidth: 1,
     shadow: "0 1px 2px rgba(31,42,36,.08)",
     cardStyle: "box",
@@ -99,7 +102,7 @@ export const SKINS: SkinTokens[] = [
     id: "ledger-blue",
     group: "professional",
     fonts: { heading: "inter", body: "inter", num: "jetbrains" },
-    radius: { control: 4, card: 4 },
+    radius: { control: 6, card: 8 },
     borderWidth: 1,
     shadow: "none",
     cardStyle: "box",
@@ -151,7 +154,7 @@ export const SKINS: SkinTokens[] = [
     id: "neon",
     group: "playful",
     fonts: { heading: "bricolage", body: "bricolage", num: "jetbrains" },
-    radius: { control: 6, card: 6 },
+    radius: { control: 6, card: 8 },
     borderWidth: 1.5,
     shadow: "none",
     cardStyle: "box",
@@ -164,7 +167,7 @@ export const SKINS: SkinTokens[] = [
     id: "notebook",
     group: "playful",
     fonts: { heading: "patrick-hand", body: "nunito", num: "nunito" },
-    radius: { control: 4, card: 4 },
+    radius: { control: 6, card: 8 },
     borderWidth: 1,
     shadow: "0 2px 0 rgba(36,64,142,.12)",
     cardStyle: "box",
@@ -190,10 +193,10 @@ export const SKINS: SkinTokens[] = [
     id: "paper",
     group: "minimal",
     fonts: { heading: "be-vietnam", body: "be-vietnam", num: "be-vietnam" },
-    radius: { control: 4, card: 0 },
+    radius: { control: 6, card: 8 },
     borderWidth: 1,
     shadow: "none",
-    cardStyle: "rule",
+    cardStyle: "box",
     baseSize: 17,
     pack: null,
     light: { bg: "#FFFFFF", surf: "#FFFFFF", ink: "#111111", muted: "#6B6B6B", rule: "#E6E6E6", pri: "#2F6FED", priInk: "#FFFFFF", acc: "#2F6FED", wash: "#F2F2F2" },
@@ -216,7 +219,7 @@ export const SKINS: SkinTokens[] = [
     id: "tet",
     group: "seasonal",
     fonts: { heading: "playfair", body: "be-vietnam", num: "be-vietnam" },
-    radius: { control: 6, card: 6 },
+    radius: { control: 6, card: 8 },
     borderWidth: 1,
     shadow: "0 2px 6px rgba(200,16,46,.10)",
     cardStyle: "box",
@@ -229,7 +232,7 @@ export const SKINS: SkinTokens[] = [
     id: "high-contrast",
     group: "access",
     fonts: { heading: "be-vietnam", body: "be-vietnam", num: "be-vietnam" },
-    radius: { control: 4, card: 4 },
+    radius: { control: 6, card: 8 },
     borderWidth: 2,
     shadow: "none",
     cardStyle: "box",

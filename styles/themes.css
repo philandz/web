@@ -2,15 +2,15 @@
 
 html[data-skin="almanac"],
 html[data-skin="almanac"] body {
-  --radius: 0px;
-  --radius-control: 2px;
-  --radius-card: 0px;
-  --r-sm: 2px;
-  --r-md: 2px;
-  --r-lg: 2px;
-  --r-xl: 0px;
-  --r-2xl: 0px;
-  --r-3xl: 0px;
+  --radius: 8px;
+  --radius-control: 6px;
+  --radius-card: 8px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 6px;
+  --r-xl: 8px;
+  --r-2xl: 8px;
+  --r-3xl: 12px;
   --card-border: 1px;
   --shadow-card: none;
   --font-heading: "Be Vietnam Pro";
@@ -87,15 +87,15 @@ html.dark[data-skin="almanac"] body {
 
 html[data-skin="private-bank"],
 html[data-skin="private-bank"] body {
-  --radius: 4px;
-  --radius-control: 4px;
-  --radius-card: 4px;
+  --radius: 8px;
+  --radius-control: 6px;
+  --radius-card: 8px;
   --r-sm: 4px;
-  --r-md: 4px;
-  --r-lg: 4px;
-  --r-xl: 4px;
-  --r-2xl: 4px;
-  --r-3xl: 8px;
+  --r-md: 6px;
+  --r-lg: 6px;
+  --r-xl: 8px;
+  --r-2xl: 8px;
+  --r-3xl: 12px;
   --card-border: 1px;
   --shadow-card: 0 1px 2px rgba(31,42,36,.08);
   --font-heading: "Source Serif 4";
@@ -172,15 +172,15 @@ html.dark[data-skin="private-bank"] body {
 
 html[data-skin="ledger-blue"],
 html[data-skin="ledger-blue"] body {
-  --radius: 4px;
-  --radius-control: 4px;
-  --radius-card: 4px;
+  --radius: 8px;
+  --radius-control: 6px;
+  --radius-card: 8px;
   --r-sm: 4px;
-  --r-md: 4px;
-  --r-lg: 4px;
-  --r-xl: 4px;
-  --r-2xl: 4px;
-  --r-3xl: 8px;
+  --r-md: 6px;
+  --r-lg: 6px;
+  --r-xl: 8px;
+  --r-2xl: 8px;
+  --r-3xl: 12px;
   --card-border: 1px;
   --shadow-card: none;
   --font-heading: "Inter";
@@ -512,15 +512,15 @@ html.dark[data-skin="candy"] body {
 
 html[data-skin="neon"],
 html[data-skin="neon"] body {
-  --radius: 6px;
+  --radius: 8px;
   --radius-control: 6px;
-  --radius-card: 6px;
+  --radius-card: 8px;
   --r-sm: 4px;
   --r-md: 6px;
   --r-lg: 6px;
-  --r-xl: 6px;
-  --r-2xl: 6px;
-  --r-3xl: 10px;
+  --r-xl: 8px;
+  --r-2xl: 8px;
+  --r-3xl: 12px;
   --card-border: 1.5px;
   --shadow-card: none;
   --font-heading: "Bricolage Grotesque";
@@ -597,15 +597,15 @@ html.dark[data-skin="neon"] body {
 
 html[data-skin="notebook"],
 html[data-skin="notebook"] body {
-  --radius: 4px;
-  --radius-control: 4px;
-  --radius-card: 4px;
+  --radius: 8px;
+  --radius-control: 6px;
+  --radius-card: 8px;
   --r-sm: 4px;
-  --r-md: 4px;
-  --r-lg: 4px;
-  --r-xl: 4px;
-  --r-2xl: 4px;
-  --r-3xl: 8px;
+  --r-md: 6px;
+  --r-lg: 6px;
+  --r-xl: 8px;
+  --r-2xl: 8px;
+  --r-3xl: 12px;
   --card-border: 1px;
   --shadow-card: 0 2px 0 rgba(36,64,142,.12);
   --font-heading: "Patrick Hand";
@@ -767,15 +767,15 @@ html.dark[data-skin="tropical"] body {
 
 html[data-skin="paper"],
 html[data-skin="paper"] body {
-  --radius: 0px;
-  --radius-control: 4px;
-  --radius-card: 0px;
+  --radius: 8px;
+  --radius-control: 6px;
+  --radius-card: 8px;
   --r-sm: 4px;
-  --r-md: 4px;
-  --r-lg: 4px;
-  --r-xl: 0px;
-  --r-2xl: 0px;
-  --r-3xl: 0px;
+  --r-md: 6px;
+  --r-lg: 6px;
+  --r-xl: 8px;
+  --r-2xl: 8px;
+  --r-3xl: 12px;
   --card-border: 1px;
   --shadow-card: none;
   --font-heading: "Be Vietnam Pro";
@@ -937,15 +937,15 @@ html.dark[data-skin="zen"] body {
 
 html[data-skin="tet"],
 html[data-skin="tet"] body {
-  --radius: 6px;
+  --radius: 8px;
   --radius-control: 6px;
-  --radius-card: 6px;
+  --radius-card: 8px;
   --r-sm: 4px;
   --r-md: 6px;
   --r-lg: 6px;
-  --r-xl: 6px;
-  --r-2xl: 6px;
-  --r-3xl: 10px;
+  --r-xl: 8px;
+  --r-2xl: 8px;
+  --r-3xl: 12px;
   --card-border: 1px;
   --shadow-card: 0 2px 6px rgba(200,16,46,.10);
   --font-heading: "Playfair Display";
@@ -1022,15 +1022,15 @@ html.dark[data-skin="tet"] body {
 
 html[data-skin="high-contrast"],
 html[data-skin="high-contrast"] body {
-  --radius: 4px;
-  --radius-control: 4px;
-  --radius-card: 4px;
+  --radius: 8px;
+  --radius-control: 6px;
+  --radius-card: 8px;
   --r-sm: 4px;
-  --r-md: 4px;
-  --r-lg: 4px;
-  --r-xl: 4px;
-  --r-2xl: 4px;
-  --r-3xl: 8px;
+  --r-md: 6px;
+  --r-lg: 6px;
+  --r-xl: 8px;
+  --r-2xl: 8px;
+  --r-3xl: 12px;
   --card-border: 2px;
   --shadow-card: none;
   --font-heading: "Be Vietnam Pro";
@@ -1103,20 +1103,6 @@ html.dark[data-skin="high-contrast"] body {
   --warn-text: 43.3 96.4% 56.3%;
   --bad-text: 0 90.4% 79.6%;
   --info-text: 198.5 93.7% 62.7%;
-}
-
-html[data-skin="almanac"] .ui-card {
-  border-width: 0;
-  border-top: 2px solid hsl(var(--foreground));
-  border-radius: 0;
-  box-shadow: none;
-}
-
-html[data-skin="paper"] .ui-card {
-  border-width: 0;
-  border-top: 1px solid hsl(var(--border));
-  border-radius: 0;
-  box-shadow: none;
 }
 
 html[data-skin="zen"] .ui-card {

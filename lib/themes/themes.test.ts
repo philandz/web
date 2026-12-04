@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import { buildThemeCss, CONTROL_EDGE_MIN, contrast, controlBorder, hexToHslTriplet, LABEL_TINT, mixHex, neutralOf, STATUS, textMin, textTokens } from "./css";
 import { LEGACY_SKIN, skinOf } from "./registry";
-import { SKINS } from "./tokens";
+import { RADIUS_MIN, SKINS } from "./tokens";
 
 const CSS_PATH = join(__dirname, "../../styles/themes.css");
 
@@ -18,6 +18,13 @@ describe("styles/themes.css", () => {
   it("converts hex to the HSL triplet the variables use", () => {
     expect(hexToHslTriplet("#FFFFFF")).toBe("0 0% 100%");
     expect(hexToHslTriplet("#9C1B5B")).toBe("330.2 70.5% 35.9%");
+  });
+});
+
+describe("theme shape", () => {
+  it.each(SKINS.map((t) => [t.id, t] as const))("%s rounds controls and cards at least a little", (_id, t) => {
+    expect(t.radius.control).toBeGreaterThanOrEqual(RADIUS_MIN.control);
+    expect(t.radius.card).toBeGreaterThanOrEqual(RADIUS_MIN.card);
   });
 });
 
