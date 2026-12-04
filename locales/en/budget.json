@@ -78,7 +78,11 @@
       "03": "Trip / Event Sharing",
       "04": "Debt Payoff Tracker",
       "05": "Emergency Fund"
-    }
+    },
+    "created": "Created “{name}”",
+    "createdHint": "Open the budget to add transactions and invite members.",
+    "open": "Open budget",
+    "done": "Done"
   },
   "dialogs": {
     "edit": {
@@ -566,7 +570,8 @@
     "createSuccess": "Asset added",
     "createError": "Failed to add asset",
     "updateSuccess": "Asset updated",
-    "updateError": "Failed to update asset"
+    "updateError": "Failed to update asset",
+    "assetActions": "Actions for {name}"
   },
   "globalTransactions": {
     "title": "All Transactions",

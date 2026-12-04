@@ -78,7 +78,11 @@
       "03": "Chia tiền chuyến đi / sự kiện",
       "04": "Theo dõi trả nợ",
       "05": "Quỹ khẩn cấp"
-    }
+    },
+    "created": "Đã tạo «{name}»",
+    "createdHint": "Mở ngân sách để thêm giao dịch và mời thành viên.",
+    "open": "Mở ngân sách",
+    "done": "Xong"
   },
   "dialogs": {
     "edit": {
@@ -566,7 +570,8 @@
     "createSuccess": "Đã thêm tài sản",
     "createError": "Không thể thêm tài sản",
     "updateSuccess": "Đã cập nhật tài sản",
-    "updateError": "Không thể cập nhật tài sản"
+    "updateError": "Không thể cập nhật tài sản",
+    "assetActions": "Thao tác với {name}"
   },
   "globalTransactions": {
     "title": "Tất cả giao dịch",

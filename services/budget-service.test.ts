@@ -130,3 +130,23 @@ describe("budget enum normalisation", () => {
     expect(result.items[0].myRole).toBe("manager");
   });
 });
+
+describe("budgetService.createBudget / updateBudget", () => {
+  const raw = { base: { id: "b-new" }, org_id: "org-1", name: "Gia đình", budget_type: "standard", currency: "VND", my_role: 1 };
+
+  // QA 2026-12-04: create answers { budget: … }; read as-is the new budget's id was "".
+  it("unwraps the created budget", async () => {
+    const { apiClient } = await import("@/lib/http/client");
+    vi.mocked(apiClient.post).mockResolvedValueOnce({ budget: raw });
+    const b = await budgetService.createBudget({ orgId: "org-1", name: "Gia đình", type: "standard" });
+    expect(b.id).toBe("b-new");
+    expect(b.name).toBe("Gia đình");
+  });
+
+  it("reads an updated budget with or without the envelope", async () => {
+    const { apiClient } = await import("@/lib/http/client");
+    vi.mocked(apiClient.patch).mockResolvedValueOnce(raw).mockResolvedValueOnce({ budget: raw });
+    expect((await budgetService.updateBudget("b-new", { name: "Gia đình" })).id).toBe("b-new");
+    expect((await budgetService.updateBudget("b-new", { name: "Gia đình" })).id).toBe("b-new");
+  });
+});

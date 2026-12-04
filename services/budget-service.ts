@@ -321,7 +321,7 @@ export const budgetService = {
     periodStartDay?: number;
     timezone?: string;
   }): Promise<Budget> {
-    const raw = await apiClient.post<RawBudget>(`${BASE}/budgets`, {
+    const raw = await apiClient.post<RawBudget | { budget: RawBudget }>(`${BASE}/budgets`, {
       org_id: input.orgId,
       name: input.name,
       budget_type: input.type,
@@ -332,7 +332,8 @@ export const budgetService = {
       period_start_day: input.periodStartDay,
       timezone: input.timezone,
     });
-    return mapBudget(raw);
+    // The gateway wraps the new budget ({ budget: … }); unwrapped, its id read as "".
+    return mapBudget("budget" in raw && raw.budget ? raw.budget : (raw as RawBudget));
   },
 
   async updateBudget(
@@ -345,7 +346,7 @@ export const budgetService = {
       timezone?: string;
     }
   ): Promise<Budget> {
-    const raw = await apiClient.patch<RawBudget>(
+    const raw = await apiClient.patch<RawBudget | { budget: RawBudget }>(
       `${BASE}/budgets/${budgetId}`,
       {
         name: input.name,
@@ -355,7 +356,7 @@ export const budgetService = {
         timezone: input.timezone,
       }
     );
-    return mapBudget(raw);
+    return mapBudget("budget" in raw && raw.budget ? raw.budget : (raw as RawBudget));
   },
 
   async deleteBudget(budgetId: string): Promise<void> {

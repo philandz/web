@@ -30,8 +30,10 @@ async function createBudget(page: Page, kind: 'Standard' | 'Sharing', name: stri
   await dialog.getByPlaceholder('e.g. Household expenses').fill(name);
   if (template) await dialog.locator('select').nth(1).selectOption({ label: template });
   await dialog.getByRole('button', { name: 'Create' }).click();
-  await expect(dialog).toBeHidden();
-  await page.getByText(name, { exact: true }).first().click();
+  // The dialog ends on a step that opens the new budget.
+  await page.getByRole('dialog').getByRole('button', { name: 'Open budget' }).click();
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(page.getByText(name, { exact: true }).first()).toBeVisible();
 }
 
 async function addSharingExpense(page: Page, amount: string, what: string) {
