@@ -14,6 +14,14 @@ export interface AdminUser {
   userType: "normal" | "super_admin";
   status: "active" | "disabled";
   createdAt: number;
+  /** Unix ms; 0 = never. */
+  lastLoginAt: number;
+  /** Unix ms; 0 = never. */
+  lastSeenAt: number;
+  loginCount: number;
+  failedLoginCount: number;
+  /** False for Google-only accounts. */
+  hasPassword: boolean;
 }
 
 export interface AdminOrg {
@@ -62,6 +70,11 @@ interface RawUser {
   email: string;
   display_name: string;
   user_type: string;
+  last_login_at?: number;
+  last_seen_at?: number;
+  login_count?: number;
+  failed_login_count?: number;
+  has_password?: boolean;
 }
 
 interface RawOrg {
@@ -94,6 +107,11 @@ function mapUser(raw: RawUser): AdminUser {
     userType: normalizeUserType(raw.user_type),
     status: normalizeStatus(raw.base?.status),
     createdAt: raw.base?.created_at ?? 0,
+    lastLoginAt: raw.last_login_at ?? 0,
+    lastSeenAt: raw.last_seen_at ?? 0,
+    loginCount: raw.login_count ?? 0,
+    failedLoginCount: raw.failed_login_count ?? 0,
+    hasPassword: raw.has_password ?? true,
   };
 }
 
@@ -186,6 +204,11 @@ export const adminService = {
     return { items: raw.organizations.map(mapOrg), meta: mapMeta(raw.meta) };
   },
 
+  async getOrg(orgId: string): Promise<AdminOrg> {
+    const raw = await apiClient.get<{ organization: RawOrg }>(`${BASE}/organizations/${orgId}/detail`);
+    return mapOrg(raw.organization);
+  },
+
   async createOrg(input: { name: string; ownerUserId: string }): Promise<AdminOrg> {
     const raw = await apiClient.post<{ organization: RawOrg }>(`${BASE}/organizations`, {
       name: input.name,
@@ -205,7 +228,12 @@ export const adminService = {
     return mapOrg(raw.organization);
   },
 
-  async deleteOrg(orgId: string): Promise<void> {
-    await apiClient.request(`${BASE}/organizations/${orgId}`, { method: "DELETE" });
+  /** Deletes the organization; the gateway then removes its budgets. */
+  async deleteOrg(orgId: string): Promise<{ budgetsDeleted: number; cleanupFailed: boolean }> {
+    const raw = await apiClient.request<{ budgets_deleted?: number; budget_cleanup_failed?: boolean } | null>(
+      `${BASE}/organizations/${orgId}`,
+      { method: "DELETE" },
+    );
+    return { budgetsDeleted: raw?.budgets_deleted ?? 0, cleanupFailed: Boolean(raw?.budget_cleanup_failed) };
   },
 };

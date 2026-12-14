@@ -86,7 +86,7 @@ export function countActiveExpenseFilters(s: ExpenseListState): number {
 // Subtle category stripes — defaults to accent so the row reads as
 // "sharing" rather than red/orange/violet per type.
 const CATEGORY_STRIPE: Record<string, string> = {
-  default: "border-l-amber-400",
+  default: "border-l-warn/60",
 };
 
 function formatDateHeader(dateStr: string, t: (key: string) => string): string {
@@ -508,7 +508,7 @@ export function SharingExpensesList({
                             className={cn(
                               "shrink-0 px-1.5 py-0 text-[10px] font-normal",
                               shared
-                                ? "border-amber-500/40 text-amber-700 dark:text-amber-400"
+                                ? "border-warn/40 text-warn"
                                 : "border-border/60 text-muted-foreground",
                             )}
                             title={shared ? t("expense.shared") : t("expense.personal")}

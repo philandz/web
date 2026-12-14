@@ -78,7 +78,11 @@
       "03": "Chia tiền chuyến đi / sự kiện",
       "04": "Theo dõi trả nợ",
       "05": "Quỹ khẩn cấp"
-    }
+    },
+    "created": "Đã tạo «{name}»",
+    "createdHint": "Mở ngân sách để thêm giao dịch và mời thành viên.",
+    "open": "Mở ngân sách",
+    "done": "Xong"
   },
   "dialogs": {
     "edit": {
@@ -566,7 +570,8 @@
     "createSuccess": "Đã thêm tài sản",
     "createError": "Không thể thêm tài sản",
     "updateSuccess": "Đã cập nhật tài sản",
-    "updateError": "Không thể cập nhật tài sản"
+    "updateError": "Không thể cập nhật tài sản",
+    "assetActions": "Thao tác với {name}"
   },
   "globalTransactions": {
     "title": "Tất cả giao dịch",
@@ -588,7 +593,11 @@
     "save": "Thêm",
     "saving": "Đang thêm...",
     "success": "Đã thêm giao dịch",
-    "error": "Không thể thêm giao dịch"
+    "error": "Không thể thêm giao dịch",
+    "quick": "Gõ nhanh",
+    "quickPlaceholder": "Ví dụ: cà phê 45k hôm qua",
+    "quickHint": "Gõ số tiền, mô tả và ngày; các ô bên dưới tự điền.",
+    "understood": "Đã hiểu: <b>{what}</b>. Các ô bên dưới đã điền sẵn, sửa được."
   },
   "quickEntry": {
     "title": "Thêm nhanh",
@@ -626,7 +635,9 @@
     "descriptionPlaceholder": "VD: Ăn trưa",
     "amountPlaceholder": "VD: 50k",
     "removeRow": "Xoá dòng",
-    "hint": "Số tiền gõ tắt được: 50k, 1tr5. Dòng thiếu mô tả hoặc số tiền sẽ được bỏ qua."
+    "hint": "Số tiền gõ tắt được: 50k, 1tr5. Dòng thiếu mô tả hoặc số tiền sẽ được bỏ qua.",
+    "partialSaved": "Đã lưu {saved} giao dịch, {failed} dòng chưa lưu được. Sửa các dòng báo lỗi rồi lưu lại.",
+    "rowError": "Chưa lưu: {reason}"
   },
   "bulkImport": {
     "title": "Nhập giao dịch",
@@ -917,7 +928,29 @@
     "noCategories": "Kỳ này chưa có danh mục nào",
     "unallocated": "Chưa phân bổ",
     "carryIn": "Chuyển từ kỳ trước",
-    "dailySpending": "Chi tiêu theo ngày"
+    "dailySpending": "Chi tiêu theo ngày",
+    "ledger": {
+      "leftTitle": "Còn có thể chi kỳ này",
+      "perDay": "<b>{amount}</b> mỗi ngày trong {days} ngày còn lại",
+      "plan": "Kế hoạch chi",
+      "transferOut": "Chuyển sang ngân sách khác",
+      "transferIn": "Nhận từ ngân sách khác",
+      "transfersNote": "Chuyển tiền giữa các ngân sách không tính là thu hay chi.",
+      "chartTitle": "Chi cộng dồn so với kế hoạch",
+      "chartLabel": "Đã dùng {used}% kế hoạch sau {pace}% thời gian của kỳ",
+      "ahead": "Đang chi nhanh hơn kế hoạch {amount}.",
+      "behind": "Đang chi chậm hơn kế hoạch {amount}.",
+      "keep": "Giữ dưới {amount} mỗi ngày để hết kỳ vừa đủ.",
+      "tableHint": "Vạch nhấn là nhịp kỳ, ngày {day} trên {total}",
+      "colCategory": "Danh mục",
+      "colPlanned": "Kế hoạch",
+      "colSpent": "Đã chi",
+      "colLeft": "Còn lại",
+      "colUsed": "Đã dùng",
+      "faster": "Nhanh hơn nhịp",
+      "total": "Tổng",
+      "idle": "{count} danh mục khác chưa có kế hoạch hay khoản chi trong kỳ."
+    }
   },
   "plan": {
     "category": "Danh mục",
@@ -1176,7 +1209,11 @@
         "error": "Không tải được các khoản thanh toán.",
         "retry": "Thử lại",
         "noMatch": "Không có khoản thanh toán nào khớp bộ lọc."
-      }
+      },
+      "nextRows": "Các kỳ sắp tới",
+      "allRows": "Xem cả {count} kỳ",
+      "upcoming": "Sắp tới",
+      "principalGrows": "Phần trả gốc tăng dần mỗi kỳ, phần lãi giảm dần."
     },
     "card": {
       "repaid": "Đã trả {pct}%",
@@ -1184,6 +1221,45 @@
       "overdueDays": "trễ {days} ngày",
       "today": "hôm nay",
       "inDays": "còn {days} ngày"
+    }
+  },
+  "recurring": {
+    "title": "Khoản định kỳ",
+    "subtitle": "Thu chi lặp lại tự động trong các ngân sách của tổ chức",
+    "monthlyExpense": "Chi định kỳ mỗi tháng",
+    "monthlyIncome": "Thu định kỳ mỗi tháng",
+    "monthlyHint": "Ước tính trung bình, chỉ tính VND",
+    "count": "Số khoản",
+    "loading": "Đang tải…",
+    "loadError": "Không tải được danh sách khoản định kỳ",
+    "empty": "Chưa có khoản định kỳ nào",
+    "emptyHint": "Khi thêm giao dịch, bật \"Lặp lại\" để tạo khoản định kỳ.",
+    "noBudgets": "Tổ chức này chưa có ngân sách nhận giao dịch",
+    "untitled": "(không có mô tả)",
+    "noNext": "Chưa lên lịch",
+    "today": "Hôm nay",
+    "inDays": "còn {days} ngày",
+    "overdue": "trễ {days} ngày",
+    "stop": "Dừng lặp",
+    "stopping": "Đang dừng…",
+    "cancel": "Huỷ",
+    "stopTitle": "Dừng khoản định kỳ?",
+    "stopDescription": "\"{name}\" sẽ không tự tạo giao dịch nữa. Các giao dịch đã ghi vẫn giữ nguyên.",
+    "rule": {
+      "daily": "{interval, plural, =1 {Hằng ngày} other {Mỗi # ngày}}",
+      "weekly": "{interval, plural, =1 {Hằng tuần} other {Mỗi # tuần}} · {weekday}",
+      "monthly": "{interval, plural, =1 {Hằng tháng} other {Mỗi # tháng}} · ngày {day}",
+      "yearly": "{interval, plural, =1 {Hằng năm} other {Mỗi # năm}} · {day}/{month}",
+      "unsupported": "Quy tắc không hỗ trợ"
+    },
+    "weekday": {
+      "0": "Chủ nhật",
+      "1": "Thứ Hai",
+      "2": "Thứ Ba",
+      "3": "Thứ Tư",
+      "4": "Thứ Năm",
+      "5": "Thứ Sáu",
+      "6": "Thứ Bảy"
     }
   }
 }

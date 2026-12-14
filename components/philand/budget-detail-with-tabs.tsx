@@ -16,6 +16,7 @@ import { TransactionsTab } from "@/components/philand/transactions-tab";
 
 import { budgetTypeMeta } from "@/lib/budget-types";
 import { isFeatureEnabled } from "@/lib/features";
+import { PeriodLedger } from "./period-ledger";
 import { PeriodOverview } from "./period-overview";
 import { TransactionComposer } from "@/components/transaction-composer/transaction-composer";
 import { PlanTab } from "./plan-tab";
@@ -192,7 +193,7 @@ function BudgetOverviewMock({
     ...(remaining != null && spendRate != null
       ? [
           { label: t("remaining"), value: fmtShort(remaining, currency), color: "text-foreground" },
-          { label: t("spendRate"), value: `${spendRate}%`, color: spendRate >= 80 ? "text-amber-700 dark:text-amber-400" : "text-foreground" },
+          { label: t("spendRate"), value: `${spendRate}%`, color: spendRate >= 80 ? "text-warn" : "text-foreground" },
         ]
       : []),
   ];
@@ -318,7 +319,7 @@ function BudgetOverviewMock({
               >
                 <div className={cn(
                   "grid h-[34px] w-[34px] place-items-center rounded-full text-[14px]",
-                  isTransferKind(tx.type) ? "bg-sky-500/10 text-sky-700 dark:text-sky-400" : isIncome ? "bg-income/10 text-income" : "bg-expense/10 text-expense",
+                  isTransferKind(tx.type) ? "bg-info/10 text-info" : isIncome ? "bg-income/10 text-income" : "bg-expense/10 text-expense",
                 )}>
                   {isTransferKind(tx.type)
                     ? "⇄"
@@ -385,7 +386,7 @@ export function BudgetDetailMockup({ budget, activeTab, onTab }: { budget: Budge
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="break-words text-[20px] font-bold tracking-[-.3px] text-foreground">{budget.name}</h1>
                 <span
-                  className="rounded-full border px-2.5 py-1 text-[11px] font-bold"
+                  className="ui-type-chip rounded-full border px-2.5 py-1 text-[11px] font-bold"
                   style={{ background: cfg.iconBg, color: cfg.iconFg, borderColor: `${cfg.stripe}33` }}
                 >
                   {tRoot(cfg.labelKey)}
@@ -427,7 +428,7 @@ export function BudgetDetailMockup({ budget, activeTab, onTab }: { budget: Budge
               {spendPct != null ? (
                 <span className={cn(
                   "text-[13px] font-bold tabular-nums",
-                  spendPct >= 80 ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground",
+                  spendPct >= 80 ? "text-warn" : "text-muted-foreground",
                 )}>
                   {tDetail("usedPct", { pct: Math.round(spendPct) })}
                 </span>
@@ -481,7 +482,11 @@ export function BudgetDetailMockup({ budget, activeTab, onTab }: { budget: Budge
       <div className="mt-4">
         {activeTab === "overview" ? (
           planningEnabled ? (
-            <PeriodOverview budgetId={budget.id} currency={budget.currency} onEditPlan={() => onTab("plan")} />
+            isFeatureEnabled("uiRefresh") ? (
+              <PeriodLedger budgetId={budget.id} currency={budget.currency} onEditPlan={() => onTab("plan")} />
+            ) : (
+              <PeriodOverview budgetId={budget.id} currency={budget.currency} onEditPlan={() => onTab("plan")} />
+            )
           ) : (
             <BudgetOverviewMock budgetId={budget.id} currency={budget.currency} onViewAll={() => onTab("transactions")} />
           )
@@ -489,7 +494,7 @@ export function BudgetDetailMockup({ budget, activeTab, onTab }: { budget: Budge
         {activeTab === "plan" && planningEnabled ? (
           <PlanTab budgetId={budget.id} currency={budget.currency} myRole={budget.myRole} />
         ) : null}
-        {activeTab === "transactions" ? <TransactionsTab budgetId={budget.id} currency={budget.currency} /> : null}
+        {activeTab === "transactions" ? <TransactionsTab budgetId={budget.id} currency={budget.currency} myRole={budget.myRole} /> : null}
         {activeTab === "categories" ? <CategoriesTab budgetId={budget.id} currency={budget.currency} myRole={budget.myRole} /> : null}
 {activeTab === "members" ? <MembersTab budgetId={budget.id} orgId={budget.orgId} myRole={budget.myRole} /> : null}
         {activeTab === "settings" ? <SettingsTab budget={budget} myRole={budget.myRole} /> : null}

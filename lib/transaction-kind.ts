@@ -15,13 +15,34 @@ export function amountSign(k: TransactionKind): "+" | "−" {
 
 /** Transfers use a neutral colour: they move money, they are not earnings or spending. */
 export function amountToneClass(k: TransactionKind): string {
-  if (isTransferKind(k)) return "text-sky-700 dark:text-sky-400";
-  return k === "income" ? "text-emerald-700 dark:text-emerald-400" : "text-red-500";
+  if (isTransferKind(k)) return "text-info";
+  return k === "income" ? "text-good" : "text-bad";
 }
 
 export function iconToneClass(k: TransactionKind): string {
-  if (isTransferKind(k)) return "bg-sky-500/10 text-sky-700 dark:text-sky-400";
+  if (isTransferKind(k)) return "bg-info/10 text-info";
   return k === "income"
-    ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-    : "bg-red-500/10 text-red-500";
+    ? "bg-good/10 text-good"
+    : "bg-bad/10 text-bad";
+}
+
+/**
+ * Splits a date-sorted list into runs of the same day, each with its net amount
+ * (inflows minus outflows). Order is kept, so a list sorted newest first stays that way.
+ */
+export function groupByDay<T extends { date: string; type: TransactionKind; amount: number }>(
+  rows: T[],
+): { date: string; rows: T[]; net: number }[] {
+  const out: { date: string; rows: T[]; net: number }[] = [];
+  for (const r of rows) {
+    const day = r.date.slice(0, 10);
+    let g = out.at(-1);
+    if (!g || g.date !== day) {
+      g = { date: day, rows: [], net: 0 };
+      out.push(g);
+    }
+    g.rows.push(r);
+    g.net += isInflow(r.type) ? r.amount : -r.amount;
+  }
+  return out;
 }

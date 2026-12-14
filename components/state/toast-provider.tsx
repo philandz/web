@@ -23,7 +23,7 @@ type ToastContextValue = {
 const ToastContext = createContext<ToastContextValue | null>(null);
 
 const toneStyles: Record<ToastTone, string> = {
-  success: "border-emerald-500/45 bg-emerald-500/10 text-emerald-300",
+  success: "border-good/45 bg-good/10 text-good",
   error: "border-destructive/55 bg-destructive/10 text-destructive",
   info: "border-border bg-card text-foreground"
 };

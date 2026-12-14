@@ -13,6 +13,8 @@ import { routes } from "@/constants/routes";
 import { isFeatureEnabled } from "@/lib/features";
 import { formatCurrency, formatShortDate } from "@/lib/format";
 import { planKeys } from "@/lib/query-keys";
+import { periodPacePct } from "@/lib/budget/progress";
+import { addDays, todayYmd } from "@/lib/date/calendar";
 import { sumFundValue, sumPeriodSummaries } from "@/lib/budget/org-totals";
 import { useDebtSummaries } from "@/modules/debt/hooks";
 import { useFundSummaries } from "@/modules/portfolio/hooks";
@@ -26,6 +28,9 @@ export function OrgOverview({ budgets }: { budgets: Budget[] }) {
   const t = useTranslations("dashboard.orgOverview");
   const locale = useLocale();
   const planning = isFeatureEnabled("periodPlanning");
+  // ADR-0006: the pace mark and the safe-per-day line of the canvas "Tài chính" period card.
+  const refreshed = isFeatureEnabled("uiRefresh");
+  const today = todayYmd();
   const savingFund = isFeatureEnabled("savingFund");
   const sharingV2 = isFeatureEnabled("sharingV2");
 
@@ -92,6 +97,7 @@ export function OrgOverview({ budgets }: { budgets: Budget[] }) {
                 />
               </div>
             ) : null}
+            {refreshed ? <p className="text-xs text-muted-foreground">{t("paceHint")}</p> : null}
             <ul className="space-y-2">
               {items.map(({ budget, summary }) => (
                 <li key={budget.id}>
@@ -108,7 +114,13 @@ export function OrgOverview({ budgets }: { budgets: Budget[] }) {
                       spent={summary?.totalSpent ?? 0}
                       planned={summary?.totalAvailable ?? 0}
                       label={budget.name}
+                      pace={refreshed && summary ? periodPacePct(summary.periodFrom, addDays(summary.periodTo, -1), today) : undefined}
                     />
+                    {refreshed && summary && summary.daysLeft > 0 ? (
+                      <p className="mt-1.5 text-xs text-muted-foreground">
+                        {t("safeDaily", { amount: money(summary.safeDailySpend, budget.currency), days: summary.daysLeft })}
+                      </p>
+                    ) : null}
                   </Link>
                 </li>
               ))}
@@ -123,7 +135,7 @@ export function OrgOverview({ budgets }: { budgets: Budget[] }) {
             label={t("fund")}
             value={
               <span className="inline-flex items-center gap-2">
-                <PiggyBank className="h-5 w-5 text-emerald-500" aria-hidden />
+                <PiggyBank className="h-5 w-5 text-good" aria-hidden />
                 {money(fund.value, fund.currency)}
               </span>
             }
@@ -134,7 +146,7 @@ export function OrgOverview({ budgets }: { budgets: Budget[] }) {
             label={t("debt")}
             value={
               <span className="inline-flex items-center gap-2" data-testid="org-debt-total">
-                <CreditCard className="h-5 w-5 text-red-500" aria-hidden />
+                <CreditCard className="h-5 w-5 text-bad" aria-hidden />
                 {debtSummaries.some((q) => q.isLoading) ? "…" : money(debtTotal, debtCurrency)}
               </span>
             }
@@ -150,7 +162,7 @@ export function OrgOverview({ budgets }: { budgets: Budget[] }) {
             label={t("sharing")}
             value={
               <span className="inline-flex items-center gap-2">
-                <Share2 className="h-5 w-5 text-amber-500" aria-hidden />
+                <Share2 className="h-5 w-5 text-warn" aria-hidden />
                 {t("sharingCount", { count: sharing.length })}
               </span>
             }

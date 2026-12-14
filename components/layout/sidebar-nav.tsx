@@ -6,22 +6,34 @@ import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import {
   BarChart3,
-  Building2,
   ChevronDown,
+  Home,
   LayoutDashboard,
-  Settings as SettingsIcon,
-  Users,
+  PieChart,
   Wallet,
   ArrowLeftRight,
   Bell,
-  Megaphone,
+  CalendarDays,
+  CalendarHeart,
+  ClipboardCheck,
+  ListTodo,
+  Wrench,
+  Repeat,
+  NotebookPen,
+  Package,
+  Repeat2,
+  Timer,
 } from "lucide-react";
+import { PaletteTrigger } from "@/components/layout/user-command-palette";
+import { MODULE_META } from "@/lib/modules";
+import { MODULE_ORDER, SHIPPED_MODULES, useVisibleModules } from "@/modules/workspace/hooks";
 import { useUnreadCountQuery } from "@/modules/notification/hooks";
 
 import { UserMenuContent } from "@/components/layout/user-menu-content";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routes } from "@/constants/routes";
+import { matchAdminNav, visibleAdminNav } from "@/lib/admin/nav";
 import type { AppOrgRole, AppUserType } from "@/lib/identity-normalize";
 import type { IdentityOrganization } from "@/types/identity";
 import { cn } from "@/lib/utils";
@@ -36,8 +48,8 @@ interface SidebarNavProps {
   onSelectOrganization: (orgId: string) => void;
   onNavigateDashboard: () => void;
   onNavigateOrganizations: () => void;
-  onNavigateAdminUsers?: () => void;
-  onNavigateAdminOrgs?: () => void;
+  /** Called after an admin item or a plain link item is chosen (phones close the drawer). */
+  onNavigateAdmin?: () => void;
   onNavigateBudgets?: () => void;
   onNavigateTransactions?: () => void;
   onSignOut: () => void;
@@ -59,11 +71,13 @@ function NavItem({
   /** Unread count shown as a pill; 0 or undefined hides it. */
   badge?: number;
 }) {
+  const soonLabel = useTranslations("dashboard.shell")("soon");
   return (
     <button
       onClick={onClick}
+      data-active={active ? "true" : undefined}
       className={cn(
-        "group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150",
+        "ui-nav-item group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150",
         active
           ? "bg-primary/10 text-primary"
           : "text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -78,7 +92,7 @@ function NavItem({
       <span className="flex-1 text-left">{label}</span>
       {soon ? (
         <span className="rounded-md bg-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-          Soon
+          {soonLabel}
         </span>
       ) : null}
       {badge ? (
@@ -95,6 +109,15 @@ function NavItem({
   );
 }
 
+function NavGroup({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="pt-3">
+      <p className="ui-nav-label px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{label}</p>
+      <div className="space-y-0.5">{children}</div>
+    </div>
+  );
+}
+
 export function SidebarNav({
   userType,
   profileName,
@@ -105,13 +128,13 @@ export function SidebarNav({
   onSelectOrganization,
   onNavigateDashboard,
   onNavigateOrganizations,
-  onNavigateAdminUsers,
-  onNavigateAdminOrgs,
+  onNavigateAdmin,
   onNavigateBudgets,
   onNavigateTransactions,
   onSignOut,
 }: SidebarNavProps) {
   const tShell = useTranslations("dashboard.shell");
+  const tAdminNav = useTranslations("admin.nav");
   const tCommon = useTranslations("common");
   const router = useRouter();
   const pathname = usePathname();
@@ -130,14 +153,19 @@ export function SidebarNav({
   }, []);
 
   const isRoot = pathname === "/" || pathname === "" || pathname === "/admin";
+  const isFinance = pathname === routes.finance;
+  const tModules = useTranslations("dashboard.settings.modules");
+  const visibleModules = useVisibleModules();
+  const upcomingModules = MODULE_ORDER.filter((m) => visibleModules.has(m) && !SHIPPED_MODULES.includes(m));
+  const go = (href: string) => {
+    router.push(href);
+    onNavigateAdmin?.();
+  };
   const isOrgs = pathname === "/organization" || pathname.startsWith("/organization/") || pathname.includes("select-organization");
-  const isAdminUsers = pathname.includes("admin/users");
-  const isAdminOrgs = pathname.includes("admin/organizations");
-  const isAdminSettings = pathname.includes("/admin/settings");
-  const isAdminBudgets = pathname.includes("/admin/budgets");
-  const isAdminNotifications = pathname.includes("/admin/notifications");
+  const activeAdmin = matchAdminNav(pathname);
   const isBudgets = pathname === "/budgets" || pathname.startsWith("/budgets/");
   const isTransactions = pathname === "/transactions";
+  const isRecurring = pathname === routes.financeRecurring;
   const isNotifications = pathname === "/notifications";
   const notificationsOn = userType !== "super_admin" && isFeatureEnabled("notifications");
   const unread = useUnreadCountQuery(notificationsOn);
@@ -145,7 +173,7 @@ export function SidebarNav({
   const selectedOrg = organizations.find((o) => o.id === selectedOrgId) ?? organizations[0] ?? null;
 
   return (
-    <aside className="surface-panel flex h-full flex-col rounded-2xl p-3 shadow-soft">
+    <aside className="ui-sidebar surface-panel flex h-full flex-col rounded-2xl p-3 shadow-soft">
 
       {/* Brand header */}
       <div className="mb-5 flex items-center gap-2.5 px-2 pt-1">
@@ -154,88 +182,197 @@ export function SidebarNav({
       </div>
 
       {/* Primary nav */}
-      <nav className="space-y-0.5 px-1">
-        <NavItem
-          icon={LayoutDashboard}
-          label={tShell("dashboard")}
-          active={isRoot}
-          onClick={onNavigateDashboard}
-        />
+      {/* The list scrolls inside the panel so the profile menu (sign out, switch workspace) stays
+          reachable on short screens with every module on. */}
+      <nav className="min-h-0 flex-1 space-y-0.5 overflow-y-auto overscroll-contain px-1" aria-label={tCommon("app.name")}>
         {userType === "super_admin" ? (
-          <>
-            <NavItem
-              icon={Users}
-              label={tShell("adminUsers")}
-              active={isAdminUsers}
-              onClick={() => onNavigateAdminUsers ? onNavigateAdminUsers() : router.push(routes.adminUsers)}
-            />
-            <NavItem
-              icon={Building2}
-              label={tShell("adminOrgs")}
-              active={isAdminOrgs}
-              onClick={() => onNavigateAdminOrgs ? onNavigateAdminOrgs() : router.push(routes.adminOrgs)}
-            />
-            <NavItem
-              icon={Wallet}
-              label={tShell("adminBudgets")}
-              active={isAdminBudgets}
-              onClick={() => router.push(routes.adminBudgets)}
-            />
-            {isFeatureEnabled("notifications") ? (
-              <NavItem
-                icon={Megaphone}
-                label={tShell("adminNotifications")}
-                active={isAdminNotifications}
-                onClick={() => router.push(routes.adminNotifications)}
-              />
-            ) : null}
-            <NavItem
-              icon={SettingsIcon}
-              label={tShell("settings")}
-              active={isAdminSettings}
-              onClick={() => router.push(routes.adminSettings)}
-            />
-          </>
+          visibleAdminNav(isFeatureEnabled).map((group) => (
+            <div key={group.key} className={cn(group.key !== "overview" && "pt-3")}>
+              {group.key !== "overview" ? (
+                <p className="ui-nav-label px-3 pb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                  {tAdminNav(`groups.${group.key}`)}
+                </p>
+              ) : null}
+              <div className="space-y-0.5">
+                {group.items.map((item) => (
+                  <NavItem
+                    key={item.key}
+                    icon={item.icon}
+                    label={tAdminNav(`items.${item.key}`)}
+                    active={activeAdmin === item.key}
+                    onClick={() => {
+                      router.push(item.href);
+                      onNavigateAdmin?.();
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          ))
         ) : (
-          <NavItem
-            icon={BarChart3}
-            label={tShell("organizationCenter")}
-            active={isOrgs}
-            onClick={onNavigateOrganizations}
-          />
-        )}
-        {userType !== "super_admin" ? (
           <>
-            <NavItem
-              icon={Wallet}
-              label={tShell("budgets")}
-              active={isBudgets}
-              onClick={() => onNavigateBudgets ? onNavigateBudgets() : router.push(routes.budgets)}
-            />
-            <NavItem
-              icon={ArrowLeftRight}
-              label={tShell("transactions")}
-              active={isTransactions}
-              onClick={() => onNavigateTransactions ? onNavigateTransactions() : router.push(routes.transactions)}
-            />
+            {/* Org switcher (ADR-0005): everything below belongs to the selected org. */}
+            {organizations.length > 1 ? (
+              <label className="mb-2 block px-1">
+                <span className="sr-only">{tShell("workspace")}</span>
+                <select
+                  value={selectedOrgId ?? ""}
+                  onChange={(e) => onSelectOrganization(e.target.value)}
+                  className="h-9 w-full truncate rounded-xl border border-border bg-card px-2.5 text-sm font-medium text-foreground"
+                >
+                  {organizations.map((o) => (
+                    <option key={o.id} value={o.id}>{o.name}</option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
+            <PaletteTrigger />
+            <NavItem icon={Home} label={tShell("home")} active={isRoot} onClick={onNavigateDashboard} />
             {notificationsOn ? (
               <NavItem
                 icon={Bell}
                 label={tShell("notifications")}
                 active={isNotifications}
                 badge={unread.data?.total}
-                onClick={() => router.push(routes.notifications)}
+                onClick={() => go(routes.notifications)}
               />
             ) : null}
+
+            <NavGroup label={tModules("names.finance")}>
+              <NavItem icon={PieChart} label={tShell("financeOverview")} active={isFinance} onClick={() => go(routes.finance)} />
+              <NavItem
+                icon={Wallet}
+                label={tShell("budgets")}
+                active={isBudgets}
+                onClick={() => onNavigateBudgets ? onNavigateBudgets() : router.push(routes.budgets)}
+              />
+              <NavItem
+                icon={ArrowLeftRight}
+                label={tShell("transactions")}
+                active={isTransactions}
+                onClick={() => onNavigateTransactions ? onNavigateTransactions() : router.push(routes.transactions)}
+              />
+              <NavItem icon={Repeat} label={tShell("recurring")} active={isRecurring} onClick={() => go(routes.financeRecurring)} />
+            </NavGroup>
+
+            {visibleModules.has("planner") ? (
+              <NavGroup label={tModules("names.planner")}>
+                <NavItem
+                  icon={CalendarDays}
+                  label={tShell("calendar")}
+                  active={pathname === routes.calendar}
+                  onClick={() => go(routes.calendar)}
+                />
+                <NavItem
+                  icon={ListTodo}
+                  label={tShell("tasks")}
+                  active={pathname === routes.tasks}
+                  onClick={() => go(routes.tasks)}
+                />
+                <NavItem
+                  icon={CalendarHeart}
+                  label={tShell("dates")}
+                  active={pathname === routes.dates}
+                  onClick={() => go(routes.dates)}
+                />
+                <NavItem
+                  icon={Package}
+                  label={tShell("inventory")}
+                  active={pathname === routes.inventory}
+                  onClick={() => go(routes.inventory)}
+                />
+              </NavGroup>
+            ) : null}
+
+            {visibleModules.has("focus") ? (
+              <NavGroup label={tModules("names.focus")}>
+                <NavItem
+                  icon={Timer}
+                  label={tShell("pomodoro")}
+                  active={pathname === routes.pomodoro}
+                  onClick={() => go(routes.pomodoro)}
+                />
+                <NavItem
+                  icon={Repeat2}
+                  label={tShell("habits")}
+                  active={pathname === routes.habits}
+                  onClick={() => go(routes.habits)}
+                />
+              </NavGroup>
+            ) : null}
+
+            {visibleModules.has("notes") ? (
+              <NavGroup label={tModules("names.notes")}>
+                <NavItem
+                  icon={NotebookPen}
+                  label={tShell("notes")}
+                  active={pathname === routes.notes}
+                  onClick={() => go(routes.notes)}
+                />
+              </NavGroup>
+            ) : null}
+
+            {visibleModules.has("review") || visibleModules.has("tools") ? (
+              <NavGroup label={tShell("more")}>
+                {visibleModules.has("review") ? (
+                  <NavItem
+                    icon={ClipboardCheck}
+                    label={tShell("review")}
+                    active={pathname === routes.review}
+                    onClick={() => go(routes.review)}
+                  />
+                ) : null}
+                {visibleModules.has("tools") ? (
+                  <NavItem
+                    icon={Wrench}
+                    label={tShell("tools")}
+                    active={pathname.startsWith(routes.tools)}
+                    onClick={() => go(routes.tools)}
+                  />
+                ) : null}
+              </NavGroup>
+            ) : null}
+
+            {upcomingModules.length > 0 ? (
+              <NavGroup label={tShell("modulesGroup")}>
+                {upcomingModules.map((m) => (
+                  <NavItem
+                    key={m}
+                    icon={MODULE_META[m].icon}
+                    label={tModules(`names.${m}`)}
+                    soon
+                    onClick={() => go(routes.settingsModules)}
+                  />
+                ))}
+              </NavGroup>
+            ) : null}
+
+            <NavGroup label={tShell("workspace")}>
+              <NavItem
+                icon={BarChart3}
+                label={tShell("organizationCenter")}
+                active={isOrgs}
+                onClick={onNavigateOrganizations}
+              />
+              <NavItem
+                icon={LayoutDashboard}
+                label={tModules("title")}
+                active={pathname === routes.settingsModules}
+                onClick={() => go(routes.settingsModules)}
+              />
+            </NavGroup>
           </>
-        ) : null}
+        )}
       </nav>
 
       {/* User menu — bottom */}
-      <div ref={profileRef} className="relative mt-auto px-1 pt-4">
+      <div ref={profileRef} className="relative mt-auto shrink-0 px-1 pt-4">
         <div className="border-t border-border/50 pt-4">
           <button
             onClick={() => setProfileOpen((p) => !p)}
+            data-testid="profile-menu"
+            aria-haspopup="menu"
+            aria-expanded={profileOpen}
             className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition hover:bg-muted"
           >
             <UserAvatar name={profileName} src={profileAvatar} size={32} fallbackClassName="text-[11px]" />

@@ -110,7 +110,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }
 
   const pageTitle = (() => {
-    if (pathname === routes.root) return tShell("dashboard");
+    if (pathname === routes.root) return tShell("home");
+    if (pathname === routes.finance) return tShell("financeOverview");
+    if (pathname.startsWith(routes.financeRecurring)) return tShell("recurring");
+    if (pathname.startsWith(routes.dates)) return tShell("dates");
+    if (pathname.startsWith(routes.tasks)) return tShell("tasks");
+    if (pathname.startsWith(routes.calendar)) return tShell("calendar");
+    if (pathname.startsWith(routes.review)) return tShell("review");
+    if (pathname.startsWith(routes.pomodoro)) return tShell("pomodoro");
+    if (pathname.startsWith(routes.habits)) return tShell("habits");
+    if (pathname.startsWith(routes.notes)) return tShell("notes");
+    if (pathname.startsWith(routes.inventory)) return tShell("inventory");
+    if (pathname.startsWith(routes.tools)) return tShell("tools");
     if (pathname.startsWith(routes.budgets)) return tShell("budgets");
     if (pathname.startsWith(routes.transactions)) return tShell("transactions");
     if (pathname.startsWith(routes.organization)) return tShell("organizationCenter");
@@ -119,7 +130,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     return undefined;
   })();
 
-  const wide = pathname.startsWith(routes.budgets);
+  const wide = pathname.startsWith(routes.budgets) || pathname.startsWith(routes.notes);
 
   return (
     <AppShell

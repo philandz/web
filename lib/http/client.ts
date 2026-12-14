@@ -1,5 +1,6 @@
 import { createApiError, createNetworkError, isForbiddenError, isUnauthorizedError, type ApiError } from "@/lib/http/errors";
 import type { RequestMetadata } from "@/lib/http/types";
+import { getStepUpToken, STEP_UP_HEADER } from "@/lib/admin/step-up";
 import { reportObservabilityEvent } from "@/lib/observability/client";
 import {
   clearSharingSession,
@@ -113,6 +114,12 @@ class ApiClient {
         if (token && !headers.has("Authorization")) {
           headers.set("Authorization", `Bearer ${token}`);
         }
+      }
+
+      // A super admin who re-entered their password moments ago (admin step-up).
+      const stepUp = getStepUpToken();
+      if (stepUp) {
+        headers.set(STEP_UP_HEADER, stepUp);
       }
 
       headers.set("X-Request-Id", context.metadata.requestId);

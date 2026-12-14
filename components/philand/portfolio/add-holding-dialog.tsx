@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 import { AmountInput } from "@/components/ui/amount-input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -149,12 +150,12 @@ export function AddHoldingDialog({ open, fundBudgetId, currency, onClose }: AddH
           <div className={kind === "fixed-deposit" ? "grid grid-cols-2 gap-3" : ""}>
             <div className="space-y-1.5">
               <Label htmlFor="holding-date">{t("date")}</Label>
-              <Input id="holding-date" type="date" required value={date} onChange={(e) => setDate(e.target.value)} />
+              <DatePicker id="holding-date" value={date} onChange={setDate} required />
             </div>
             {kind === "fixed-deposit" ? (
               <div className="space-y-1.5">
                 <Label htmlFor="holding-maturity">{t("maturity")}</Label>
-                <Input id="holding-maturity" type="date" required value={maturity} onChange={(e) => setMaturity(e.target.value)} />
+                <DatePicker id="holding-maturity" value={maturity} onChange={setMaturity} required />
               </div>
             ) : null}
           </div>

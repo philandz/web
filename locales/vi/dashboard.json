@@ -33,7 +33,21 @@
     "openSidebar": "Mở thanh bên",
     "closeSidebar": "Đóng thanh bên",
     "budgets": "Ngân sách",
-    "notifications": "Thông báo"
+    "notifications": "Thông báo",
+    "recurring": "Khoản định kỳ",
+    "financeOverview": "Tổng quan tài chính",
+    "modulesGroup": "Tiện ích",
+    "soon": "Sắp có",
+    "more": "Thêm",
+    "dates": "Ngày quan trọng",
+    "tasks": "Công việc",
+    "calendar": "Lịch",
+    "review": "Tổng kết",
+    "tools": "Công cụ",
+    "pomodoro": "Pomodoro",
+    "habits": "Thói quen",
+    "notes": "Ghi chú",
+    "inventory": "Đồ dùng"
   },
   "dashboard": {
     "title": "Bảng điều khiển",
@@ -58,7 +72,8 @@
     "byCategory": "Theo danh mục",
     "emptyTitle": "Chào mừng bạn đến với Philand",
     "emptyBody": "Tạo ngân sách đầu tiên để bắt đầu theo dõi thu chi. Bạn có thể dùng mẫu có sẵn danh mục.",
-    "emptyAction": "Tạo ngân sách đầu tiên"
+    "emptyAction": "Tạo ngân sách đầu tiên",
+    "monthView": "Theo tháng"
   },
   "selectOrganization": {
     "context": "Ngữ cảnh người dùng thường",
@@ -126,22 +141,142 @@
       "success": "Đã cập nhật mật khẩu. Vui lòng đăng nhập lại.",
       "doneTitle": "Đã đổi mật khẩu",
       "doneDescription": "Bạn đã được đăng xuất khỏi mọi thiết bị. Đăng nhập lại bằng mật khẩu mới."
-    }
+    },
+    "timezoneUseDevice": "Dùng múi giờ của thiết bị ({zone})"
   },
   "settings": {
     "title": "Cài đặt",
     "subtitle": "Tùy chỉnh trải nghiệm không gian làm việc của bạn.",
     "appearanceTitle": "Giao diện",
-    "appearanceDescription": "Tùy chọn toàn cục được quản lý trong menu người dùng.",
+    "appearanceDescription": "Chủ đề, chế độ sáng/tối và cỡ chữ — lưu theo tài khoản của bạn.",
     "themeLabel": "Giao diện",
     "languageLabel": "Ngôn ngữ",
-    "quickHint": "Mở menu hồ sơ (góc dưới bên trái) để đổi ngôn ngữ và giao diện.",
     "preferencesTitle": "Tùy chọn",
     "preferencesDescription": "Các cấu hình khác sẽ được bổ sung trong các phiên bản tiếp theo.",
     "notificationsOpen": "Mở",
     "notificationsLink": "Cài đặt thông báo",
     "tenantContextTitle": "Ngữ cảnh tổ chức",
-    "switchOrganization": "Chuyển tổ chức"
+    "switchOrganization": "Chuyển tổ chức",
+    "appearance": {
+      "theme": "Chủ đề",
+      "themes": {
+        "light": "Mặc định",
+        "dark": "Mặc định tối",
+        "neon-lime": "Neon Lime",
+        "cotton-candy": "Kẹo bông",
+        "ocean": "Đại dương",
+        "sunset": "Hoàng hôn"
+      },
+      "modeAny": "Sáng hoặc tối",
+      "modeDark": "Nền tối",
+      "modeLight": "Nền sáng",
+      "colorMode": "Chế độ sáng/tối",
+      "colorModeFixed": "Chủ đề này có nền cố định. Chọn “Mặc định” để tự chọn sáng/tối.",
+      "modes": {
+        "system": "Theo hệ thống",
+        "light": "Sáng",
+        "dark": "Tối"
+      },
+      "fontScale": "Cỡ chữ",
+      "fontScales": {
+        "sm": "Nhỏ",
+        "md": "Vừa",
+        "lg": "Lớn"
+      },
+      "moduleColors": "Màu riêng cho từng tiện ích",
+      "moduleColorsHint": "Tắt để mọi tiện ích dùng chung màu nhấn của chủ đề.",
+      "saveError": "Không lưu được tuỳ chọn giao diện.",
+      "skins": {
+        "almanac": {
+          "name": "Sổ lịch",
+          "desc": "Mặc định. Nền xanh xám như giấy in, tờ sổ sáng, một màu son."
+        },
+        "private-bank": {
+          "name": "Ngân hàng tư nhân",
+          "desc": "Xanh rêu, kem ấm, nhấn đồng. Số lớn chữ có chân, sang và kín đáo."
+        },
+        "ledger-blue": {
+          "name": "Mực xanh",
+          "desc": "Sổ kế toán giấy ô lưới, chữ xanh than, nhấn cobalt. Rõ nhất cho bảng dày."
+        },
+        "celadon": {
+          "name": "Gốm men",
+          "desc": "Xám đá, xanh ngọc men gốm, nhấn đất nung. Chuyên nghiệp nhưng ấm."
+        },
+        "deep-night": {
+          "name": "Đêm sâu",
+          "desc": "Chỉ có bản tối. Xanh đen, chữ ngà, nhấn hổ phách, dịu mắt hơn đen tuyền."
+        },
+        "candy": {
+          "name": "Kẹo dẻo",
+          "desc": "Pastel đào, bạc hà, oải hương. Bo tròn, có linh vật Bông ở trang trống."
+        },
+        "neon": {
+          "name": "Phố đêm",
+          "desc": "Phố isometric về đêm, hồng và cyan, viền sáng nhưng không phát quang."
+        },
+        "notebook": {
+          "name": "Sổ tay học trò",
+          "desc": "Giấy kẻ dòng, mực bút bi, sticker và băng dính. Bản tối là bảng đen phấn trắng."
+        },
+        "tropical": {
+          "name": "Nhiệt đới",
+          "desc": "Lá chuối, xoài, cam. Tươi và vui, hợp quỹ du lịch và mùa hè."
+        },
+        "paper": {
+          "name": "Giấy trắng",
+          "desc": "Đen, trắng và một màu nhấn người dùng tự chọn. Không viền, không bóng, chữ to hơn."
+        },
+        "zen": {
+          "name": "Zen",
+          "desc": "Be, rêu nhạt, nhiều khoảng trống, nét mực thuỷ mặc. Hợp Pomodoro và thói quen."
+        },
+        "tet": {
+          "name": "Tết",
+          "desc": "Đỏ son, vàng kim, mai đào, mây cát tường. Gợi ý bật quanh tháng Chạp."
+        },
+        "high-contrast": {
+          "name": "Tương phản cao",
+          "desc": "Chữ lớn hơn, tương phản 7:1, viền 2px, vòng focus vàng. Không dùng màu làm tín hiệu duy nhất."
+        }
+      },
+      "skinGroups": {
+        "professional": "Chuyên nghiệp",
+        "playful": "Trẻ trung",
+        "minimal": "Tối giản",
+        "seasonal": "Theo mùa",
+        "access": "Hỗ trợ"
+      },
+      "colorModeDarkOnly": "Đêm sâu chỉ có nền tối.",
+      "skinsHint": "Mỗi chủ đề đổi màu, phông chữ, độ bo góc; vài chủ đề có thêm hình minh hoạ.",
+      "hasArt": "Có minh hoạ"
+    },
+    "modules": {
+      "title": "Tiện ích",
+      "subtitle": "Bật tiện ích cho cả không gian và chọn tiện ích hiện trong menu của bạn.",
+      "loading": "Đang tải…",
+      "comingSoon": "Sắp ra mắt",
+      "orgToggle": "Bật cho không gian",
+      "showInMenu": "Hiện trong menu",
+      "adminOnly": "Chỉ chủ sở hữu hoặc quản trị viên mới bật/tắt được tiện ích cho không gian.",
+      "saveError": "Không lưu được thay đổi.",
+      "names": {
+        "finance": "Tài chính",
+        "planner": "Lịch & công việc",
+        "focus": "Tập trung & thói quen",
+        "notes": "Ghi chú",
+        "tools": "Công cụ",
+        "review": "Tổng kết"
+      },
+      "descriptions": {
+        "finance": "Ngân sách, giao dịch, nợ và đầu tư. Luôn bật.",
+        "planner": "Ngày quan trọng (âm/dương), công việc, lịch.",
+        "focus": "Pomodoro và theo dõi thói quen.",
+        "notes": "Ghi chú và đồ dùng trong nhà.",
+        "tools": "Công cụ tính toán nhỏ.",
+        "review": "Tổng kết tuần/tháng."
+      }
+    }
   },
   "organization": {
     "title": "Tổ chức",
@@ -228,7 +363,24 @@
     "transferSave": "Chuyển",
     "transferSaving": "Đang chuyển...",
     "transferSuccess": "Đã chuyển quyền sở hữu.",
-    "transferError": "Chuyển quyền sở hữu thất bại."
+    "transferError": "Chuyển quyền sở hữu thất bại.",
+    "orphans": {
+      "title": "{count, plural, other {# mục vô chủ}}",
+      "subtitle": "Của thành viên đã rời không gian. Giao cho người khác trong {days} ngày, quá hạn sẽ tự xoá.",
+      "kind": {
+        "task": "Việc",
+        "date": "Ngày quan trọng",
+        "item": "Đồ đạc"
+      },
+      "daysLeft": "{count, plural, =0 {xoá hôm nay} other {còn # ngày}}",
+      "assignTo": "Giao cho",
+      "assign": "Giao",
+      "assigned": "Đã giao",
+      "assignError": "Không giao được",
+      "leaveTitle": "Bạn đang phụ trách một số thứ trong không gian này",
+      "leaveBody": "{tasks} việc đang mở, {dates} ngày quan trọng và {items} đồ đạc. Sau khi rời, chúng thuộc về không gian nhưng không còn người phụ trách; chủ sở hữu có {days} ngày để giao cho người khác, quá hạn sẽ tự xoá.",
+      "removeNote": "Việc, ngày quan trọng và đồ đạc người này phụ trách sẽ thành vô chủ; bạn giao lại được trong phần Mục vô chủ."
+    }
   },
   "states": {
     "loading": "Đang tải bảng điều khiển...",
@@ -243,7 +395,9 @@
     "sharing": "Chia tiền nhóm",
     "sharingCount": "{count} quỹ đang hoạt động",
     "debt": "Dư nợ",
-    "debtNext": "Kỳ tới {date} · {amount}"
+    "debtNext": "Kỳ tới {date} · {amount}",
+    "safeDaily": "Có thể chi {amount} mỗi ngày trong {days} ngày còn lại",
+    "paceHint": "Vạch nhấn là nhịp kỳ: phần đã chi nằm trước vạch là đúng nhịp."
   },
   "invitations": {
     "title": "{inviter} mời bạn tham gia {org}",
@@ -260,5 +414,73 @@
     "accepted": "Đã tham gia tổ chức",
     "declined": "Đã từ chối lời mời",
     "error": "Không xử lý được lời mời. Lời mời có thể đã hết hạn."
+  },
+  "home": {
+    "subtitle": "Hôm nay của bạn trong không gian đang chọn.",
+    "greeting": {
+      "morning": "Chào buổi sáng, {name}",
+      "afternoon": "Chào buổi chiều, {name}",
+      "evening": "Chào buổi tối, {name}"
+    },
+    "orgLine": "Không gian: {org}",
+    "quickAddTransaction": "Thêm giao dịch",
+    "openFinance": "Tổng quan tài chính",
+    "upcomingTitle": "14 ngày tới",
+    "seeAll": "Xem tất cả",
+    "loading": "Đang tải…",
+    "upcomingEmpty": "Không có khoản định kỳ, kỳ trả nợ hay ngày quan trọng nào trong 14 ngày tới.",
+    "untitled": "(Không tên)",
+    "today": "Hôm nay",
+    "tomorrow": "Ngày mai",
+    "inDays": "Còn {days} ngày",
+    "overdue": "Quá hạn {days} ngày",
+    "financeEmptyTitle": "Chưa có ngân sách",
+    "financeEmptyBody": "Tạo ngân sách đầu tiên để theo dõi thu chi của không gian này.",
+    "financeEmptyAction": "Tạo ngân sách",
+    "comingSoonTitle": "Tiện ích sắp ra mắt",
+    "years": "Tròn {years} năm",
+    "todayTasks": "Việc hôm nay",
+    "todayTasksEmpty": "Không có việc nào đến hạn hôm nay.",
+    "allTasks": "Tất cả việc",
+    "day": {
+      "label": "Tờ lịch hôm nay",
+      "lunar": "Âm lịch",
+      "lunarDate": "{day} tháng {month}",
+      "leap": "nhuận",
+      "lunarYear": "năm {name}",
+      "newMoon": "Mùng 1 tháng {month} rơi vào <b>{date}</b>."
+    },
+    "lunarShort": "{date} âm"
+  },
+  "review": {
+    "title": "Tổng kết",
+    "subtitle": "Nhìn lại tuần hoặc tháng: tiền, việc đã xong, ngày sắp tới.",
+    "week": "Tuần",
+    "month": "Tháng",
+    "previous": "Kỳ trước",
+    "next": "Kỳ sau",
+    "money": "Tiền",
+    "noBudgets": "Không gian này chưa có sổ thu chi.",
+    "loading": "Đang tải…",
+    "expense": "Chi",
+    "income": "Thu",
+    "net": "Chênh lệch",
+    "vsPrevious": "{pct} so với kỳ trước",
+    "entries": "{count} giao dịch",
+    "topExpenses": "Khoản chi lớn nhất",
+    "planVsActual": "Kế hoạch so với thực tế (theo kỳ của từng ngân sách)",
+    "tasksDone": "{count} việc đã xong",
+    "overdue": "{count} việc đang quá hạn",
+    "noTasksDone": "Chưa có việc nào xong trong kỳ.",
+    "doneCap": "Chỉ tính 100 việc xong gần nhất.",
+    "upcomingDates": "Ngày quan trọng 30 ngày tới",
+    "noUpcoming": "Không có ngày quan trọng nào sắp tới.",
+    "focusTitle": "Tập trung",
+    "focusMinutes": "{time} tập trung · {count} phiên",
+    "focusNone": "Chưa có phiên tập trung nào trong kỳ này.",
+    "habitsTitle": "Thói quen của bạn",
+    "habitsNone": "Bạn chưa có thói quen nào.",
+    "habitRate": "{percent}% số ngày",
+    "cityTitle": "Công trình trong kỳ"
   }
 }

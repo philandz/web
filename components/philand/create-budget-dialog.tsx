@@ -16,6 +16,8 @@ import type { BudgetType } from "@/services/budget-service";
 import { BUDGET_TYPE_META } from "@/lib/budget-types";
 import { coerceCurrency, currencyOptionsFor, WIZARD_TYPES } from "@/lib/budget/create-rules";
 import { cn } from "@/lib/utils";
+import { useRouter } from "@/i18n/navigation";
+import { routes } from "@/constants/routes";
 
 interface CreateBudgetDialogProps {
   open: boolean;
@@ -30,7 +32,9 @@ export function CreateBudgetDialog({ open, orgId, onClose }: CreateBudgetDialogP
   const mutation = useCreateBudgetMutation();
   const { data: templates = [] } = useTemplatesQuery();
 
-  const [step, setStep] = useState<1 | 2>(1);
+  const router = useRouter();
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [created, setCreated] = useState<{ id: string; name: string } | null>(null);
   const [name, setName] = useState("");
   const [type, setType] = useState<BudgetType>("standard");
   const [currency, setCurrency] = useState("VND");
@@ -41,7 +45,7 @@ export function CreateBudgetDialog({ open, orgId, onClose }: CreateBudgetDialogP
   const planning = isFeatureEnabled("periodPlanning") && type === "standard";
 
   function handleClose() {
-    setStep(1); setName(""); setType("standard"); setCurrency("VND"); setTemplateId("");
+    setStep(1); setName(""); setType("standard"); setCurrency("VND"); setTemplateId(""); setCreated(null);
     setPeriodStartDay("1"); setExpectedIncome("");
     onClose();
   }
@@ -51,6 +55,18 @@ export function CreateBudgetDialog({ open, orgId, onClose }: CreateBudgetDialogP
     setTemplateId("");
     setCurrency((c) => coerceCurrency(next, c));
     setStep(2);
+  }
+
+  /** Radio group keys: arrows move the choice (and focus); Enter, Space or a click goes on. */
+  function moveType(e: React.KeyboardEvent<HTMLDivElement>) {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    const to = step ? (WIZARD_TYPES.indexOf(type) + step + WIZARD_TYPES.length) % WIZARD_TYPES.length
+      : e.key === "Home" ? 0 : e.key === "End" ? WIZARD_TYPES.length - 1 : null;
+    if (to === null) return;
+    e.preventDefault();
+    const next = WIZARD_TYPES[to];
+    setType(next);
+    e.currentTarget.querySelector<HTMLElement>(`[data-type="${next}"]`)?.focus();
   }
 
   /** Seeded templates have fixed ids, so their names can be translated; others keep their own. */
@@ -86,7 +102,8 @@ export function CreateBudgetDialog({ open, orgId, onClose }: CreateBudgetDialogP
         periodStartDay: planning && periodStartDay !== "1" ? Number(periodStartDay) : undefined,
       },
       {
-        onSuccess: () => { toast.success(t("success")); handleClose(); },
+        // Stay open on a last step that offers to open the new budget (QA: there was no way to it).
+        onSuccess: (b) => { toast.success(t("success")); setCreated({ id: b.id, name: b.name || name.trim() }); setStep(3); },
         onError: () => toast.error(t("error")),
       }
     );
@@ -96,10 +113,10 @@ export function CreateBudgetDialog({ open, orgId, onClose }: CreateBudgetDialogP
     <Dialog open={open} onOpenChange={(v) => !v && handleClose()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{step === 1 ? t("pickType") : t("title")}</DialogTitle>
+          <DialogTitle>{step === 1 ? t("pickType") : step === 3 && created ? t("created", { name: created.name }) : t("title")}</DialogTitle>
         </DialogHeader>
         {step === 1 ? (
-          <div className="grid gap-2 py-2" role="radiogroup" aria-label={t("type")}>
+          <div className="grid gap-2 py-2" role="radiogroup" aria-label={t("type")} onKeyDown={moveType}>
             {WIZARD_TYPES.map((bt) => {
               const meta = BUDGET_TYPE_META[bt];
               return (
@@ -108,6 +125,9 @@ export function CreateBudgetDialog({ open, orgId, onClose }: CreateBudgetDialogP
                   type="button"
                   role="radio"
                   aria-checked={type === bt}
+                  tabIndex={type === bt ? 0 : -1}
+                  autoFocus={type === bt}
+                  data-type={bt}
                   onClick={() => pickType(bt)}
                   className={cn(
                     "flex items-start gap-3 rounded-xl border p-3 text-left transition-colors hover:bg-muted/50",
@@ -125,11 +145,33 @@ export function CreateBudgetDialog({ open, orgId, onClose }: CreateBudgetDialogP
               );
             })}
           </div>
+        ) : step === 3 && created ? (
+          <div className="space-y-4 py-2">
+            <p className="text-sm text-muted-foreground">{t("createdHint")}</p>
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={handleClose}>
+                {t("done")}
+              </Button>
+              <Button
+                type="button"
+                autoFocus
+                onClick={() => {
+                  const id = created.id;
+                  handleClose();
+                  router.push(routes.budgetDetail(id));
+                }}
+              >
+                {t("open")}
+              </Button>
+            </DialogFooter>
+          </div>
         ) : (
         <form onSubmit={handleSubmit} className="space-y-4 py-2">
           <div className="space-y-1.5">
-            <Label>{t("name")}</Label>
+            <Label htmlFor="create-budget-name">{t("name")}</Label>
             <Input
+              id="create-budget-name"
+              autoFocus
               required
               value={name}
               onChange={(e) => setName(e.target.value)}

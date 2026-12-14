@@ -97,7 +97,10 @@ describe("DateRangePicker", () => {
     const onChange = vi.fn();
     withIntl(<DateRangePicker value={{ range: "custom", from: "2026-01-01", to: "2026-02-01" }} onChange={onChange} />);
     fireEvent.click(screen.getByLabelText("Date range"));
-    fireEvent.change(screen.getAllByDisplayValue("2026-02-01")[0], { target: { value: "2028-01-01" } });
+    const to = screen.getAllByDisplayValue("01/02/2026")[0];
+    fireEvent.focus(to);
+    fireEvent.change(to, { target: { value: "01/01/2028" } });
+    fireEvent.blur(to);
     expect(onChange).toHaveBeenLastCalledWith({ range: "custom", from: "2026-01-01", to: "2027-01-02" });
   });
 });

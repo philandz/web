@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 import { AmountInput } from "@/components/ui/amount-input";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -135,7 +136,7 @@ export function TransferForm({ open, sourceBudgetId, onDone, onCancel }: Transfe
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="transfer-date">{t("date")}</Label>
-        <Input id="transfer-date" type="date" required value={date} onChange={(e) => setDate(e.target.value)} />
+        <DatePicker id="transfer-date" value={date} onChange={setDate} required />
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="transfer-note">{t("note")}</Label>

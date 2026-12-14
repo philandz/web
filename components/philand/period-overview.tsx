@@ -20,9 +20,9 @@ interface PeriodOverviewProps {
 }
 
 const STATUS_BAR: Record<CategoryProgress["status"], string> = {
-  ok: "bg-emerald-500",
-  warn: "bg-amber-500",
-  over: "bg-red-500",
+  ok: "bg-good",
+  warn: "bg-warn",
+  over: "bg-bad",
 };
 
 /** Standard budget overview driven by the server-side period summary (plan vs actual, rollover included). */
@@ -131,7 +131,7 @@ function Kpi({
   tone: "income" | "expense" | "neutral" | "warn";
 }) {
   const color =
-    tone === "income" ? "text-income" : tone === "expense" ? "text-expense" : tone === "warn" ? "text-amber-700 dark:text-amber-400" : "text-foreground";
+    tone === "income" ? "text-income" : tone === "expense" ? "text-expense" : tone === "warn" ? "text-warn" : "text-foreground";
   return (
     <Card>
       <CardContent className="p-4">

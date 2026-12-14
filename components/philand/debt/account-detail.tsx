@@ -16,6 +16,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/state/toast-provider";
 import { cn } from "@/lib/utils";
+import { isFeatureEnabled } from "@/lib/features";
 import { formatCurrency, formatIsoDate } from "@/lib/format";
 import { useDebtEventsQuery, useDebtLifecycle, useDebtScheduleQuery } from "@/modules/debt/hooks";
 import type { DebtAccount, DebtEvent, DebtPaymentKind } from "@/services/debt-service";
@@ -54,6 +55,7 @@ export function AccountDetail({ budgetId, account, canManage, canPay, onBack }: 
   const [showAll, setShowAll] = useState(false);
   const active = account.status === "active";
   const fail = () => toast.error(t("error"));
+  const refreshed = isFeatureEnabled("uiRefresh");
   const rows = schedule.data?.rows ?? [];
   const shown = showAll ? rows : rows.slice(0, 12);
   const overdue = isOverdue(account);
@@ -84,7 +86,7 @@ export function AccountDetail({ budgetId, account, canManage, canPay, onBack }: 
         <CardContent className="space-y-3">
           <div>
             <div className="h-2 w-full overflow-hidden rounded-full bg-muted" aria-hidden>
-              <div className="h-full bg-emerald-500" style={{ width: `${repaidPct(account)}%` }} />
+              <div className="h-full bg-good" style={{ width: `${repaidPct(account)}%` }} />
             </div>
             <p className="mt-1 text-xs text-muted-foreground">{t("repaidPct", { pct: repaidPct(account), opening: money(account.openingOutstandingMinor) })}</p>
           </div>
@@ -93,7 +95,7 @@ export function AccountDetail({ budgetId, account, canManage, canPay, onBack }: 
             <div
               className={cn(
                 "flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3 text-sm",
-                overdue ? "border-red-300 bg-red-50 dark:bg-red-950/30" : "border-border bg-muted/30",
+                overdue ? "border-bad/30 bg-bad/10" : "border-border bg-muted/30",
               )}
               data-testid="debt-next-due"
             >
@@ -102,7 +104,7 @@ export function AccountDetail({ budgetId, account, canManage, canPay, onBack }: 
                   {t("nextDue")}: {formatIsoDate(account.nextDue.dueDate, locale)} · {money(account.nextDue.totalMinor)}
                   {account.nextDue.estimated ? " ≈" : ""}
                 </p>
-                <p className={cn("text-xs", overdue ? "font-medium text-red-700" : "text-muted-foreground")}>
+                <p className={cn("text-xs", overdue ? "font-medium text-bad" : "text-muted-foreground")}>
                   {dueIn === null ? "" : overdue ? t("overdueBy", { days: -dueIn }) : dueIn === 0 ? t("dueToday") : t("dueIn", { days: dueIn })}
                 </p>
               </div>
@@ -182,6 +184,54 @@ export function AccountDetail({ budgetId, account, canManage, canPay, onBack }: 
             />
           </dl>
           {scheduled ? <BalanceChart values={[account.outstandingMinor, ...rows.map((r) => r.balanceAfterMinor)]} label={t("balanceChart")} /> : null}
+          {refreshed && scheduled && rows.length > 0 ? (
+            // ADR-0006 (canvas "Nợ"): the next instalments sit on the overview, the first one payable in place.
+            <section aria-labelledby="debt-next-rows" className="surface-panel ui-card rounded-2xl p-4">
+              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+                <h3 id="debt-next-rows" className="text-sm font-semibold text-foreground">{t("nextRows")}</h3>
+                <button type="button" onClick={() => setSection("schedule")} className="text-sm font-medium text-primary underline-offset-4 hover:underline">
+                  {t("allRows", { count: rows.length })}
+                </button>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[480px] text-sm" data-testid="debt-next-rows">
+                  <thead>
+                    <tr className="text-left text-xs text-muted-foreground">
+                      <th scope="col" className="py-1.5 font-medium">#</th>
+                      <th scope="col" className="font-medium">{t("colDate")}</th>
+                      <th scope="col" className="text-right font-medium">{t("colPrincipal")}</th>
+                      <th scope="col" className="text-right font-medium">{t("colInterest")}</th>
+                      <th scope="col" className="text-right font-medium">{t("colBalance")}</th>
+                      <th scope="col" className="w-32"><span className="sr-only">{t("paySchedule")}</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.slice(0, 5).map((r, i) => (
+                      <tr key={r.seq} className="font-num border-t border-border">
+                        <td className="py-2">{r.seq}</td>
+                        <td className={cn(i === 0 && overdue && "font-medium text-bad")}>{formatIsoDate(r.dueDate, locale)}</td>
+                        <td className="text-right">{money(r.principalMinor)}</td>
+                        <td className="text-right">{money(r.interestMinor)}</td>
+                        <td className="text-right">{money(r.balanceAfterMinor)}</td>
+                        <td className="text-right">
+                          {i === 0 && canPay ? (
+                            <Button size="sm" variant="outline" onClick={() => setPay("scheduled")}>
+                              {t("paySchedule")}
+                            </Button>
+                          ) : (
+                            <span className="text-xs text-muted-foreground">{t("upcoming")}</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {rows.length > 1 && rows[1].principalMinor > rows[0].principalMinor ? (
+                <p className="mt-2 text-xs text-muted-foreground">{t("principalGrows")}</p>
+              ) : null}
+            </section>
+          ) : null}
         </div>
       ) : null}
 
@@ -210,9 +260,9 @@ export function AccountDetail({ budgetId, account, canManage, canPay, onBack }: 
                   </thead>
                   <tbody>
                     {shown.map((r, i) => (
-                      <tr key={r.seq} className={cn("tabular-nums", rateChangeAt(shown, i) ? "border-t-2 border-amber-300" : "border-t border-border")}>
+                      <tr key={r.seq} className={cn("tabular-nums", rateChangeAt(shown, i) ? "border-t-2 border-warn/30" : "border-t border-border")}>
                         <td className="py-1">{r.seq}</td>
-                        <td className={cn(i === 0 && overdue && "font-medium text-red-700")}>{formatIsoDate(r.dueDate, locale)}</td>
+                        <td className={cn(i === 0 && overdue && "font-medium text-bad")}>{formatIsoDate(r.dueDate, locale)}</td>
                         <td className="text-right text-muted-foreground">{r.annualRate}%{r.estimated ? " ≈" : ""}</td>
                         <td className="text-right">{money(r.principalMinor)}</td>
                         <td className="text-right">{money(r.interestMinor)}</td>
@@ -226,7 +276,7 @@ export function AccountDetail({ budgetId, account, canManage, canPay, onBack }: 
                   {shown.map((r, i) => (
                     <li key={r.seq} className="rounded-lg border border-border p-3 text-sm">
                       <div className="flex justify-between">
-                        <span className={cn("font-medium", i === 0 && overdue && "text-red-700")}>
+                        <span className={cn("font-medium", i === 0 && overdue && "text-bad")}>
                           #{r.seq} · {formatIsoDate(r.dueDate, locale)}
                         </span>
                         <span className="font-semibold tabular-nums">{money(r.totalMinor)}</span>

@@ -8,7 +8,12 @@ import { BannerStrip } from "@/components/notification/banner-strip";
 import { PendingInvitations } from "@/components/tenant/pending-invitations";
 import { NotificationBell } from "@/components/notification/notification-bell";
 import { Feature } from "@/components/ui/feature";
+import { FocusMiniPlayer } from "@/components/focus/focus-mini-player";
+import { FocusResultHost } from "@/components/focus/focus-result";
+import { MobileTabBar } from "@/components/layout/mobile-tab-bar";
+import { PaletteTrigger, UserCommandPalette } from "@/components/layout/user-command-palette";
 import { SidebarNav } from "@/components/layout/sidebar-nav";
+import { ThemePattern } from "@/components/theme/theme-art";
 import { UserMenuContent } from "@/components/layout/user-menu-content";
 import { UserAvatar } from "@/components/ui/user-avatar";
 import { routes } from "@/constants/routes";
@@ -55,7 +60,8 @@ export function AppShell({ userType, profileName, profileAvatar, pageTitle, chil
   const secondaryPath = userType === "super_admin" ? "/admin?view=users" : routes.organization;
 
   return (
-    <div className="flex min-h-screen flex-col md:flex-row">
+    <div className="relative isolate flex min-h-screen flex-col md:flex-row">
+      <ThemePattern />
       {/* Desktop sidebar */}
       <aside className="hidden w-64 shrink-0 md:block">
         <div className="sticky top-0 h-screen p-3">
@@ -130,12 +136,22 @@ export function AppShell({ userType, profileName, profileAvatar, pageTitle, chil
             )}
           </div>
         </button>
+        {userType !== "super_admin" ? <PaletteTrigger compact /> : null}
         {userType !== "super_admin" ? (
           <Feature flag="notifications">
             <NotificationBell />
           </Feature>
         ) : null}
       </header>
+
+      {userType !== "super_admin" ? <MobileTabBar onOpenMenu={() => setMobileSidebarOpen(true)} /> : null}
+      {userType !== "super_admin" ? (
+        <>
+          <FocusMiniPlayer />
+          <FocusResultHost />
+        </>
+      ) : null}
+      {userType !== "super_admin" ? <UserCommandPalette /> : null}
 
       {/* Mobile: sidebar drawer (all user types) */}
       {mobileSidebarOpen ? (
@@ -159,8 +175,7 @@ export function AppShell({ userType, profileName, profileAvatar, pageTitle, chil
               }}
               onNavigateDashboard={() => { setMobileSidebarOpen(false); router.push(dashboardPath); }}
               onNavigateOrganizations={() => { setMobileSidebarOpen(false); router.push(secondaryPath); }}
-              onNavigateAdminUsers={() => { setMobileSidebarOpen(false); router.push(routes.adminUsers); }}
-              onNavigateAdminOrgs={() => { setMobileSidebarOpen(false); router.push(routes.adminOrgs); }}
+              onNavigateAdmin={() => setMobileSidebarOpen(false)}
               onNavigateBudgets={() => { setMobileSidebarOpen(false); router.push(routes.budgets); }}
               onNavigateTransactions={() => { setMobileSidebarOpen(false); router.push(routes.transactions); }}
               onSignOut={() => { setMobileSidebarOpen(false); clearAuth(); router.push(routes.login); }}

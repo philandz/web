@@ -3,6 +3,12 @@
 @tailwind utilities;
 
 :root {
+  /* text-primary on cards and on primary tints (bg-primary/10): 4.5:1 (tailwind textColor). */
+  --primary-text: 221 62.8% 45.9%;
+  /* Font faces: app/theme-fonts.ts (self-hosted). Skins override these on body. */
+  --font-body: "Plus Jakarta Sans Variable";
+  --font-heading: "Space Grotesk Variable";
+  --font-vietnam: "Be Vietnam Pro";
   --background: 220 18% 97%;
   --foreground: 222 35% 11%;
   --card: 0 0% 100%;
@@ -25,15 +31,23 @@
   --income: 160 80% 27%;
   --expense: 356 76% 48%;
   --info: 217 91% 60%;
+  /* ADR-0006: status colours, tint and mark (themes override them in styles/themes.css) */
+  --good: 162.9 93.5% 24.3%;
+  --warn: 26 90.5% 37.1%;
+  --bad: 0 73.7% 41.8%;
+  --mark: 202 92% 49%;
+  --wash: 220 16% 94%;
 }
 
 .dark {
+  --primary-text: 220 89.7% 69.2%;
   --background: 236 34% 11%;
   --foreground: 220 20% 92%;
   --card: 236 30% 14%;
   --card-foreground: 220 20% 92%;
   --primary: 220 92% 66%;
-  --primary-foreground: 0 0% 100%;
+  /* Dark ink on the light blue: white on it was 3.15:1 (QA 2026-12-04). */
+  --primary-foreground: 222 47% 11%;
   --secondary: 236 24% 19%;
   --secondary-foreground: 220 18% 88%;
   --muted: 236 20% 18%;
@@ -49,6 +63,108 @@
   --income: 156 70% 46%;
   --expense: 355 78% 64%;
   --info: 214 90% 66%;
+  --good: 158.1 64.4% 51.6%;
+  --warn: 43.3 96.4% 56.3%;
+  --bad: 0 91.1% 71.4%;
+  --mark: 201 94% 60%;
+  --wash: 236 24% 19%;
+}
+
+/* ---------------------------------------------------------------------------
+ * Themes (ADR-0005). The palette comes from data-theme on <html>; light/dark is
+ * still the `dark` class from next-themes. The youthful themes use Be Vietnam Pro
+ * and rounder corners. Font size follows data-font-scale.
+ * ------------------------------------------------------------------------- */
+html[data-font-scale="sm"] { font-size: 15px; }
+html[data-font-scale="lg"] { font-size: 17px; }
+
+html[data-theme="neon-lime"] {
+  --primary-text: 75 85% 62%;
+  --background: 225 12% 6%;
+  --foreground: 84 24% 96%;
+  --card: 225 15% 11%;
+  --card-foreground: 84 24% 96%;
+  --primary: 75 85% 62%;
+  --primary-foreground: 75 29% 5%;
+  --secondary: 224 14% 15%;
+  --secondary-foreground: 84 21% 91%;
+  --muted: 222 15% 13%;
+  --muted-foreground: 85 9% 65%;
+  --accent: 76 67% 51%;
+  --accent-foreground: 75 29% 5%;
+  --border: 223 14% 19%;
+  --input: 223 14% 19%;
+  --ring: 75 85% 62%;
+  --highlight: 75 85% 62%;
+  --radius: 1.25rem;
+}
+
+html[data-theme="cotton-candy"] {
+  --primary-text: 335.9 60.8% 41.5%;
+  --background: 333 100% 98%;
+  --foreground: 286 35% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 286 35% 14%;
+  --primary: 338 66% 51%; /* was 53%: white text 4.49:1 → 4.72:1 */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 331 78% 95%;
+  --secondary-foreground: 315 36% 21%;
+  --muted: 328 68% 95%;
+  --muted-foreground: 291 17% 43%;
+  --accent: 259 71% 59%;
+  --accent-foreground: 0 0% 100%;
+  --border: 328 58% 91%;
+  --input: 328 58% 91%;
+  --ring: 338 66% 53%;
+  --highlight: 336 100% 85%;
+  --radius: 1.25rem;
+}
+
+html[data-theme="ocean"] {
+  --primary-text: 174.2 79.6% 23%;
+  --background: 175 48% 95%;
+  --foreground: 188 51% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 188 51% 12%;
+  --primary: 173 84% 27%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 172 48% 91%;
+  --secondary-foreground: 187 56% 16%;
+  --muted: 173 44% 92%;
+  --muted-foreground: 187 18% 38%;
+  --accent: 193 82% 31%;
+  --accent-foreground: 0 0% 100%;
+  --border: 174 43% 86%;
+  --input: 174 43% 86%;
+  --ring: 173 84% 27%;
+  --highlight: 171 64% 58%;
+  --radius: 1.25rem;
+}
+
+html[data-theme="sunset"] {
+  --primary-text: 21 100% 65%;
+  --background: 274 28% 10%;
+  --foreground: 28 68% 95%;
+  --card: 273 26% 14%;
+  --card-foreground: 28 68% 95%;
+  --primary: 21 100% 65%;
+  --primary-foreground: 274 28% 10%;
+  --secondary: 275 24% 18%;
+  --secondary-foreground: 26 49% 91%;
+  --muted: 273 24% 16%;
+  --muted-foreground: 306 13% 72%;
+  --accent: 346 82% 68%;
+  --accent-foreground: 274 28% 10%;
+  --border: 275 23% 22%;
+  --input: 275 23% 22%;
+  --ring: 21 100% 65%;
+  --highlight: 31 100% 71%;
+  --radius: 1.25rem;
+}
+
+html[data-theme] body {
+  background-image: none;
+  font-family: var(--font-vietnam), var(--font-body), sans-serif;
 }
 
 * {
@@ -76,6 +192,10 @@ h5,
 h6 {
   font-family: var(--font-heading), sans-serif;
   letter-spacing: -0.02em;
+}
+
+html[data-theme] :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-vietnam), var(--font-heading), sans-serif;
 }
 
 .glass-panel {
@@ -173,4 +293,135 @@ h6 {
     transform: none;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
   }
+}
+
+/* Module accent colours (ADR-0005). "Module colours" off → every module uses the theme accent. */
+:root {
+  --module-finance: 152 60% 38%;
+  --module-planner: 221 70% 52%;
+  --module-focus: 12 80% 55%;
+  --module-notes: 38 90% 48%;
+  --module-tools: 262 55% 56%;
+  --module-review: 330 65% 52%;
+}
+html[data-module-colors="off"] {
+  --module-finance: var(--primary);
+  --module-planner: var(--primary);
+  --module-focus: var(--primary);
+  --module-notes: var(--primary);
+  --module-tools: var(--primary);
+  --module-review: var(--primary);
+}
+
+/* FullCalendar on the app theme (Life OS M4). */
+.philandz-calendar {
+  --fc-border-color: hsl(var(--border));
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: hsl(var(--muted));
+  --fc-list-event-hover-bg-color: hsl(var(--muted));
+  --fc-today-bg-color: hsl(var(--primary) / 0.08);
+  --fc-now-indicator-color: hsl(var(--destructive));
+  --fc-event-bg-color: hsl(var(--module-planner));
+  --fc-event-border-color: hsl(var(--module-planner));
+  /* Events without a colour of their own sit on the planner (primary) colour. */
+  --fc-event-text-color: hsl(var(--primary-foreground));
+  --fc-highlight-color: hsl(var(--primary) / 0.15);
+  font-size: 0.8125rem;
+  color: hsl(var(--foreground));
+}
+.philandz-calendar .fc-col-header-cell-cushion,
+.philandz-calendar .fc-daygrid-day-number {
+  color: hsl(var(--foreground));
+  text-decoration: none;
+}
+.philandz-calendar .fc-daygrid-day-top {
+  flex-direction: row;
+  padding: 0 4px;
+}
+.philandz-calendar .fc-daygrid-day-number {
+  width: 100%;
+}
+.philandz-calendar .fc-event {
+  border-radius: 6px;
+  padding: 0 2px;
+}
+.philandz-calendar .cal-done .fc-event-title {
+  /* Struck through, not faded: fading the text on a coloured event broke its contrast. */
+  text-decoration: line-through;
+}
+.philandz-calendar .fc-list-day-cushion {
+  background: hsl(var(--muted));
+}
+
+/* ---------------------------------------------------------------------------
+ * ADR-0006 skins (UI refresh flag). Tokens live in styles/themes.css; these rules
+ * only read them. Font size: the theme's base size, nudged by data-font-scale.
+ * ------------------------------------------------------------------------- */
+html[data-font-scale="sm"] { --scale-delta: -1px; }
+html[data-font-scale="lg"] { --scale-delta: 1px; }
+html[data-skin] { font-size: calc(var(--base-size, 16px) + var(--scale-delta, 0px)); }
+html[data-skin] body {
+  background-image: none;
+  font-family: var(--font-body), sans-serif;
+}
+html[data-skin] :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-heading), var(--font-body), sans-serif;
+  letter-spacing: -0.01em;
+}
+/* Figures in the theme's number face. Without a skin --font-num is unset, the declaration is
+   invalid at computed time and the inherited face applies. */
+.font-num {
+  font-family: var(--font-num), ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+/* Shape and surface from the skin: controls take the control radius, cards the card radius,
+   border and shadow. Gradients and glass give way to flat token colours. */
+html[data-skin] .ui-control { border-radius: var(--radius-control); }
+html[data-skin] .ui-card {
+  border-radius: var(--radius-card);
+  border-width: var(--card-border);
+  box-shadow: var(--shadow-card);
+}
+html[data-skin] .bg-brand-gradient {
+  background-image: none;
+  background-color: hsl(var(--primary));
+}
+html[data-skin] .glass-panel {
+  background: hsl(var(--card));
+  backdrop-filter: none;
+}
+html[data-skin] .surface-soft { background: hsl(var(--card)); }
+html[data-skin] .hover-lift:hover {
+  transform: none;
+  box-shadow: var(--shadow-card);
+}
+/* Navigation: the active item sits on the tint in ink; group names are plain small text. */
+html[data-skin] .ui-sidebar { box-shadow: none; }
+html[data-skin] .ui-nav-item { border-radius: var(--r-md); }
+html[data-skin] .ui-nav-item[data-active="true"] {
+  background: hsl(var(--wash));
+  color: hsl(var(--foreground));
+  font-weight: 600;
+}
+html[data-skin] .ui-nav-item[data-active="true"] svg { color: hsl(var(--primary)); }
+/* The budget-type chip takes fixed brand colours inline; high-contrast keeps it in ink (7:1). */
+html[data-skin="high-contrast"] .ui-type-chip {
+  background: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
+  border-color: hsl(var(--foreground)) !important;
+}
+
+html[data-skin] .ui-nav-label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.75rem;
+}
+/* Small labels read as plain text, not tracked capitals (canvas rule). */
+html[data-skin] .uppercase:is(.tracking-wide, .tracking-wider, .tracking-widest, [class*="tracking-["]) {
+  text-transform: none;
+  letter-spacing: 0;
+}
+html[data-skin="high-contrast"] :focus-visible {
+  outline: 3px solid #ffbf00;
+  outline-offset: 2px;
 }

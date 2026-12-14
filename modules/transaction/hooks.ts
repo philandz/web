@@ -112,12 +112,18 @@ export function useTransactionAttachmentsQuery(entryId: string | null) {
     queryKey: transactionKeys.attachments(entryId ?? ""),
     queryFn: async () => {
       const attachments = await transactionService.listAttachments(entryId!);
-      return Promise.all(
-        attachments.map(async (a) => ({
-          ...a,
-          downloadUrl: await mediaService.getFileUrl(a.fileId),
-        }))
+      // A file the caller may not open (403, e.g. an older receipt kept by its uploader only)
+      // is left out instead of failing the whole list.
+      const withUrls = await Promise.all(
+        attachments.map(async (a) => {
+          try {
+            return { ...a, downloadUrl: await mediaService.getFileUrl(a.fileId) };
+          } catch {
+            return null;
+          }
+        })
       );
+      return withUrls.filter((a): a is NonNullable<typeof a> => a !== null);
     },
     enabled: Boolean(entryId),
   });
@@ -237,5 +243,22 @@ export function useDeleteTransferMutation() {
   return useMutation({
     mutationFn: (groupId: string) => transactionService.deleteTransfer(groupId),
     onSuccess: invalidate,
+  });
+}
+
+/** Recurring templates of the given budgets (plan 2026-12-01 M0.4). */
+export function useRecurringTransactionsQuery(budgetIds: string[]) {
+  return useQuery({
+    queryKey: transactionKeys.recurring(budgetIds),
+    queryFn: () => transactionService.listRecurring(budgetIds),
+    enabled: budgetIds.length > 0,
+  });
+}
+
+export function useCancelRecurrenceMutation() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (entryId: string) => transactionService.cancelRecurrence(entryId),
+    onSuccess: () => qc.invalidateQueries({ queryKey: transactionKeys.all }),
   });
 }

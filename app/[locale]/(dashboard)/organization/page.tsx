@@ -49,6 +49,7 @@ import { useRouter } from "@/i18n/navigation";
 import { routes } from "@/constants/routes";
 import type { OrgInvitation, OrgMember } from "@/types/identity";
 import { PageHeader } from "@/components/layout/page-header";
+import { LeaveHoldingsWarning, OrphansSection } from "@/components/tenant/orphans-section";
 import { EmptyState } from "@/components/state/empty-state";
 
 // ---------------------------------------------------------------------------
@@ -62,8 +63,8 @@ function roleLabel(role: AppOrgRole, t: (k: string) => string) {
 }
 
 function roleBadgeClass(role: AppOrgRole) {
-  if (role === "owner") return "border-amber-200 bg-amber-500/10 text-amber-700 dark:border-amber-800 dark:text-amber-400";
-  if (role === "admin") return "border-blue-200 bg-blue-500/10 text-blue-600 dark:border-blue-800 dark:text-blue-400";
+  if (role === "owner") return "border-warn/30 bg-warn/10 text-warn";
+  if (role === "admin") return "border-info/30 bg-info/10 text-info";
   return "";
 }
 
@@ -88,13 +89,13 @@ function RolesMatrix() {
     if (value === "yes") {
       return (
         <span className="inline-flex items-center justify-center">
-          <Check className="h-3.5 w-3.5 text-emerald-500" />
+          <Check className="h-3.5 w-3.5 text-good" />
         </span>
       );
     }
     if (value === "partial") {
       return (
-        <span className="text-[11px] font-medium text-amber-700 dark:text-amber-400">
+        <span className="text-[11px] font-medium text-warn">
           {label}
         </span>
       );
@@ -319,6 +320,7 @@ function RemoveDialog({ member, orgId, onClose }: { member: OrgMember; orgId: st
       <DialogContent className="sm:max-w-sm">
         <DialogHeader><DialogTitle>{t("removeTitle")}</DialogTitle></DialogHeader>
         <p className="text-sm text-muted-foreground">{t("removeDescription")}</p>
+        <p className="text-sm text-muted-foreground">{t("orphans.removeNote")}</p>
         <div className="flex items-center gap-3 rounded-xl bg-muted p-3">
           <UserAvatar name={member.displayName} src={member.avatar} size={32} fallbackClassName="text-[11px]" />
           <div className="min-w-0">
@@ -370,6 +372,7 @@ function LeaveDialog({ orgId, orgName, currentUserId, onClose }: {
         <div className="rounded-xl bg-muted px-4 py-3">
           <p className="text-sm font-medium text-foreground">{orgName}</p>
         </div>
+        <LeaveHoldingsWarning orgId={orgId} />
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>{t("cancel")}</Button>
           <Button
@@ -843,8 +846,11 @@ export default function OrganizationPage() {
       {/* Beads 4 & 5 — Pending invitations */}
       <InvitationsSection orgId={tenant.selectedOrgId} canManage={canManage} />
 
+      {canManage ? <OrphansSection orgId={tenant.selectedOrgId} members={members} /> : null}
+
       {/* Bead 1 — Danger zone */}
-      <div className="rounded-2xl border border-destructive/25 bg-destructive/5 p-5 md:p-6">
+      {/* Card ground with a red edge: grey hints on a red tint fell under 4.5:1. */}
+      <div className="rounded-2xl border border-destructive/40 bg-card p-5 md:p-6">
         <div className="mb-4 flex items-start gap-3">
           <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
             <AlertTriangle className="h-4 w-4" />

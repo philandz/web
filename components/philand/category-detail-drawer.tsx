@@ -61,7 +61,7 @@ export function CategoryDetailDrawer({ open, onClose, category, budgetId }: Cate
               </div>
               <div className="h-2 w-full rounded-full bg-muted overflow-hidden">
                 <div
-                  className={`h-full rounded-full transition-all ${category.usagePct >= 100 ? "bg-red-500" : category.usagePct >= 80 ? "bg-amber-500" : "bg-primary"}`}
+                  className={`h-full rounded-full transition-all ${category.usagePct >= 100 ? "bg-bad" : category.usagePct >= 80 ? "bg-warn" : "bg-primary"}`}
                   style={{ width: `${Math.min(100, category.usagePct)}%` }}
                 />
               </div>
@@ -81,7 +81,7 @@ export function CategoryDetailDrawer({ open, onClose, category, budgetId }: Cate
                       <p className="truncate text-sm font-medium text-foreground">{tx.description}</p>
                       <p className="text-xs text-muted-foreground">{tx.date}</p>
                     </div>
-                    <p className={`ml-3 shrink-0 text-sm font-semibold ${tx.type === "income" ? "text-emerald-700 dark:text-emerald-400" : "text-red-500"}`}>
+                    <p className={`ml-3 shrink-0 text-sm font-semibold ${tx.type === "income" ? "text-good" : "text-bad"}`}>
                       {tx.type === "income" ? "+" : "-"}{formatCurrency(tx.amount)}
                     </p>
                   </div>

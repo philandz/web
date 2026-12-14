@@ -61,5 +61,15 @@
     "openProfile": "Mở menu tài khoản"
   },
   "you": "Bạn",
-  "none": "Không có"
+  "none": "Không có",
+  "calendar": {
+    "placeholder": "dd/mm/yyyy",
+    "open": "Mở lịch",
+    "prevMonth": "Tháng trước",
+    "nextMonth": "Tháng sau",
+    "today": "Hôm nay",
+    "yesterday": "Hôm qua",
+    "clear": "Xoá ngày",
+    "invalid": "Ngày không hợp lệ. Gõ theo dạng ngày/tháng/năm, ví dụ 20/11/2026."
+  }
 }

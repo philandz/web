@@ -28,6 +28,7 @@ export const transactionKeys = {
   attachments: (entryId: string) => [...transactionKeys.all, "attachments", entryId] as const,
   comments: (entryId: string) => [...transactionKeys.all, "comments", entryId] as const,
   summary: (budgetId: string) => [...transactionKeys.all, "summary", budgetId] as const,
+  recurring: (budgetIds: string[]) => [...transactionKeys.all, "recurring", budgetIds] as const,
 };
 
 export const investKeys = {
@@ -108,4 +109,47 @@ export const notificationKeys = {
   preferences: () => [...notificationKeys.all, "preferences"] as const,
   adminBroadcasts: (params: object) => [...notificationKeys.all, "admin-broadcasts", params] as const,
   adminBroadcastsAll: () => [...notificationKeys.all, "admin-broadcasts"] as const,
+};
+
+export const workspaceKeys = {
+  all: ["workspace"] as const,
+  preferences: () => [...workspaceKeys.all, "preferences"] as const,
+  modules: (orgId: string) => [...workspaceKeys.all, "modules", orgId] as const,
+};
+
+export const plannerKeys = {
+  all: ["planner"] as const,
+  dates: (orgId: string) => [...plannerKeys.all, "dates", orgId] as const,
+  occurrences: (orgId: string, from: string, to: string) => [...plannerKeys.all, "occurrences", orgId, from, to] as const,
+  contacts: (orgId: string) => [...plannerKeys.all, "contacts", orgId] as const,
+  tasks: (orgId: string, q: Record<string, string | undefined>) => [...plannerKeys.all, "tasks", orgId, q] as const,
+  projects: (orgId: string, archived: boolean) => [...plannerKeys.all, "projects", orgId, archived] as const,
+  calendars: (orgId: string) => [...plannerKeys.all, "calendars", orgId] as const,
+  agenda: (orgId: string, from: string, to: string) => [...plannerKeys.all, "agenda", orgId, from, to] as const,
+  icsTokens: (orgId: string) => [...plannerKeys.all, "ics-tokens", orgId] as const,
+  items: (orgId: string, q: string, category: string) => [...plannerKeys.all, "items", orgId, q, category] as const,
+  holdings: (orgId: string) => [...plannerKeys.all, "holdings", orgId] as const,
+  orphans: (orgId: string) => [...plannerKeys.all, "orphans", orgId] as const,
+};
+
+export const focusKeys = {
+  all: ["focus"] as const,
+  current: () => [...focusKeys.all, "current"] as const,
+  sessions: (orgId: string, from: string, to: string) => [...focusKeys.all, "sessions", orgId, from, to] as const,
+  stats: (orgId: string, from: string, to: string) => [...focusKeys.all, "stats", orgId, from, to] as const,
+  habits: (orgId: string, archived: boolean) => [...focusKeys.all, "habits", orgId, archived] as const,
+  history: (id: string, from: string, to: string) => [...focusKeys.all, "history", id, from, to] as const,
+  catalog: (orgId: string) => [...focusKeys.all, "catalog", orgId] as const,
+  city: (orgId: string, userId: string, from: string, to: string) => [...focusKeys.all, "city", orgId, userId, from, to] as const,
+  prefs: () => [...focusKeys.all, "prefs"] as const,
+  unseen: () => [...focusKeys.all, "unseen"] as const,
+};
+
+export const notesKeys = {
+  all: ["notes"] as const,
+  list: (orgId: string, q: Record<string, unknown>) => [...notesKeys.all, "list", orgId, q] as const,
+  note: (id: string) => [...notesKeys.all, "note", id] as const,
+  versions: (id: string) => [...notesKeys.all, "versions", id] as const,
+  version: (id: string, v: number) => [...notesKeys.all, "version", id, v] as const,
+  tags: (orgId: string) => [...notesKeys.all, "tags", orgId] as const,
 };

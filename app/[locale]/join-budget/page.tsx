@@ -7,7 +7,7 @@ import { Loader2, ShieldAlert, Check, ArrowRight } from "lucide-react";
 
 import { useAuthStore } from "@/lib/auth-store";
 import { sanitizeReturnTo } from "@/modules/auth/return-to";
-import { usePreviewJoinLinkMutation, useJoinAsGuestMutation } from "@/modules/sharing/hooks";
+import { useAcceptJoinLinkMutation, usePreviewJoinLinkMutation, useJoinAsGuestMutation } from "@/modules/sharing/hooks";
 import type { JoinLinkPreview } from "@/services/sharing-service";
 
 // ---------------------------------------------------------------------------
@@ -49,7 +49,7 @@ function LoadingState() {
   return (
     <Card>
       <div className="flex flex-col items-center gap-4 py-4 text-center">
-        <Loader2 className="h-10 w-10 animate-spin text-teal-600" />
+        <Loader2 className="h-10 w-10 animate-spin text-good" />
         <p className="text-sm text-muted-foreground">{t("verifying")}</p>
       </div>
     </Card>
@@ -67,7 +67,7 @@ function InvalidState() {
   return (
     <Card>
       <div className="flex flex-col items-center gap-4 py-4 text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-50 dark:bg-red-950/30 text-red-700">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-bad/10 text-bad">
           <ShieldAlert className="h-8 w-8" />
         </div>
         <div className="space-y-1">
@@ -146,7 +146,7 @@ function ValidFormState({
     return (
       <Card>
         <div className="flex flex-col items-center gap-4 py-6 text-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-teal-50 dark:bg-teal-950/30 text-teal-600">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-good/10 text-good">
             <Check className="h-8 w-8 animate-in fade-in zoom-in duration-300" />
           </div>
           <div className="space-y-1">
@@ -195,14 +195,14 @@ function ValidFormState({
               disabled={isJoining}
               placeholder={t("namePlaceholder")}
               maxLength={60}
-              className="w-full rounded-xl border border-border bg-background px-3 py-2 pr-12 text-sm text-foreground placeholder:text-muted-foreground focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-xl border border-border bg-background px-3 py-2 pr-12 text-sm text-foreground placeholder:text-muted-foreground focus:border-good/60 focus:outline-none focus:ring-2 focus:ring-good/20 disabled:cursor-not-allowed disabled:opacity-50"
             />
             <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">
               {nameLen} / 60
             </span>
           </div>
           {nameError && (
-            <p className="text-xs text-red-500">{nameError}</p>
+            <p className="text-xs text-bad">{nameError}</p>
           )}
         </div>
 
@@ -230,6 +230,61 @@ function ValidFormState({
 }
 
 // ---------------------------------------------------------------------------
+// Step 3b — Signed-in user: join with the account, no guest name needed
+// ---------------------------------------------------------------------------
+
+function MemberJoinState({
+  preview,
+  token,
+  locale,
+  returnTo,
+}: {
+  preview: JoinLinkPreview;
+  token: string;
+  locale: string;
+  returnTo: string | null;
+}) {
+  const router = useRouter();
+  const t = useTranslations("sharing.join");
+  const accept = useAcceptJoinLinkMutation();
+  const isJoining = accept.status === "pending";
+
+  return (
+    <Card>
+      <div className="space-y-4">
+        <div className="space-y-1">
+          <h2 className="text-lg font-semibold text-foreground">{t("title")}</h2>
+          <p className="text-sm text-muted-foreground">
+            {preview.currency} · {t("members", { count: preview.memberCount })}
+          </p>
+          <p className="text-sm text-muted-foreground">{t("memberBody")}</p>
+        </div>
+        {accept.isError ? (
+          <p role="alert" className="text-sm text-bad">
+            {t("memberError")}
+          </p>
+        ) : null}
+        <button
+          type="button"
+          data-testid="join-as-member"
+          disabled={isJoining}
+          onClick={() =>
+            accept.mutate(
+              { token, budgetId: preview.budgetId },
+              { onSuccess: ({ budgetId }) => router.push(returnTo ?? `/${locale}/sharing/${budgetId}`) },
+            )
+          }
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:brightness-105 disabled:opacity-60"
+        >
+          {isJoining ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
+          {isJoining ? t("joining") : t("memberCta")}
+        </button>
+      </div>
+    </Card>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Page root
 // ---------------------------------------------------------------------------
 
@@ -247,13 +302,6 @@ export default function JoinBudgetPage() {
   const [preview, setPreview] = useState<JoinLinkPreview | null>(null);
 
   const previewMutation = usePreviewJoinLinkMutation();
-
-  // Logged-in users don't need the guest form — send them straight to the
-  // intended destination (preserved return_to, or the canonical sharing page).
-  useEffect(() => {
-    if (!authToken) return;
-    router.replace(returnTo ?? `/${locale}/sharing`);
-  }, [authToken, returnTo, locale, router]);
 
   useEffect(() => {
     if (!token) {
@@ -275,16 +323,17 @@ export default function JoinBudgetPage() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
-  if (authToken) {
-    return <LoadingState />;
-  }
-
   if (state === "loading" || !token) {
     return <LoadingState />;
   }
 
   if (state === "invalid") {
     return <InvalidState />;
+  }
+
+  // Signed-in users join with their account (no guest name).
+  if (state === "form" && preview && authToken) {
+    return <MemberJoinState preview={preview} token={token} locale={locale} returnTo={returnTo} />;
   }
 
   if (state === "form" && preview) {

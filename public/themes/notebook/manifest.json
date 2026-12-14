@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "theme": "notebook",
+  "scenes": {
+    "welcome": {
+      "light": {
+        "file": "welcome-light.webp",
+        "width": 960,
+        "height": 720
+      },
+      "dark": {
+        "file": "welcome-dark.webp",
+        "width": 960,
+        "height": 720
+      },
+      "alt": {
+        "vi": "Nắng rọi qua khung cửa mở, cạnh cửa có nhành lá.",
+        "en": "Sunlight falls through an open doorway beside a leafy sprig."
+      }
+    },
+    "empty-transactions": {
+      "light": {
+        "file": "empty-transactions-light.webp",
+        "width": 960,
+        "height": 720
+      },
+      "dark": {
+        "file": "empty-transactions-dark.webp",
+        "width": 960,
+        "height": 720
+      },
+      "alt": {
+        "vi": "Chiếc ví mở để lộ ngăn trống.",
+        "en": "An open coin purse with an empty compartment."
+      }
+    },
+    "empty-tasks": {
+      "light": {
+        "file": "empty-tasks-light.webp",
+        "width": 960,
+        "height": 720
+      },
+      "dark": {
+        "file": "empty-tasks-dark.webp",
+        "width": 960,
+        "height": 720
+      },
+      "alt": {
+        "vi": "Tờ danh sách có dấu tích bên cạnh chiếc bút đã đặt xuống.",
+        "en": "A checklist with tick marks and a pencil laid beside it."
+      }
+    },
+    "empty-notes": {
+      "light": {
+        "file": "empty-notes-light.webp",
+        "width": 960,
+        "height": 720
+      },
+      "dark": {
+        "file": "empty-notes-dark.webp",
+        "width": 960,
+        "height": 720
+      },
+      "alt": {
+        "vi": "Cuốn sổ mở ra hai trang trắng bên cạnh cây bút.",
+        "en": "An open notebook with blank pages and a pencil."
+      }
+    },
+    "empty-day": {
+      "light": {
+        "file": "empty-day-light.webp",
+        "width": 960,
+        "height": 720
+      },
+      "dark": {
+        "file": "empty-day-dark.webp",
+        "width": 960,
+        "height": 720
+      },
+      "alt": {
+        "vi": "Tờ lịch để bàn lật mở một trang trống.",
+        "en": "A standing desk calendar displaying a blank page."
+      }
+    },
+    "budget-on-track": {
+      "light": {
+        "file": "budget-on-track-light.webp",
+        "width": 960,
+        "height": 720
+      },
+      "dark": {
+        "file": "budget-on-track-dark.webp",
+        "width": 960,
+        "height": 720
+      },
+      "alt": {
+        "vi": "Những chồng xu xếp ngay ngắn trên khay.",
+        "en": "Neat stacks of plain coins on a level tray."
+      }
+    },
+    "budget-over": {
+      "light": {
+        "file": "budget-over-light.webp",
+        "width": 960,
+        "height": 720
+      },
+      "dark": {
+        "file": "budget-over-dark.webp",
+        "width": 960,
+        "height": 720
+      },
+      "alt": {
+        "vi": "Chiếc túi nghiêng nhẹ, mấy đồng xu nằm cạnh miệng túi.",
+        "en": "A tilted pouch with a few coins resting beside its opening."
+      }
+    },
+    "debt-paid": {
+      "light": {
+        "file": "debt-paid-light.webp",
+        "width": 960,
+        "height": 720
+      },
+      "dark": {
+        "file": "debt-paid-dark.webp",
+        "width": 960,
+        "height": 720
+      },
+      "alt": {
+        "vi": "Phong bì có dấu tích trên niêm phong và đồng xu bên cạnh.",
+        "en": "A sealed envelope with a tick on its seal and a coin beside it."
+      }
+    },
+    "group-settled": {
+      "light": {
+        "file": "group-settled-light.webp",
+        "width": 960,
+        "height": 720
+      },
+      "dark": {
+        "file": "group-settled-dark.webp",
+        "width": 960,
+        "height": 720
+      },
+      "alt": {
+        "vi": "Ba đĩa xu xếp quanh một chiếc khay chung.",
+        "en": "Three small coin dishes arranged around a shared tray."
+      }
+    },
+    "focus-done": {
+      "light": {
+        "file": "focus-done-light.webp",
+        "width": 960,
+        "height": 720
+      },
+      "dark": {
+        "file": "focus-done-dark.webp",
+        "width": 960,
+        "height": 720
+      },
+      "alt": {
+        "vi": "Chiếc đồng hồ cát với cát đã lắng xuống bầu dưới.",
+        "en": "An hourglass with the sand gathered in its lower bulb."
+      }
+    },
+    "offline": {
+      "light": {
+        "file": "offline-light.webp",
+        "width": 960,
+        "height": 720
+      },
+      "dark": {
+        "file": "offline-dark.webp",
+        "width": 960,
+        "height": 720
+      },
+      "alt": {
+        "vi": "Hai đầu dây rời nhau, giữa chúng có một chiếc lá.",
+        "en": "Two unplugged cable ends with a leaf in the gap."
+      }
+    },
+    "lunar-day": {
+      "light": {
+        "file": "lunar-day-light.webp",
+        "width": 320,
+        "height": 320
+      },
+      "dark": {
+        "file": "lunar-day-dark.webp",
+        "width": 320,
+        "height": 320
+      },
+      "alt": {
+        "vi": "Huy hiệu trăng tròn có một dải mây cong.",
+        "en": "A full-moon badge with a curved band of cloud."
+      }
+    }
+  },
+  "pattern": {
+    "light": {
+      "file": "pattern-light.webp",
+      "width": 512,
+      "height": 512
+    },
+    "dark": {
+      "file": "pattern-dark.webp",
+      "width": 512,
+      "height": 512
+    }
+  }
+}
