@@ -13,7 +13,7 @@ export default function JoinBudgetLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50 via-background to-orange-50 flex items-center justify-center px-4">
+    <div className="min-h-screen bg-gradient-to-br from-good via-background to-warn flex items-center justify-center px-4">
       {children}
     </div>
   );

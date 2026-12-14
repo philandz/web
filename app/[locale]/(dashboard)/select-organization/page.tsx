@@ -86,7 +86,7 @@ export default function SelectOrganizationPage() {
               </CardHeader>
               <CardContent className="flex flex-col items-start justify-between gap-3 pt-2 sm:flex-row sm:items-center">
                 <Badge variant="secondary">{t("role", { role: tInv(`roles.${org.role}`) })}</Badge>
-                <Button className="bg-highlight text-slate-900 hover:bg-highlight/90" onClick={() => handleEnterWorkspace(org.id)}>
+                <Button className="bg-highlight text-foreground hover:bg-highlight/90" onClick={() => handleEnterWorkspace(org.id)}>
                   {t("enterWorkspace")} <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </CardContent>

@@ -22,7 +22,10 @@
     "nameLabel": "Tên hiển thị của bạn",
     "namePlaceholder": "VD: Minh",
     "joining": "Đang tham gia…",
-    "join": "Tham gia"
+    "join": "Tham gia",
+    "memberBody": "Bạn đã đăng nhập nên sẽ tham gia bằng tài khoản và tên của mình.",
+    "memberCta": "Tham gia bằng tài khoản của tôi",
+    "memberError": "Không tham gia được. Link có thể đã hết hạn, hãy xin link mới."
   },
   "budget": {
     "title": "Chia sẻ chi tiêu",

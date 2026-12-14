@@ -1,20 +1,12 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 
+import { flagsScript, readEnvFlags } from "@/lib/features";
 import { AppProviders } from "@/providers/app-providers";
 
 import "./globals.css";
-
-const bodyFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-body"
-});
-
-const headingFont = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-heading"
-});
+import "../styles/themes.css";
+import "./theme-fonts";
 
 export const metadata: Metadata = {
   title: "Philandz",
@@ -32,7 +24,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang={htmlLang} suppressHydrationWarning>
-      <body className={`${bodyFont.variable} ${headingFont.variable}`}>
+      <head>
+        {/* Feature flags of this server, read per request (cookies() above makes the layout dynamic). */}
+        <script dangerouslySetInnerHTML={{ __html: flagsScript(readEnvFlags()) }} />
+      </head>
+      <body>
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

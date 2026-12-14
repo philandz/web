@@ -58,7 +58,7 @@ export function PreviewSidebar({
           <>
             <div className="flex items-center gap-2 overflow-hidden">
               <Image src="/philand.png" alt={tCommon("app.name")} width={30} height={30} priority />
-              <p className={cn("text-sm font-semibold text-slate-900 dark:text-white")}>{tCommon("app.name")}</p>
+              <p className={cn("text-sm font-semibold text-foreground dark:text-white")}>{tCommon("app.name")}</p>
             </div>
             <button
               type="button"
@@ -83,7 +83,7 @@ export function PreviewSidebar({
                 "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition",
                 collapsed ? "justify-center px-0" : "",
                 item.active
-                  ? "bg-lime-300 text-slate-900"
+                  ? "bg-lime-300 text-foreground"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
               title={collapsed ? item.label : undefined}
@@ -95,7 +95,7 @@ export function PreviewSidebar({
         })}
       </nav>
 
-      <div className="relative mt-5 border-t border-slate-200 pt-4 dark:border-slate-700 md:mt-auto">
+      <div className="relative mt-5 border-t border-border pt-4 md:mt-auto">
         {open ? (
           <div
               className={cn(
@@ -128,7 +128,7 @@ export function PreviewSidebar({
               <Settings2 className="h-4 w-4" /> {tShell("settingsSoon")}
             </button>
             <button
-              className="mt-1 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-red-500 transition hover:bg-red-500/10"
+              className="mt-1 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-bad transition hover:bg-bad/10"
               onClick={onSignOut}
             >
               <LogOut className="h-4 w-4" /> {tCommon("actions.signOut")}
@@ -138,7 +138,7 @@ export function PreviewSidebar({
 
         <button
           className={cn(
-            "flex w-full items-center justify-between rounded-xl border border-slate-200 px-3 py-2 dark:border-slate-700",
+            "flex w-full items-center justify-between rounded-xl border border-border px-3 py-2",
             collapsed ? "justify-center px-0" : ""
           )}
           onClick={() => setOpen((v) => !v)}

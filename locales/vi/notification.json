@@ -38,7 +38,7 @@
     },
     "reminder": {
       "label": "Nhắc nhở",
-      "hint": "Khoản nợ đến hạn hoặc quá hạn."
+      "hint": "Khoản nợ đến hạn, ngày quan trọng và việc sắp đến hạn."
     },
     "alert": {
       "label": "Cảnh báo",
@@ -96,6 +96,14 @@
       "title": "{actor_name} đã bình luận về một khoản chi chung",
       "grouped": "{count} bình luận mới",
       "body": "{excerpt}"
+    },
+    "planner_date_upcoming": {
+      "title": "{days, plural, =0 {Hôm nay: {title}} =1 {Ngày mai: {title}} other {Còn # ngày: {title}}}",
+      "body": "Ngày {date}"
+    },
+    "planner_task_due": {
+      "title": "{days, plural, =0 {Đến hạn hôm nay: {title}} =1 {Đến hạn ngày mai: {title}} other {Còn # ngày đến hạn: {title}}}",
+      "body": "Hạn {date} {time}"
     }
   },
   "admin": {

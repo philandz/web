@@ -78,7 +78,11 @@
       "03": "Trip / Event Sharing",
       "04": "Debt Payoff Tracker",
       "05": "Emergency Fund"
-    }
+    },
+    "created": "Created “{name}”",
+    "createdHint": "Open the budget to add transactions and invite members.",
+    "open": "Open budget",
+    "done": "Done"
   },
   "dialogs": {
     "edit": {
@@ -566,7 +570,8 @@
     "createSuccess": "Asset added",
     "createError": "Failed to add asset",
     "updateSuccess": "Asset updated",
-    "updateError": "Failed to update asset"
+    "updateError": "Failed to update asset",
+    "assetActions": "Actions for {name}"
   },
   "globalTransactions": {
     "title": "All Transactions",
@@ -588,7 +593,11 @@
     "save": "Add",
     "saving": "Adding...",
     "success": "Transaction added",
-    "error": "Failed to add transaction"
+    "error": "Failed to add transaction",
+    "quick": "Quick entry",
+    "quickPlaceholder": "e.g. coffee 45k yesterday",
+    "quickHint": "Type an amount, a description and a day; the fields below fill in.",
+    "understood": "Read as: <b>{what}</b>. The fields below are filled in and can be changed."
   },
   "quickEntry": {
     "title": "Quick Add",
@@ -626,7 +635,9 @@
     "descriptionPlaceholder": "e.g. Lunch",
     "amountPlaceholder": "e.g. 50k",
     "removeRow": "Remove row",
-    "hint": "Amounts accept shorthand: 50k, 1tr5. Rows without a description or amount are skipped."
+    "hint": "Amounts accept shorthand: 50k, 1tr5. Rows without a description or amount are skipped.",
+    "partialSaved": "Saved {saved}; {failed} rows were not saved. Fix the rows marked below and save again.",
+    "rowError": "Not saved: {reason}"
   },
   "bulkImport": {
     "title": "Import Transactions",
@@ -917,7 +928,29 @@
     "noCategories": "No categories to show for this period",
     "unallocated": "Unallocated",
     "carryIn": "Carried over",
-    "dailySpending": "Daily spending"
+    "dailySpending": "Daily spending",
+    "ledger": {
+      "leftTitle": "Left to spend this period",
+      "perDay": "<b>{amount}</b> a day for the {days} days left",
+      "plan": "Planned spending",
+      "transferOut": "Moved to other budgets",
+      "transferIn": "Received from other budgets",
+      "transfersNote": "Moving money between budgets counts as neither income nor spending.",
+      "chartTitle": "Running spend against the plan",
+      "chartLabel": "{used}% of the plan used after {pace}% of the period",
+      "ahead": "Spending {amount} ahead of plan.",
+      "behind": "Spending {amount} behind plan.",
+      "keep": "Stay under {amount} a day to end the period on plan.",
+      "tableHint": "The mark is the period pace, day {day} of {total}",
+      "colCategory": "Category",
+      "colPlanned": "Planned",
+      "colSpent": "Spent",
+      "colLeft": "Left",
+      "colUsed": "Used",
+      "faster": "Faster than pace",
+      "total": "Total",
+      "idle": "{count} other categories have no plan or spending this period."
+    }
   },
   "plan": {
     "category": "Category",
@@ -1176,7 +1209,11 @@
         "error": "Couldn't load payments.",
         "retry": "Retry",
         "noMatch": "No payments match these filters."
-      }
+      },
+      "nextRows": "Next instalments",
+      "allRows": "See all {count}",
+      "upcoming": "Upcoming",
+      "principalGrows": "Each instalment repays a little more principal and a little less interest."
     },
     "card": {
       "repaid": "{pct}% repaid",
@@ -1184,6 +1221,45 @@
       "overdueDays": "{days} days late",
       "today": "due today",
       "inDays": "in {days} days"
+    }
+  },
+  "recurring": {
+    "title": "Recurring",
+    "subtitle": "Income and expenses that repeat automatically in this organization's budgets",
+    "monthlyExpense": "Recurring expenses per month",
+    "monthlyIncome": "Recurring income per month",
+    "monthlyHint": "Average estimate, VND only",
+    "count": "Items",
+    "loading": "Loading…",
+    "loadError": "Could not load recurring items",
+    "empty": "No recurring items yet",
+    "emptyHint": "Turn on \"Repeat\" when adding a transaction to create one.",
+    "noBudgets": "This organization has no budget that takes transactions",
+    "untitled": "(no description)",
+    "noNext": "Not scheduled",
+    "today": "Today",
+    "inDays": "in {days} days",
+    "overdue": "{days} days late",
+    "stop": "Stop repeating",
+    "stopping": "Stopping…",
+    "cancel": "Cancel",
+    "stopTitle": "Stop this recurring item?",
+    "stopDescription": "\"{name}\" will stop creating transactions. Transactions already recorded stay as they are.",
+    "rule": {
+      "daily": "{interval, plural, =1 {Daily} other {Every # days}}",
+      "weekly": "{interval, plural, =1 {Weekly} other {Every # weeks}} · {weekday}",
+      "monthly": "{interval, plural, =1 {Monthly} other {Every # months}} · day {day}",
+      "yearly": "{interval, plural, =1 {Yearly} other {Every # years}} · {month}/{day}",
+      "unsupported": "Unsupported rule"
+    },
+    "weekday": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
     }
   }
 }

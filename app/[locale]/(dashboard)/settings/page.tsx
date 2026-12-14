@@ -1,9 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Paintbrush2, Settings2, SlidersHorizontal } from "lucide-react";
+import { LayoutGrid, Paintbrush2, Settings2, SlidersHorizontal } from "lucide-react";
 
 import { PageHeader } from "@/components/layout/page-header";
+import { AppearanceSettings } from "@/components/settings/appearance-settings";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { routes } from "@/constants/routes";
@@ -37,9 +38,22 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        <div className="surface-muted rounded-xl p-3">
-          <p className="text-sm text-muted-foreground">{t("quickHint")}</p>
+        <AppearanceSettings />
+      </article>
+
+      <article className="surface-panel flex items-center justify-between gap-3 rounded-2xl p-5 md:p-6">
+        <div className="flex items-start gap-3">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-muted text-foreground">
+            <LayoutGrid className="h-4 w-4" />
+          </span>
+          <div>
+            <p className="text-base font-semibold text-foreground">{t("modules.title")}</p>
+            <p className="text-sm text-muted-foreground">{t("modules.subtitle")}</p>
+          </div>
         </div>
+        <Button variant="outline" size="sm" onClick={() => router.push(routes.settingsModules)}>
+          {t("notificationsOpen")}
+        </Button>
       </article>
 
       {isFeatureEnabled("notifications") ? (

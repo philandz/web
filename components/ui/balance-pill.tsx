@@ -17,9 +17,9 @@ export function BalancePill({ value, size = "md" }: BalancePillProps) {
   const isNegative = value < 0;
 
   const pillClass = isPositive
-    ? "bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400"
+    ? "bg-good/10 text-good"
     : isNegative
-      ? "bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400"
+      ? "bg-bad/10 text-bad"
       : "bg-muted text-muted-foreground";
 
   const formattedValue = new Intl.NumberFormat("vi-VN", {

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { useQueryClient } from "@tanstack/react-query";
 import { Archive, RotateCcw, Trash2 } from "lucide-react";
 import { budgetService, type Budget } from "@/services/budget-service";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,7 @@ import { BudgetDeleteDialog } from "@/components/philand/budget-delete-dialog";
 import { useRouter } from "@/i18n/navigation";
 import { routes } from "@/constants/routes";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { budgetKeys, sharingKeys } from "@/lib/query-keys";
 import { useSettlementQuery, useSharingStatusMutation } from "@/modules/sharing/hooks";
 
 type SettingsTabProps = {
@@ -27,6 +29,7 @@ export function SettingsTab({ budgetId, initialBudget }: SettingsTabProps) {
   const { orgRole } = useTenantContext();
   const isOwner = orgRole === "owner";
 
+  const qc = useQueryClient();
   const [budget, setBudget] = useState<Budget | null>(initialBudget ?? null);
   const [loading, setLoading] = useState(!initialBudget);
 
@@ -68,6 +71,9 @@ export function SettingsTab({ budgetId, initialBudget }: SettingsTabProps) {
     try {
       const updated = await budgetService.updateBudget(budgetId, { name: name.trim() });
       setBudget(updated);
+      // The page heading and the budget lists read these queries, not this tab's state.
+      qc.setQueryData(sharingKeys.budget(budgetId), updated);
+      void qc.invalidateQueries({ queryKey: budgetKeys.all });
       toast.success(t("settings.nameSaved"));
     } catch {
       toast.error(t("errors.errorGeneric"));
@@ -95,11 +101,12 @@ export function SettingsTab({ budgetId, initialBudget }: SettingsTabProps) {
     <div className="space-y-6">
       {/* Name editor */}
       <div className="space-y-2">
-        <label className="text-sm font-medium text-foreground">
+        <label htmlFor="sharing-budget-name" className="text-sm font-medium text-foreground">
           {t("settings.budgetName")}
         </label>
         <div className="flex gap-2">
           <Input
+            id="sharing-budget-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="flex-1"

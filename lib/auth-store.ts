@@ -1,5 +1,6 @@
 "use client";
 
+import { clearStepUpToken } from "@/lib/admin/step-up";
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 
@@ -65,18 +66,15 @@ export const useAuthStore = create<AuthState>()(
       organizations: [],
       selectedOrgId: null,
       setSession: ({ token, userType, organizations }) =>
-        set((state) => ({
+        set(() => ({
           hydrated: true,
           sessionNotice: null,
           token,
           userType,
           organizations,
-          selectedOrgId:
-            userType === "super_admin"
-              ? null
-              : state.selectedOrgId && organizations.some((org) => org.id === state.selectedOrgId)
-                ? state.selectedOrgId
-                : null
+          // Every sign-in starts at the organization picker (ADR-0005): the org decides which
+          // data the user sees, so it is chosen on purpose rather than carried over.
+          selectedOrgId: null
         })),
       setProfile: (profile) => set({ profile }),
       setOrganizations: (organizations) => set({ organizations }),
@@ -87,6 +85,8 @@ export const useAuthStore = create<AuthState>()(
           selectedOrgId: state.selectedOrgId === orgId ? null : state.selectedOrgId
         })),
       clearAuth: () => {
+        // A password re-check must not outlive the session that made it.
+        clearStepUpToken();
         // Also purge any persisted guest session tokens. These live in
         // their own localStorage keys (per budget_id) and are not
         // part of the zustand `philandz-web-auth` blob, so we have to

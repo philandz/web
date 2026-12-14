@@ -33,7 +33,21 @@
     "openSidebar": "Open sidebar",
     "closeSidebar": "Close sidebar",
     "budgets": "Budgets",
-    "notifications": "Notifications"
+    "notifications": "Notifications",
+    "recurring": "Recurring",
+    "financeOverview": "Finance overview",
+    "modulesGroup": "Modules",
+    "soon": "Soon",
+    "more": "More",
+    "dates": "Important dates",
+    "tasks": "Tasks",
+    "calendar": "Calendar",
+    "review": "Review",
+    "tools": "Tools",
+    "pomodoro": "Pomodoro",
+    "habits": "Habits",
+    "notes": "Notes",
+    "inventory": "Inventory"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -58,7 +72,8 @@
     "byCategory": "By Category",
     "emptyTitle": "Welcome to Philand",
     "emptyBody": "Create your first budget to start tracking income and spending. Templates come with categories.",
-    "emptyAction": "Create your first budget"
+    "emptyAction": "Create your first budget",
+    "monthView": "By month"
   },
   "selectOrganization": {
     "context": "Normal User Context",
@@ -126,22 +141,142 @@
       "success": "Password updated. Please sign in again.",
       "doneTitle": "Password updated",
       "doneDescription": "You've been signed out everywhere. Sign back in with your new password."
-    }
+    },
+    "timezoneUseDevice": "Use this device’s timezone ({zone})"
   },
   "settings": {
     "title": "Settings",
     "subtitle": "Personalize your workspace experience.",
     "appearanceTitle": "Appearance",
-    "appearanceDescription": "Global preferences are managed from your user menu.",
+    "appearanceDescription": "Theme, light/dark mode and text size — saved to your account.",
     "themeLabel": "Theme",
     "languageLabel": "Language",
-    "quickHint": "Open your profile menu (bottom-left) to update language and theme.",
     "preferencesTitle": "Preferences",
     "preferencesDescription": "More workspace settings will appear here in upcoming iterations.",
     "notificationsOpen": "Open",
     "notificationsLink": "Notification settings",
     "tenantContextTitle": "Organization context",
-    "switchOrganization": "Switch organization"
+    "switchOrganization": "Switch organization",
+    "appearance": {
+      "theme": "Theme",
+      "themes": {
+        "light": "Default",
+        "dark": "Default dark",
+        "neon-lime": "Neon Lime",
+        "cotton-candy": "Cotton Candy",
+        "ocean": "Ocean",
+        "sunset": "Sunset"
+      },
+      "modeAny": "Light or dark",
+      "modeDark": "Dark",
+      "modeLight": "Light",
+      "colorMode": "Light/dark mode",
+      "colorModeFixed": "This theme has a fixed background. Pick “Default” to choose light or dark.",
+      "modes": {
+        "system": "System",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "fontScale": "Text size",
+      "fontScales": {
+        "sm": "Small",
+        "md": "Medium",
+        "lg": "Large"
+      },
+      "moduleColors": "Colour per module",
+      "moduleColorsHint": "Turn off to use the theme accent everywhere.",
+      "saveError": "Could not save appearance settings.",
+      "skins": {
+        "almanac": {
+          "name": "Almanac",
+          "desc": "The default. Blue-grey page like printed paper, light sheets, one carmine accent."
+        },
+        "private-bank": {
+          "name": "Private bank",
+          "desc": "Moss green, warm cream, a copper accent. Serif figures, quiet and assured."
+        },
+        "ledger-blue": {
+          "name": "Ledger blue",
+          "desc": "An accounting ledger: navy ink, cobalt accent. Clearest for dense tables."
+        },
+        "celadon": {
+          "name": "Celadon",
+          "desc": "Stone grey, celadon green, a terracotta accent. Professional but warm."
+        },
+        "deep-night": {
+          "name": "Deep night",
+          "desc": "Dark only. Blue-black, ivory text, an amber accent; softer than pure black."
+        },
+        "candy": {
+          "name": "Candy",
+          "desc": "Peach, mint and lavender pastels, round corners, with Bông in empty pages."
+        },
+        "neon": {
+          "name": "Night city",
+          "desc": "An isometric city at night in pink and cyan, bright edges without glow."
+        },
+        "notebook": {
+          "name": "School notebook",
+          "desc": "Ruled paper, ballpoint ink, stickers and tape. The dark version is a chalkboard."
+        },
+        "tropical": {
+          "name": "Tropical",
+          "desc": "Banana leaves, mango, orange. Fresh and cheerful for trips and summer."
+        },
+        "paper": {
+          "name": "Plain paper",
+          "desc": "Black, white and one accent. No borders, no shadows, larger text."
+        },
+        "zen": {
+          "name": "Zen",
+          "desc": "Beige and soft moss, lots of space, ink-wash strokes. Suits focus and habits."
+        },
+        "tet": {
+          "name": "Tết",
+          "desc": "Vermilion, gold, apricot and peach blossom, auspicious clouds. Best around the last lunar month."
+        },
+        "high-contrast": {
+          "name": "High contrast",
+          "desc": "Larger text, 7:1 contrast, 2px borders, a yellow focus ring. Colour is never the only signal."
+        }
+      },
+      "skinGroups": {
+        "professional": "Professional",
+        "playful": "Playful",
+        "minimal": "Minimal",
+        "seasonal": "Seasonal",
+        "access": "Accessibility"
+      },
+      "colorModeDarkOnly": "Deep night is dark only.",
+      "skinsHint": "Each theme changes colours, type and corners; some add illustrations.",
+      "hasArt": "Illustrated"
+    },
+    "modules": {
+      "title": "Modules",
+      "subtitle": "Turn modules on for the whole workspace and choose which ones show in your menu.",
+      "loading": "Loading…",
+      "comingSoon": "Coming soon",
+      "orgToggle": "On for workspace",
+      "showInMenu": "Show in menu",
+      "adminOnly": "Only owners and admins can turn modules on or off for the workspace.",
+      "saveError": "Could not save the change.",
+      "names": {
+        "finance": "Finance",
+        "planner": "Planner",
+        "focus": "Focus & habits",
+        "notes": "Notes",
+        "tools": "Tools",
+        "review": "Review"
+      },
+      "descriptions": {
+        "finance": "Budgets, transactions, debts and investments. Always on.",
+        "planner": "Important dates (lunar/solar), tasks, calendar.",
+        "focus": "Pomodoro and habit tracking.",
+        "notes": "Notes and home inventory.",
+        "tools": "Small calculators.",
+        "review": "Weekly and monthly review."
+      }
+    }
   },
   "organization": {
     "title": "Organization",
@@ -228,7 +363,24 @@
     "transferSave": "Transfer",
     "transferSaving": "Transferring...",
     "transferSuccess": "Ownership transferred.",
-    "transferError": "Failed to transfer ownership."
+    "transferError": "Failed to transfer ownership.",
+    "orphans": {
+      "title": "{count, plural, one {# ownerless thing} other {# ownerless things}}",
+      "subtitle": "Left by members who left this workspace. Hand them to someone within {days} days; after that they are deleted.",
+      "kind": {
+        "task": "Task",
+        "date": "Important date",
+        "item": "Item"
+      },
+      "daysLeft": "{count, plural, =0 {deleted today} one {# day left} other {# days left}}",
+      "assignTo": "Hand to",
+      "assign": "Hand over",
+      "assigned": "Handed over",
+      "assignError": "Could not hand it over",
+      "leaveTitle": "You are in charge of things in this workspace",
+      "leaveBody": "{tasks} open tasks, {dates} important dates and {items} items. After you leave they stay in the workspace with nobody in charge; the owner has {days} days to hand them to someone, after which they are deleted.",
+      "removeNote": "Tasks, important dates and items this person is in charge of become ownerless; you can hand them over in Ownerless things."
+    }
   },
   "states": {
     "loading": "Loading dashboard...",
@@ -243,7 +395,9 @@
     "sharing": "Shared budgets",
     "sharingCount": "{count, plural, one {# active budget} other {# active budgets}}",
     "debt": "Debt",
-    "debtNext": "Next {date} · {amount}"
+    "debtNext": "Next {date} · {amount}",
+    "safeDaily": "{amount} a day is safe to spend for the {days} days left",
+    "paceHint": "The mark is the period pace: spending left of it is on pace."
   },
   "invitations": {
     "title": "{inviter} invited you to {org}",
@@ -260,5 +414,73 @@
     "accepted": "You joined the organization",
     "declined": "Invitation declined",
     "error": "Couldn't answer the invitation. It may have expired."
+  },
+  "home": {
+    "subtitle": "Your day in the selected workspace.",
+    "greeting": {
+      "morning": "Good morning, {name}",
+      "afternoon": "Good afternoon, {name}",
+      "evening": "Good evening, {name}"
+    },
+    "orgLine": "Workspace: {org}",
+    "quickAddTransaction": "Add transaction",
+    "openFinance": "Finance overview",
+    "upcomingTitle": "Next 14 days",
+    "seeAll": "See all",
+    "loading": "Loading…",
+    "upcomingEmpty": "No recurring items, loan payments or important dates in the next 14 days.",
+    "untitled": "(Untitled)",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "inDays": "In {days} days",
+    "overdue": "{days} days overdue",
+    "financeEmptyTitle": "No budgets yet",
+    "financeEmptyBody": "Create the first budget to track this workspace’s money.",
+    "financeEmptyAction": "Create budget",
+    "comingSoonTitle": "Coming soon",
+    "years": "{years} years",
+    "todayTasks": "Today's tasks",
+    "todayTasksEmpty": "Nothing due today.",
+    "allTasks": "All tasks",
+    "day": {
+      "label": "Today's calendar page",
+      "lunar": "Lunar",
+      "lunarDate": "{day}/{month}",
+      "leap": "leap",
+      "lunarYear": "year {name}",
+      "newMoon": "The 1st of lunar month {month} falls on <b>{date}</b>."
+    },
+    "lunarShort": "lunar {date}"
+  },
+  "review": {
+    "title": "Review",
+    "subtitle": "Look back at a week or a month: money, tasks done, dates coming up.",
+    "week": "Week",
+    "month": "Month",
+    "previous": "Previous",
+    "next": "Next",
+    "money": "Money",
+    "noBudgets": "This workspace has no ledgers yet.",
+    "loading": "Loading…",
+    "expense": "Spent",
+    "income": "Income",
+    "net": "Net",
+    "vsPrevious": "{pct} vs previous",
+    "entries": "{count, plural, one {# transaction} other {# transactions}}",
+    "topExpenses": "Biggest expenses",
+    "planVsActual": "Plan vs actual (each budget's own period)",
+    "tasksDone": "{count, plural, one {# task done} other {# tasks done}}",
+    "overdue": "{count, plural, one {# task overdue} other {# tasks overdue}}",
+    "noTasksDone": "No tasks done in this period.",
+    "doneCap": "Counts the last 100 tasks done only.",
+    "upcomingDates": "Important dates, next 30 days",
+    "noUpcoming": "No important dates coming up.",
+    "focusTitle": "Focus",
+    "focusMinutes": "{time} focused · {count, plural, one {# session} other {# sessions}}",
+    "focusNone": "No focus sessions in this period.",
+    "habitsTitle": "Your habits",
+    "habitsNone": "You have no habits yet.",
+    "habitRate": "{percent}% of days",
+    "cityTitle": "Built in this period"
   }
 }

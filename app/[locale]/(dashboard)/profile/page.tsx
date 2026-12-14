@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Camera, Loader2, UserCircle2 } from "lucide-react";
 
+import { FormField } from "@/components/form/form-field";
 import { FormInput } from "@/components/form/form-input";
 import { FormTextarea } from "@/components/form/form-textarea";
 import { PageHeader } from "@/components/layout/page-header";
@@ -17,6 +18,7 @@ import { routes } from "@/constants/routes";
 import { useRouter } from "@/i18n/navigation";
 import { useAuthStore } from "@/lib/auth-store";
 import { applyServerValidationErrors } from "@/lib/form-errors";
+import { deviceTimezone, timezoneOptions } from "@/lib/timezones";
 import { cn } from "@/lib/utils";
 import { AVATAR_FILE_TYPES, createProfileFormSchema, type ProfileFormValues } from "@/modules/auth/forms";
 import { useProfileQuery, useUpdateProfileMutation } from "@/modules/auth/hooks";
@@ -38,6 +40,9 @@ export default function ProfilePage() {
   const avatarInputRef = useRef<HTMLInputElement | null>(null);
   const [avatarPreviewUrl, setAvatarPreviewUrl] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+  // Read after mount: the server render has no device timezone.
+  const [device, setDevice] = useState<string | null>(null);
+  useEffect(() => setDevice(deviceTimezone()), []);
 
   const {
     register,
@@ -259,12 +264,26 @@ export default function ProfilePage() {
             {t("sectionPreferences")}
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
-            <FormInput
-              label={t("timezone")}
-              placeholder={t("timezonePlaceholder")}
-              error={errors.timezone?.message}
-              {...register("timezone")}
-            />
+            <FormField label={t("timezone")} id="profile-timezone" error={errors.timezone?.message}>
+              <select
+                id="profile-timezone"
+                className="h-10 w-full rounded-xl border border-input bg-background px-3 text-sm text-foreground"
+                {...register("timezone")}
+              >
+                {timezoneOptions(watch("timezone") ?? "", device).map((tz) => (
+                  <option key={tz} value={tz}>{tz}</option>
+                ))}
+              </select>
+              {device && watch("timezone") !== device ? (
+                <button
+                  type="button"
+                  className="mt-1 text-xs font-medium text-primary hover:underline"
+                  onClick={() => setValue("timezone", device, { shouldDirty: true, shouldValidate: true })}
+                >
+                  {t("timezoneUseDevice", { zone: device })}
+                </button>
+              ) : null}
+            </FormField>
             <FormInput
               label={t("locale")}
               placeholder={t("localePlaceholder")}

@@ -1,0 +1,173 @@
+{
+  "title": "Công cụ",
+  "subtitle": "Máy tính nhỏ chạy ngay trên trình duyệt, không lưu dữ liệu.",
+  "back": "Tất cả công cụ",
+  "search": "Tìm công cụ",
+  "groups": {
+    "finance": "Tài chính",
+    "time": "Ngày & âm lịch",
+    "dev": "Lập trình"
+  },
+  "items": {
+    "loan": {
+      "name": "Lịch trả nợ",
+      "desc": "Gốc + lãi theo tháng: trả đều hoặc dư nợ giảm dần."
+    },
+    "compound": {
+      "name": "Lãi kép",
+      "desc": "Số dư sau n năm khi gửi thêm hằng tháng."
+    },
+    "savings": {
+      "name": "Mục tiêu tiết kiệm",
+      "desc": "Mỗi tháng cần để dành bao nhiêu."
+    },
+    "fx": {
+      "name": "Đổi tiền",
+      "desc": "Quy đổi theo tỉ giá bạn nhập."
+    },
+    "lunar": {
+      "name": "Đổi âm – dương",
+      "desc": "Tra theo bảng âm lịch Việt Nam 1900–2199."
+    },
+    "dates": {
+      "name": "Tính ngày",
+      "desc": "Khoảng cách, cộng ngày, ngày làm việc, tuổi."
+    },
+    "json": {
+      "name": "JSON",
+      "desc": "Định dạng và kiểm tra JSON."
+    },
+    "encode": {
+      "name": "Base64 / URL",
+      "desc": "Mã hoá và giải mã văn bản."
+    },
+    "jwt": {
+      "name": "Giải mã JWT",
+      "desc": "Xem header và payload (không kiểm chữ ký)."
+    },
+    "uuid": {
+      "name": "UUID",
+      "desc": "Sinh UUID v4."
+    },
+    "timestamp": {
+      "name": "Timestamp",
+      "desc": "Unix time ↔ ngày giờ."
+    },
+    "hash": {
+      "name": "Hash",
+      "desc": "SHA-1, SHA-256, SHA-512."
+    },
+    "cidr": {
+      "name": "CIDR IPv4",
+      "desc": "Mạng, broadcast, dải host, số host."
+    },
+    "cron": {
+      "name": "Cron",
+      "desc": "5 lần chạy kế tiếp của biểu thức cron."
+    }
+  },
+  "f": {
+    "principal": "Số tiền vay",
+    "rate": "Lãi suất (%/năm)",
+    "months": "Số tháng",
+    "method": "Cách trả",
+    "annuity": "Trả đều hằng tháng",
+    "equalPrincipal": "Dư nợ giảm dần",
+    "firstPayment": "Kỳ đầu",
+    "lastPayment": "Kỳ cuối",
+    "totalInterest": "Tổng lãi",
+    "totalPayment": "Tổng phải trả",
+    "month": "Kỳ",
+    "payment": "Phải trả",
+    "interest": "Lãi",
+    "principalCol": "Gốc",
+    "balance": "Dư nợ",
+    "initial": "Số tiền ban đầu",
+    "monthly": "Gửi thêm mỗi tháng",
+    "years": "Số năm",
+    "final": "Số dư cuối kỳ",
+    "contributed": "Tổng tiền gửi",
+    "earned": "Tiền lãi",
+    "year": "Năm",
+    "target": "Mục tiêu",
+    "current": "Đã có",
+    "needMonthly": "Cần để dành mỗi tháng",
+    "reached": "Đã đủ mục tiêu.",
+    "amount": "Số tiền",
+    "fxRate": "Tỉ giá (1 đơn vị = ? VND)",
+    "fxHint": "Ứng dụng chưa có nguồn tỉ giá: nhập tỉ giá ngân hàng bạn dùng.",
+    "toVnd": "Ra VND",
+    "fromVnd": "Từ VND",
+    "solarToLunar": "Dương → Âm",
+    "lunarToSolar": "Âm → Dương",
+    "solarDate": "Ngày dương",
+    "lunarDay": "Ngày",
+    "lunarMonth": "Tháng",
+    "lunarYear": "Năm âm",
+    "leap": "Tháng nhuận",
+    "result": "Kết quả",
+    "notExist": "Ngày này không có.",
+    "outOfRange": "Ngoài phạm vi 1900–2199.",
+    "monthDays": "Tháng này có {days} ngày.",
+    "leapMonthOfYear": "Năm {year} nhuận tháng {month}.",
+    "noLeapYear": "Năm {year} không có tháng nhuận.",
+    "from": "Từ ngày",
+    "to": "Đến ngày",
+    "days": "{days} ngày",
+    "workingDays": "{days} ngày làm việc (T2–T6)",
+    "add": "Cộng thêm (ngày, âm để lùi)",
+    "birth": "Ngày sinh",
+    "on": "Tính đến",
+    "age": "{years} tuổi {months} tháng {days} ngày",
+    "input": "Đầu vào",
+    "output": "Kết quả",
+    "format": "Định dạng",
+    "minify": "Thu gọn",
+    "invalid": "Không hợp lệ: {error}",
+    "encode": "Mã hoá",
+    "decode": "Giải mã",
+    "base64": "Base64",
+    "url": "URL",
+    "token": "Token",
+    "header": "Header",
+    "payload": "Payload",
+    "expires": "Hết hạn: {date}",
+    "issued": "Phát hành: {date}",
+    "noVerify": "Chỉ giải mã — không kiểm chữ ký. Đừng dán token thật của hệ thống production vào máy lạ.",
+    "generate": "Sinh mới",
+    "count": "Số lượng",
+    "copy": "Sao chép",
+    "copied": "Đã sao chép.",
+    "now": "Bây giờ",
+    "unix": "Unix (giây hoặc mili giây)",
+    "local": "Giờ máy",
+    "utc": "UTC",
+    "iso": "ISO 8601",
+    "text": "Văn bản",
+    "cidrInput": "Địa chỉ/prefix (VD: 192.168.1.10/24)",
+    "network": "Mạng",
+    "broadcast": "Broadcast",
+    "netmask": "Netmask",
+    "range": "Dải host",
+    "hosts": "Số host",
+    "cronInput": "Biểu thức (phút giờ ngày tháng thứ)",
+    "nextRuns": "5 lần chạy kế tiếp (giờ máy)"
+  },
+  "palette": {
+    "trigger": "Tìm trang, công cụ, thêm việc…",
+    "placeholder": "Gõ để tìm…",
+    "title": "Tìm nhanh",
+    "groups": {
+      "actions": "Thao tác",
+      "pages": "Trang",
+      "tools": "Công cụ"
+    },
+    "addTask": "Thêm việc: “{title}”",
+    "taskAdded": "Đã thêm vào Hộp thư.",
+    "searchTransactions": "Tìm giao dịch: “{q}”",
+    "noResults": "Không thấy “{q}”.",
+    "hintMove": "di chuyển",
+    "hintOpen": "mở",
+    "hintClose": "đóng"
+  }
+}

@@ -112,7 +112,7 @@ export function MembersTab({ budgetId }: MembersTabProps) {
                 {isFallbackOwner && (
                   <Badge
                     variant="outline"
-                    className="border-amber-500/50 text-[10px] text-amber-700 dark:text-amber-400"
+                    className="border-warn/50 text-[10px] text-warn"
                   >
                     {t("members.owner")}
                   </Badge>
@@ -149,7 +149,7 @@ export function MembersTab({ budgetId }: MembersTabProps) {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-8 w-8 text-muted-foreground hover:text-amber-500"
+                  className="h-8 w-8 text-muted-foreground hover:text-warn"
                   onClick={() => setTransferDialogOpen(true)}
                   aria-label={t("members.transferOwnership")}
                 >

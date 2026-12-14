@@ -668,6 +668,17 @@ export const sharingService = {
     };
   },
 
+  // --- Member join (signed in) ---
+
+  /**
+   * Joins the budget behind a join link as the signed-in user (gateway checks the JWT). The
+   * display name is stored on the member row: someone from another workspace has no profile
+   * the budget's org can read, and would otherwise show as "Anonymous".
+   */
+  async acceptJoinLink(token: string, displayName: string): Promise<void> {
+    await apiClient.post<unknown>(`${BASE}/join-link/accept`, { token, display_name: displayName });
+  },
+
   // --- Guest join (account-free) ---
 
   async previewJoinLink(token: string): Promise<JoinLinkPreview> {

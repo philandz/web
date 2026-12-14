@@ -1,0 +1,173 @@
+{
+  "title": "Tools",
+  "subtitle": "Small calculators that run in your browser and store nothing.",
+  "back": "All tools",
+  "search": "Find a tool",
+  "groups": {
+    "finance": "Money",
+    "time": "Dates & lunar",
+    "dev": "Developer"
+  },
+  "items": {
+    "loan": {
+      "name": "Loan schedule",
+      "desc": "Monthly principal and interest: equal payments or declining balance."
+    },
+    "compound": {
+      "name": "Compound interest",
+      "desc": "Balance after n years with a monthly top-up."
+    },
+    "savings": {
+      "name": "Savings goal",
+      "desc": "How much to put aside each month."
+    },
+    "fx": {
+      "name": "Currency",
+      "desc": "Convert at a rate you enter."
+    },
+    "lunar": {
+      "name": "Lunar ↔ solar",
+      "desc": "From the Vietnamese lunar table, 1900–2199."
+    },
+    "dates": {
+      "name": "Date maths",
+      "desc": "Days between, add days, working days, age."
+    },
+    "json": {
+      "name": "JSON",
+      "desc": "Format and validate JSON."
+    },
+    "encode": {
+      "name": "Base64 / URL",
+      "desc": "Encode and decode text."
+    },
+    "jwt": {
+      "name": "JWT decoder",
+      "desc": "See header and payload (signature not checked)."
+    },
+    "uuid": {
+      "name": "UUID",
+      "desc": "Generate v4 UUIDs."
+    },
+    "timestamp": {
+      "name": "Timestamp",
+      "desc": "Unix time ↔ date and time."
+    },
+    "hash": {
+      "name": "Hash",
+      "desc": "SHA-1, SHA-256, SHA-512."
+    },
+    "cidr": {
+      "name": "IPv4 CIDR",
+      "desc": "Network, broadcast, host range and count."
+    },
+    "cron": {
+      "name": "Cron",
+      "desc": "Next 5 runs of a cron expression."
+    }
+  },
+  "f": {
+    "principal": "Loan amount",
+    "rate": "Interest (% a year)",
+    "months": "Months",
+    "method": "Repayment",
+    "annuity": "Equal monthly payments",
+    "equalPrincipal": "Declining balance",
+    "firstPayment": "First payment",
+    "lastPayment": "Last payment",
+    "totalInterest": "Total interest",
+    "totalPayment": "Total paid",
+    "month": "#",
+    "payment": "Payment",
+    "interest": "Interest",
+    "principalCol": "Principal",
+    "balance": "Balance",
+    "initial": "Starting amount",
+    "monthly": "Added each month",
+    "years": "Years",
+    "final": "Final balance",
+    "contributed": "Paid in",
+    "earned": "Interest earned",
+    "year": "Year",
+    "target": "Goal",
+    "current": "Saved so far",
+    "needMonthly": "Save each month",
+    "reached": "Goal already reached.",
+    "amount": "Amount",
+    "fxRate": "Rate (1 unit = ? VND)",
+    "fxHint": "The app has no rate source yet: enter your bank's rate.",
+    "toVnd": "To VND",
+    "fromVnd": "From VND",
+    "solarToLunar": "Solar → lunar",
+    "lunarToSolar": "Lunar → solar",
+    "solarDate": "Solar date",
+    "lunarDay": "Day",
+    "lunarMonth": "Month",
+    "lunarYear": "Lunar year",
+    "leap": "Leap month",
+    "result": "Result",
+    "notExist": "That day does not exist.",
+    "outOfRange": "Outside 1900–2199.",
+    "monthDays": "This month has {days} days.",
+    "leapMonthOfYear": "{year} has a leap month {month}.",
+    "noLeapYear": "{year} has no leap month.",
+    "from": "From",
+    "to": "To",
+    "days": "{days, plural, one {# day} other {# days}}",
+    "workingDays": "{days, plural, one {# working day} other {# working days}} (Mon–Fri)",
+    "add": "Add days (negative to go back)",
+    "birth": "Date of birth",
+    "on": "On",
+    "age": "{years} years {months} months {days} days",
+    "input": "Input",
+    "output": "Output",
+    "format": "Format",
+    "minify": "Minify",
+    "invalid": "Invalid: {error}",
+    "encode": "Encode",
+    "decode": "Decode",
+    "base64": "Base64",
+    "url": "URL",
+    "token": "Token",
+    "header": "Header",
+    "payload": "Payload",
+    "expires": "Expires: {date}",
+    "issued": "Issued: {date}",
+    "noVerify": "Decode only — the signature is not checked. Don't paste production tokens into unknown machines.",
+    "generate": "Generate",
+    "count": "How many",
+    "copy": "Copy",
+    "copied": "Copied.",
+    "now": "Now",
+    "unix": "Unix (seconds or milliseconds)",
+    "local": "Local time",
+    "utc": "UTC",
+    "iso": "ISO 8601",
+    "text": "Text",
+    "cidrInput": "Address/prefix (e.g. 192.168.1.10/24)",
+    "network": "Network",
+    "broadcast": "Broadcast",
+    "netmask": "Netmask",
+    "range": "Host range",
+    "hosts": "Hosts",
+    "cronInput": "Expression (minute hour day month weekday)",
+    "nextRuns": "Next 5 runs (local time)"
+  },
+  "palette": {
+    "trigger": "Find a page or tool, add a task…",
+    "placeholder": "Type to search…",
+    "title": "Quick find",
+    "groups": {
+      "actions": "Actions",
+      "pages": "Pages",
+      "tools": "Tools"
+    },
+    "addTask": "Add task: “{title}”",
+    "taskAdded": "Added to the Inbox.",
+    "searchTransactions": "Search transactions: “{q}”",
+    "noResults": "Nothing for “{q}”.",
+    "hintMove": "move",
+    "hintOpen": "open",
+    "hintClose": "close"
+  }
+}

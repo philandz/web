@@ -6,6 +6,7 @@ import { AlertTriangle, ChevronDown, Clock, Plus, RefreshCw, TrendingDown, Trend
 import { AssetDeleteDialog } from "@/components/invest/asset-delete-dialog";
 import { AssetEditDialog } from "@/components/invest/asset-edit-dialog";
 import { Badge } from "@/components/ui/badge";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -70,15 +71,15 @@ function PortfolioSummaryCard({ budgetId }: { budgetId: string }) {
           </div>
           <div>
             <p className="text-xs text-muted-foreground">{t("unrealizedPnl")}</p>
-            <p className={cn("text-xl font-semibold tracking-tight", isPositive ? "text-emerald-700 dark:text-emerald-400" : "text-red-500")}>
+            <p className={cn("text-xl font-semibold tracking-tight", isPositive ? "text-good" : "text-bad")}>
               {isPositive ? "+" : ""}{fmt(data.totalUnrealizedPnl)}
             </p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">{t("pnlPct")}</p>
             <div className="flex items-center gap-1">
-              {isPositive ? <TrendingUp className="h-4 w-4 text-emerald-500" /> : <TrendingDown className="h-4 w-4 text-red-500" />}
-              <p className={cn("text-xl font-semibold tracking-tight", isPositive ? "text-emerald-700 dark:text-emerald-400" : "text-red-500")}>
+              {isPositive ? <TrendingUp className="h-4 w-4 text-good" /> : <TrendingDown className="h-4 w-4 text-bad" />}
+              <p className={cn("text-xl font-semibold tracking-tight", isPositive ? "text-good" : "text-bad")}>
                 {isPositive ? "+" : ""}{data.totalPnlPct.toFixed(2)}%
               </p>
             </div>
@@ -130,17 +131,17 @@ function AssetCard({ asset, budgetId, myRole, onEdit, onDelete, onUpdatePrice, o
               <div className="flex flex-wrap items-center gap-2">
                 <p className="text-base font-semibold text-foreground truncate">{asset.name}</p>
                 {isNearMaturity && (
-                  <Badge variant="outline" className="border-amber-300 bg-amber-500/10 text-amber-700 dark:text-amber-400">
+                  <Badge variant="outline" className="border-warn/30 bg-warn/10 text-warn">
                     <Clock className="mr-1 h-3 w-3" />{t("maturesSoon", { days: maturityDays })}
                   </Badge>
                 )}
                 {isMatured && (
-                  <Badge variant="outline" className="border-emerald-300 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                  <Badge variant="outline" className="border-good/30 bg-good/10 text-good">
                     {t("matured")}
                   </Badge>
                 )}
                 {isStale && (
-                  <Badge variant="outline" className="border-amber-300 bg-amber-500/10 text-amber-700 dark:text-amber-400">
+                  <Badge variant="outline" className="border-warn/30 bg-warn/10 text-warn">
                     <AlertTriangle className="mr-1 h-3 w-3" />{t("stalePrice")}
                   </Badge>
                 )}
@@ -156,8 +157,8 @@ function AssetCard({ asset, budgetId, myRole, onEdit, onDelete, onUpdatePrice, o
               {isOwner && (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="h-7 w-7 p-0">
-                      <ChevronDown className="h-3.5 w-3.5" />
+                    <Button variant="ghost" size="sm" className="h-7 w-7 p-0" aria-label={t("assetActions", { name: asset.name })}>
+                      <ChevronDown className="h-3.5 w-3.5" aria-hidden />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
@@ -175,7 +176,7 @@ function AssetCard({ asset, budgetId, myRole, onEdit, onDelete, onUpdatePrice, o
           {asset.assetType === "savings_deposit" && (
             <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
               <div><p className="text-xs text-muted-foreground">{t("principal")}</p><p className="font-medium">{fmt(asset.principal ?? 0)}</p></div>
-              <div><p className="text-xs text-muted-foreground">{t("accrued")}</p><p className="font-medium text-emerald-700 dark:text-emerald-400">+{fmt(asset.unrealizedPnl)}</p></div>
+              <div><p className="text-xs text-muted-foreground">{t("accrued")}</p><p className="font-medium text-good">+{fmt(asset.unrealizedPnl)}</p></div>
               <div><p className="text-xs text-muted-foreground">{t("currentValue")}</p><p className="font-semibold">{fmt(asset.currentValue)}</p></div>
               <div><p className="text-xs text-muted-foreground">{t("maturity")}</p><p className="font-medium">{asset.maturityDate ?? "—"}</p></div>
             </div>
@@ -188,7 +189,7 @@ function AssetCard({ asset, budgetId, myRole, onEdit, onDelete, onUpdatePrice, o
               <div><p className="text-xs text-muted-foreground">{t("currentValue")}</p><p className="font-semibold">{fmt(asset.currentValue)}</p></div>
               <div>
                 <p className="text-xs text-muted-foreground">{t("pnl")}</p>
-                <p className={cn("font-semibold", isPositive ? "text-emerald-700 dark:text-emerald-400" : "text-red-500")}>
+                <p className={cn("font-semibold", isPositive ? "text-good" : "text-bad")}>
                   {isPositive ? "+" : ""}{fmt(asset.unrealizedPnl)} ({isPositive ? "+" : ""}{asset.pnlPct.toFixed(2)}%)
                 </p>
               </div>
@@ -202,7 +203,7 @@ function AssetCard({ asset, budgetId, myRole, onEdit, onDelete, onUpdatePrice, o
               <div><p className="text-xs text-muted-foreground">{t("avgCost")}</p><p className="font-medium">{fmt(asset.avgCostPerShare ?? 0)}</p></div>
               <div>
                 <p className="text-xs text-muted-foreground">{t("pnl")}</p>
-                <p className={cn("font-semibold", isPositive ? "text-emerald-700 dark:text-emerald-400" : "text-red-500")}>
+                <p className={cn("font-semibold", isPositive ? "text-good" : "text-bad")}>
                   {isPositive ? "+" : ""}{fmt(asset.unrealizedPnl)} ({isPositive ? "+" : ""}{asset.pnlPct.toFixed(2)}%)
                 </p>
               </div>
@@ -451,15 +452,18 @@ function AddAssetDialog({
 
   const isPending = createMutation.isPending || updateMutation.isPending;
 
+  /** Money is whole đồng on the server (int64). */
+  const whole = (v: string) => Math.round(parseFloat(v)) || undefined;
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const base = { assetType, name: name.trim(), status: "active" as const, currentValue: 0, costBasis: 0, unrealizedPnl: 0, pnlPct: 0 };
     const payload =
       assetType === "savings_deposit"
-        ? { ...base, principal: parseFloat(principal) || undefined, annualRate: annualRate ? parseFloat(annualRate) / 100 : undefined, interestType: interestType as "simple" | "compound", startDate: startDate || undefined, maturityDate: maturityDate || undefined, bankName: bankName || undefined }
+        ? { ...base, principal: whole(principal), annualRate: annualRate ? parseFloat(annualRate) / 100 : undefined, interestType: interestType as "simple" | "compound", startDate: startDate || undefined, maturityDate: maturityDate || undefined, bankName: bankName || undefined }
         : assetType === "gold"
-        ? { ...base, quantity: parseFloat(quantity) || undefined, unit: unit || undefined, costBasisPerUnit: parseFloat(costBasisPerUnit) || undefined, purchaseDate: purchaseDate || undefined }
-        : { ...base, ticker: ticker.toUpperCase() || undefined, exchange: exchange || undefined, quantity: parseFloat(quantity) || undefined, avgCostPerShare: parseFloat(avgCostPerShare) || undefined, purchaseDate: purchaseDate || undefined };
+        ? { ...base, quantity: parseFloat(quantity) || undefined, unit: unit || undefined, costBasisPerUnit: whole(costBasisPerUnit), purchaseDate: purchaseDate || undefined }
+        : { ...base, ticker: ticker.toUpperCase() || undefined, exchange: exchange || undefined, quantity: parseFloat(quantity) || undefined, avgCostPerShare: whole(avgCostPerShare), purchaseDate: purchaseDate || undefined };
 
     if (isEdit) {
       updateMutation.mutate(payload, {
@@ -515,8 +519,8 @@ function AddAssetDialog({
                 </SelectNative>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5"><Label>{t("startDate")}</Label><Input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} /></div>
-                <div className="space-y-1.5"><Label>{t("maturityDate")}</Label><Input type="date" value={maturityDate} onChange={(e) => setMaturityDate(e.target.value)} /></div>
+                <div className="space-y-1.5"><Label>{t("startDate")}</Label><DatePicker value={startDate} onChange={setStartDate} clearable /></div>
+                <div className="space-y-1.5"><Label>{t("maturityDate")}</Label><DatePicker value={maturityDate} onChange={setMaturityDate} clearable /></div>
               </div>
               <div className="space-y-1.5"><Label>{t("bankName")}</Label><Input value={bankName} onChange={(e) => setBankName(e.target.value)} placeholder="ACB, Techcombank..." /></div>
             </>
@@ -536,7 +540,7 @@ function AddAssetDialog({
                 </div>
               </div>
               <div className="space-y-1.5"><Label>{t("costBasisUnit")}</Label><Input type="number" value={costBasisPerUnit} onChange={(e) => setCostBasisPerUnit(e.target.value)} placeholder="84000000" /></div>
-              <div className="space-y-1.5"><Label>{t("purchaseDate")}</Label><Input type="date" value={purchaseDate} onChange={(e) => setPurchaseDate(e.target.value)} /></div>
+              <div className="space-y-1.5"><Label>{t("purchaseDate")}</Label><DatePicker value={purchaseDate} onChange={setPurchaseDate} clearable /></div>
             </>
           )}
 
@@ -557,7 +561,7 @@ function AddAssetDialog({
                 <div className="space-y-1.5"><Label>{t("shares")}</Label><Input type="number" value={quantity} onChange={(e) => setQuantity(e.target.value)} placeholder="1000" /></div>
                 <div className="space-y-1.5"><Label>{t("avgCost")}</Label><Input type="number" value={avgCostPerShare} onChange={(e) => setAvgCostPerShare(e.target.value)} placeholder="72500" /></div>
               </div>
-              <div className="space-y-1.5"><Label>{t("purchaseDate")}</Label><Input type="date" value={purchaseDate} onChange={(e) => setPurchaseDate(e.target.value)} /></div>
+              <div className="space-y-1.5"><Label>{t("purchaseDate")}</Label><DatePicker value={purchaseDate} onChange={setPurchaseDate} clearable /></div>
             </>
           )}
 

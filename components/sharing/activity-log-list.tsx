@@ -15,15 +15,15 @@ type ActivityLogListProps = {
 };
 
 const ACTION_DOT: Record<string, string> = {
-  "expense.added": "bg-emerald-500",
-  "expense.updated": "bg-amber-500",
-  "expense.deleted": "bg-rose-500",
-  "comment.added": "bg-sky-500",
-  "comment.deleted": "bg-rose-500",
+  "expense.added": "bg-good",
+  "expense.updated": "bg-warn",
+  "expense.deleted": "bg-bad",
+  "comment.added": "bg-info",
+  "comment.deleted": "bg-bad",
   "settlement.marked": "bg-accent",
   "participant.joined": "bg-primary",
   "participant.left": "bg-muted-foreground",
-  "participant.revoked": "bg-rose-500",
+  "participant.revoked": "bg-bad",
 };
 
 const ACTION_KEY: Record<string, string> = {
@@ -69,7 +69,7 @@ export function ActivityLogList({ budgetId }: ActivityLogListProps) {
     return (
       <section className="surface-panel animate-fade-in-up p-4 sm:p-5">
         <header className="mb-3 flex items-center gap-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/12 text-amber-700 dark:text-amber-400">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-warn/12 text-warn">
             <History className="h-4 w-4" />
           </div>
           <h3 className="text-base font-semibold text-foreground">
@@ -88,7 +88,7 @@ export function ActivityLogList({ budgetId }: ActivityLogListProps) {
   return (
     <section className="surface-panel animate-fade-in-up p-4 sm:p-5">
       <header className="mb-3 flex items-center gap-2">
-        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/12 text-amber-700 dark:text-amber-400">
+        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-warn/12 text-warn">
           <History className="h-4 w-4" />
         </div>
         <h3 className="text-base font-semibold text-foreground">

@@ -38,7 +38,7 @@
     },
     "reminder": {
       "label": "Reminders",
-      "hint": "Debt payments that are due or overdue."
+      "hint": "Debt payments, important dates and tasks coming due."
     },
     "alert": {
       "label": "Alerts",
@@ -96,6 +96,14 @@
       "title": "{actor_name} commented on a shared expense",
       "grouped": "{count} new comments",
       "body": "{excerpt}"
+    },
+    "planner_date_upcoming": {
+      "title": "{days, plural, =0 {Today: {title}} =1 {Tomorrow: {title}} other {In # days: {title}}}",
+      "body": "On {date}"
+    },
+    "planner_task_due": {
+      "title": "{days, plural, =0 {Due today: {title}} =1 {Due tomorrow: {title}} other {Due in # days: {title}}}",
+      "body": "Due {date} {time}"
     }
   },
   "admin": {

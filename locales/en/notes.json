@@ -1,0 +1,126 @@
+{
+  "loading": "Loading…",
+  "moduleOffTitle": "The Notes module is off",
+  "moduleOffBody": "An owner or admin can turn it on in Settings › Modules.",
+  "moduleOffAction": "Open Modules",
+  "title": "Notes",
+  "new": "New note",
+  "search": "Search notes…",
+  "empty": "No notes yet.",
+  "noMatch": "No matching notes.",
+  "untitled": "(untitled)",
+  "showArchived": "Show archived",
+  "exportAll": "Export .md",
+  "exportError": "Couldn't export the notes.",
+  "pickTitle": "Pick a note",
+  "pickBody": "Or write a new one. Notes use Markdown and save as you type.",
+  "templates": {
+    "blank": {
+      "name": "Blank",
+      "tag": "",
+      "body": "",
+      "title": ""
+    },
+    "journal": {
+      "name": "Journal",
+      "tag": "journal",
+      "title": "Journal {date}",
+      "body": "## How was today?\n\n\n## Grateful for\n\n- \n\n## Tomorrow\n\n- [ ] \n"
+    },
+    "meeting": {
+      "name": "Meeting notes",
+      "tag": "meeting",
+      "body": "**Date:** {date}\n**Attendees:** \n\n## Notes\n\n- \n\n## Decisions\n\n- \n\n## Action items\n\n- [ ] \n",
+      "title": "Meeting {date}"
+    },
+    "decision": {
+      "name": "Decision record",
+      "tag": "decision",
+      "body": "**Date:** {date}\n\n## Context\n\n\n## Options\n\n1. \n2. \n\n## Decision\n\n\n## Why\n\n\n## Revisit when\n\n",
+      "title": "Decision {date}"
+    },
+    "book": {
+      "name": "Book notes",
+      "tag": "reading",
+      "body": "**Book:** \n**Author:** \n**Started:** {date}\n\n## Key ideas\n\n- \n\n## Quotes\n\n> \n\n## To apply\n\n- [ ] \n",
+      "title": "Book notes {date}"
+    }
+  },
+  "editor": {
+    "loading": "Loading…",
+    "loadError": "Couldn't open the note.",
+    "back": "Back to the list",
+    "viewLabel": "View",
+    "view": {
+      "edit": "Write",
+      "split": "Write and preview",
+      "preview": "Preview"
+    },
+    "readOnly": "Read only",
+    "tools": {
+      "bold": "Bold",
+      "italic": "Italic",
+      "heading": "Heading",
+      "list": "List",
+      "check": "To-do",
+      "link": "Link",
+      "code": "Code"
+    },
+    "saving": "Saving…",
+    "saved": "Saved",
+    "unsaved": "Not saved",
+    "saveError": "Save failed",
+    "saveErrorLong": "Couldn't save. Your text is still here; try again.",
+    "retry": "Retry",
+    "conflict": "Someone else just changed this note. What should happen?",
+    "conflictReload": "Load theirs (drop my edits)",
+    "conflictKeepMine": "Keep mine",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "more": "More",
+    "versions": "Version history",
+    "export": "Download .md",
+    "archive": "Archive",
+    "unarchive": "Unarchive",
+    "delete": "Delete",
+    "archivedNote": "Archived note: hidden from the main list.",
+    "title": "Title",
+    "titlePlaceholder": "Title",
+    "body": "Content",
+    "bodyPlaceholder": "Write in Markdown… (Ctrl/⌘ + S saves now)",
+    "emptyBody": "Nothing here yet.",
+    "tags": "Tags",
+    "tagsPlaceholder": "Add tags (Enter or comma)",
+    "removeTag": "Remove tag {tag}",
+    "linkTask": "Link a task",
+    "pickTask": "— Pick a task —",
+    "unlink": "Unlink",
+    "linkKinds": {
+      "task": "Task",
+      "date": "Important date",
+      "project": "Project",
+      "event": "Event",
+      "budget": "Budget",
+      "habit": "Habit"
+    },
+    "deleteTitle": "Delete note?",
+    "deleteBody": "“{title}” will be deleted.",
+    "deleteError": "Couldn't delete.",
+    "untitled": "note"
+  },
+  "versions": {
+    "title": "Version history",
+    "loading": "Loading…",
+    "none": "No earlier versions yet. Every 10 minutes of editing (or someone else's edit) keeps one.",
+    "meta": "Version {version} · {size} characters",
+    "restore": "Restore this version",
+    "restored": "Restored",
+    "restoreError": "Couldn't restore (the note may have just changed).",
+    "close": "Close"
+  },
+  "related": {
+    "title": "Notes",
+    "add": "Write a note",
+    "untitled": "(untitled)"
+  }
+}

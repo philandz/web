@@ -1,7 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
-import { useTranslations } from "next-intl";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { canDeleteTransaction, canEditTransaction, canWriteTransactions } from "@/lib/budget/permissions";
+import type { BudgetRole } from "@/services/budget-service";
 import { useSearchParams } from "next/navigation";
 import {
   AlertCircle,
@@ -65,10 +67,11 @@ import {
 import type { Transaction, TransactionListParams } from "@/services/transaction-service";
 import { transactionKeys } from "@/lib/query-keys";
 import { cn } from "@/lib/utils";
+import { ThemeArt } from "@/components/theme/theme-art";
 import { Feature } from "@/components/ui/feature";
 import { isFeatureEnabled } from "@/lib/features";
 import { TransferDialog } from "./transfer-dialog";
-import { amountSign, amountToneClass, iconToneClass, isInflow, isTransferKind } from "@/lib/transaction-kind";
+import { amountSign, amountToneClass, groupByDay, iconToneClass, isInflow, isTransferKind } from "@/lib/transaction-kind";
 import { formatIsoDate, formatShortDate } from "@/lib/format";
 import { usePathname, useRouter } from "@/i18n/navigation";
 
@@ -97,6 +100,8 @@ interface TransactionsTabProps {
   persistFiltersInUrl?: boolean;
   /** Hide add / transfer / edit / delete — e.g. a Saving fund's legacy history. */
   readOnly?: boolean;
+  /** Caller's role in `budgetId`; decides who may delete what. Unknown on cross-budget lists. */
+  myRole?: BudgetRole;
 }
 
 export function TransactionsTab({
@@ -105,8 +110,15 @@ export function TransactionsTab({
   currency = "VND",
   showBudgetFilter = false,
   persistFiltersInUrl = true,
-  readOnly = false,
+  readOnly: readOnlyProp = false,
+  myRole,
 }: TransactionsTabProps) {
+  const readOnly = readOnlyProp || !canWriteTransactions(myRole);
+  const userId = useAuthStore((state) => state.profile?.id);
+  const canDelete = (tx: { createdBy?: string }) =>
+    !readOnly && canDeleteTransaction(myRole, tx.createdBy, userId);
+  const canEdit = (tx: { createdBy?: string }) =>
+    !readOnly && canEditTransaction(myRole, tx.createdBy, userId);
   const t = useTranslations("budget.transactions");
   const tBudget = useTranslations("budget.transactions");
   const tTransfer = useTranslations("budget.transfer");
@@ -217,6 +229,15 @@ export function TransactionsTab({
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   // ── Handlers ────────────────────────────────────────────────────────────
+  const locale = useLocale();
+  const refreshed = isFeatureEnabled("uiRefresh");
+  // Day bands only make sense when the list runs by date.
+  const dayGroups = refreshed && applied.sortBy === "date" ? groupByDay(transactions) : null;
+  const dayLabel = (ymd: string) =>
+    new Intl.DateTimeFormat(locale === "vi" ? "vi-VN" : "en-US", { weekday: "long", day: "numeric", month: "numeric" }).format(
+      new Date(`${ymd}T00:00:00`),
+    );
+
   function handleSort(key: TransactionDraft["sortBy"]) {
     const dir = applied.sortBy === key && applied.sortDir === "desc" ? "asc" : "desc";
     update({ sortBy: key, sortDir: dir });
@@ -242,11 +263,14 @@ export function TransactionsTab({
     });
   }
 
+  // Only rows the caller may delete can be selected for the bulk delete.
+  const deletable = transactions.filter(canDelete);
+
   function toggleAll() {
-    if (selected.size === transactions.length) {
+    if (selected.size === deletable.length) {
       setSelected(new Set());
     } else {
-      setSelected(new Set(transactions.map((tx) => tx.id)));
+      setSelected(new Set(deletable.map((tx) => tx.id)));
     }
   }
 
@@ -537,12 +561,12 @@ export function TransactionsTab({
       {transactions.length > 0 && (
         <div className="sticky top-0 z-10 flex items-center gap-3 rounded-xl border border-border bg-muted/60 backdrop-blur-sm px-4 py-2.5 text-sm">
           {filteredIncome > 0 && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-good/30 bg-good/10 px-3 py-1 text-xs font-semibold text-good">
               ↑ {fmt(filteredIncome, currency)}
             </span>
           )}
           {filteredExpense > 0 && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-bad/30 bg-bad/10 px-3 py-1 text-xs font-semibold text-bad">
               ↓ {fmt(filteredExpense, currency)}
             </span>
           )}
@@ -593,9 +617,15 @@ export function TransactionsTab({
       ) : transactions.length === 0 ? (
         /* Empty state */
         <div className="surface-panel flex flex-col items-center gap-3 rounded-2xl px-4 py-14 text-center">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted">
-            <ReceiptText className="h-5 w-5 text-muted-foreground/50" />
-          </div>
+          <ThemeArt
+            scene="empty-transactions"
+            className="max-w-[160px]"
+            fallback={
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted">
+                <ReceiptText className="h-5 w-5 text-muted-foreground/50" />
+              </div>
+            }
+          />
           <div className="space-y-1">
             <p className="text-sm font-semibold text-foreground">{brandNew ? t("empty.newTitle") : t("empty.title")}</p>
             <p className="text-xs text-muted-foreground">{brandNew ? t("empty.newBody") : t("empty.body")}</p>
@@ -640,7 +670,8 @@ export function TransactionsTab({
                     <input
                       type="checkbox"
                       aria-label={tTable("selectAll")}
-                      checked={selected.size === transactions.length && transactions.length > 0}
+                      checked={selected.size === deletable.length && deletable.length > 0}
+                      disabled={deletable.length === 0}
                       onChange={toggleAll}
                       className="rounded"
                     />
@@ -699,104 +730,123 @@ export function TransactionsTab({
                 </tr>
               </thead>
               <tbody className="divide-y divide-border/40">
-                {transactions.map((tx) => (
-                  <tr
-                    key={tx.id}
-                    className="group cursor-pointer transition-colors hover:bg-muted/40"
-                    onClick={() => {
-                      setDetailTx(tx);
-                      setDetailOpen(true);
-                    }}
-                  >
-                    <td
-                      className="px-4 py-3"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <input
-                        type="checkbox"
-                        aria-label={tTable("selectRow")}
-                        checked={selected.has(tx.id)}
-                        onChange={() => toggleSelect(tx.id)}
-                        className="rounded"
-                      />
-                    </td>
-                    <td className="px-4 py-3 tabular-nums text-muted-foreground">
-                      {fmtDate(tx.date)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <StatusChip
-                        value={tx.type}
-                        label={isTransferKind(tx.type) ? (tx.type === "transfer_in" ? "Transfer in" : "Transfer out") : tx.type === "income" ? t("income") : t("expense")}
-                      />
-                    </td>
-                    <td className="max-w-[200px] px-4 py-3 font-medium text-foreground">
-                      <p className="truncate">{tx.description}</p>
-                    </td>
-                    <td className="px-4 py-3">
-                      {(() => {
-                        const cat = categoryMap.get(tx.categoryId ?? "");
-                        if (!cat) return <span className="text-muted-foreground">—</span>;
-                        return (
-                          <span
-                            className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold"
-                            style={{
-                              background: `${cat.color}18`,
-                              color: cat.color,
-                              border: `1px solid ${cat.color}33`,
-                            }}
-                          >
-                            {cat.icon && <span>{cat.icon}</span>}
-                            {cat.name}
+                {(dayGroups ?? [{ date: "", rows: transactions, net: 0 }]).map((g) => (
+                  <Fragment key={g.date || "all"}>
+                    {dayGroups ? (
+                      // ADR-0006 (canvas "Ngân sách"): one band per day with the day's net.
+                      <tr className="bg-muted/60" data-testid="tx-day">
+                        <th colSpan={members.length > 0 ? 9 : 8} scope="rowgroup" className="px-4 py-2 text-left">
+                          <span className="flex items-baseline justify-between gap-3">
+                            <span className="text-sm font-semibold capitalize text-foreground">{dayLabel(g.date)}</span>
+                            <span className={cn("font-num text-sm font-semibold", g.net < 0 ? "text-foreground" : "text-good")}>
+                              {g.net < 0 ? "−" : "+"}
+                              {fmt(Math.abs(g.net), currency)}
+                            </span>
                           </span>
-                        );
-                      })()}
-                    </td>
-                    <td
-                      className={cn(
-                        "px-4 py-3 text-right font-semibold tabular-nums",
-                        amountToneClass(tx.type),
-                      )}
-                    >
-                      {amountSign(tx.type)}
-                      {fmt(tx.amount, currency)}
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex flex-wrap gap-1">
-                        {tx.tags.slice(0, 2).map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </td>
-                    {members.length > 0 && (() => {
-                      const creator = tx.createdBy ? memberMap.get(tx.createdBy) : undefined;
-                      return (
-                        <td className="px-4 py-3">
-                          {creator ? (
-                            <UserAvatar
-                              name={creator.displayName}
-                              src={creator.avatar}
-                              size={26}
-                              fallbackClassName="text-[10px] font-semibold"
-                              className="ring-1 ring-border/50"
-                            />
-                          ) : (
-                            <span className="text-muted-foreground/40">—</span>
-                          )}
+                        </th>
+                      </tr>
+                    ) : null}
+                    {g.rows.map((tx) => (
+                      <tr
+                        key={tx.id}
+                        className="group cursor-pointer transition-colors hover:bg-muted/40"
+                        onClick={() => {
+                          setDetailTx(tx);
+                          setDetailOpen(true);
+                        }}
+                      >
+                        <td
+                          className="px-4 py-3"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <input
+                            type="checkbox"
+                            aria-label={tTable("selectRow")}
+                            checked={selected.has(tx.id)}
+                            onChange={() => toggleSelect(tx.id)}
+                            disabled={!canDelete(tx)}
+                            className="rounded disabled:opacity-30"
+                          />
                         </td>
-                      );
-                    })()}
-                    <td className="px-4 py-3">
-                      <div className="flex gap-1 text-muted-foreground">
-                        {tx.isRecurring && <RefreshCw className="h-3.5 w-3.5" />}
-                        {tx.hasAttachment && <Paperclip className="h-3.5 w-3.5" />}
-                      </div>
-                    </td>
-                  </tr>
+                        <td className="px-4 py-3 tabular-nums text-muted-foreground">
+                          {fmtDate(tx.date)}
+                        </td>
+                        <td className="px-4 py-3">
+                          <StatusChip
+                            value={tx.type}
+                            label={isTransferKind(tx.type) ? (tx.type === "transfer_in" ? "Transfer in" : "Transfer out") : tx.type === "income" ? t("income") : t("expense")}
+                          />
+                        </td>
+                        <td className="max-w-[200px] px-4 py-3 font-medium text-foreground">
+                          <p className="truncate">{tx.description}</p>
+                        </td>
+                        <td className="px-4 py-3">
+                          {(() => {
+                            const cat = categoryMap.get(tx.categoryId ?? "");
+                            if (!cat) return <span className="text-muted-foreground">—</span>;
+                            return (
+                              <span
+                                className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold"
+                                style={{
+                                  background: `${cat.color}18`,
+                                  color: cat.color,
+                                  border: `1px solid ${cat.color}33`,
+                                }}
+                              >
+                                {cat.icon && <span>{cat.icon}</span>}
+                                {cat.name}
+                              </span>
+                            );
+                          })()}
+                        </td>
+                        <td
+                          className={cn(
+                            "px-4 py-3 text-right font-semibold tabular-nums",
+                            amountToneClass(tx.type),
+                          )}
+                        >
+                          {amountSign(tx.type)}
+                          {fmt(tx.amount, currency)}
+                        </td>
+                        <td className="px-4 py-3">
+                          <div className="flex flex-wrap gap-1">
+                            {tx.tags.slice(0, 2).map((tag) => (
+                              <span
+                                key={tag}
+                                className="rounded-full bg-muted px-1.5 py-0.5 text-[10px] text-muted-foreground"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        </td>
+                        {members.length > 0 && (() => {
+                          const creator = tx.createdBy ? memberMap.get(tx.createdBy) : undefined;
+                          return (
+                            <td className="px-4 py-3">
+                              {creator ? (
+                                <UserAvatar
+                                  name={creator.displayName}
+                                  src={creator.avatar}
+                                  size={26}
+                                  fallbackClassName="text-[10px] font-semibold"
+                                  className="ring-1 ring-border/50"
+                                />
+                              ) : (
+                                <span className="text-muted-foreground/40">—</span>
+                              )}
+                            </td>
+                          );
+                        })()}
+                        <td className="px-4 py-3">
+                          <div className="flex gap-1 text-muted-foreground">
+                            {tx.isRecurring && <RefreshCw className="h-3.5 w-3.5" />}
+                            {tx.hasAttachment && <Paperclip className="h-3.5 w-3.5" />}
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </Fragment>
                 ))}
               </tbody>
             </table>
@@ -890,6 +940,8 @@ export function TransactionsTab({
         budgetId={budgetId}
         currency={currency}
         readOnly={readOnly}
+        canDelete={detailTx ? canDelete(detailTx) : false}
+        canEdit={detailTx ? canEdit(detailTx) : false}
       />
 
       <TransactionFormDrawer

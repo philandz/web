@@ -170,7 +170,7 @@ export function BulkImportDrawer({ open, onClose, budgetId }: BulkImportDrawerPr
                   <div key={col} className="flex items-center gap-3">
                     <span className={cn("w-28 shrink-0 text-sm font-medium", REQUIRED_COLS.includes(col as typeof REQUIRED_COLS[number]) ? "text-foreground" : "text-muted-foreground")}>
                       {t(`col_${col}`)}
-                      {REQUIRED_COLS.includes(col as typeof REQUIRED_COLS[number]) && <span className="ml-1 text-red-500">*</span>}
+                      {REQUIRED_COLS.includes(col as typeof REQUIRED_COLS[number]) && <span className="ml-1 text-bad">*</span>}
                     </span>
                     <SelectNative
                       value={mapping[col] != null ? String(mapping[col]) : ""}
@@ -192,11 +192,11 @@ export function BulkImportDrawer({ open, onClose, budgetId }: BulkImportDrawerPr
           {step === "preview" && (
             <div className="space-y-4">
               <div className="flex gap-4 text-sm">
-                <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+                <span className="flex items-center gap-1.5 text-good">
                   <CheckCircle2 className="h-4 w-4" />{validCount} {t("valid")}
                 </span>
                 {invalidCount > 0 && (
-                  <span className="flex items-center gap-1.5 text-red-500">
+                  <span className="flex items-center gap-1.5 text-bad">
                     <AlertCircle className="h-4 w-4" />{invalidCount} {t("invalid")}
                   </span>
                 )}
@@ -215,9 +215,9 @@ export function BulkImportDrawer({ open, onClose, budgetId }: BulkImportDrawerPr
                     {previewRows.map((r, i) => {
                       const isValid = r.entry_date && r.amount > 0;
                       return (
-                        <tr key={i} className={cn(!isValid && "bg-red-500/5")}>
-                          <td className="px-3 py-2">{r.entry_date || <span className="text-red-500">—</span>}</td>
-                          <td className="px-3 py-2">{r.amount > 0 ? r.amount.toLocaleString() : <span className="text-red-500">—</span>}</td>
+                        <tr key={i} className={cn(!isValid && "bg-bad/5")}>
+                          <td className="px-3 py-2">{r.entry_date || <span className="text-bad">—</span>}</td>
+                          <td className="px-3 py-2">{r.amount > 0 ? r.amount.toLocaleString() : <span className="text-bad">—</span>}</td>
                           <td className="px-3 py-2 capitalize">{r.kind === 2 ? "income" : "expense"}</td>
                           <td className="px-3 py-2 truncate max-w-[120px]">{r.description || "—"}</td>
                         </tr>
@@ -235,7 +235,7 @@ export function BulkImportDrawer({ open, onClose, budgetId }: BulkImportDrawerPr
           {/* Step 4: Done */}
           {step === "done" && result && (
             <div className="flex flex-col items-center py-8 text-center">
-              <CheckCircle2 className="mb-3 h-12 w-12 text-emerald-500" />
+              <CheckCircle2 className="mb-3 h-12 w-12 text-good" />
               <p className="text-base font-semibold text-foreground">{t("doneTitle")}</p>
               <p className="mt-1 text-sm text-muted-foreground">
                 {t("doneDesc", { imported: result.imported, errors: result.errors })}

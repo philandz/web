@@ -3,6 +3,7 @@
 import { useQuery, useMutation, useQueryClient, useQueries } from "@tanstack/react-query";
 import { sharingService } from "@/services/sharing-service";
 import { budgetService } from "@/services/budget-service";
+import { identityService } from "@/services/identity-service";
 import { apiClient } from "@/lib/http/client";
 import { useAuthStore } from "@/lib/auth-store";
 import { sharingKeys } from "@/lib/query-keys";
@@ -310,29 +311,22 @@ export function useJoinAsGuestMutation() {
   });
 }
 
-// `useAcceptJoinLinkMutation` is the authenticated-member path: the caller
-// already has a JWT and only needs to bind a chosen display name to their
-// existing user on the new sharing budget. The mutation passes the JWT
-// through the gateway; the backend upserts a member participant row.
+// `useAcceptJoinLinkMutation` is the authenticated-member path: the caller already has an
+// account, so the gateway binds the verified JWT user to the sharing budget (as a member, under
+// their own name). The response carries no budget id, so the caller passes the one from the
+// link preview.
 export function useAcceptJoinLinkMutation() {
   const qc = useQueryClient();
-  return useMutation<{ budgetId: string }, Error, { token: string; displayName: string }>({
-    mutationFn: async ({ token, displayName }) => {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/sharing/join-link/accept`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ token, display_name: displayName }),
-      });
-      if (!res.ok) {
-        const body = await res.text().catch(() => "");
-        throw new Error(`accept failed: ${res.status} ${body}`);
-      }
-      const data = (await res.json()) as { budget_id: string };
-      return { budgetId: data.budget_id };
+  return useMutation<{ budgetId: string }, Error, { token: string; budgetId: string }>({
+    mutationFn: async ({ token, budgetId }) => {
+      const name =
+        useAuthStore.getState().profile?.displayName || (await identityService.profile()).displayName;
+      await sharingService.acceptJoinLink(token, name);
+      return { budgetId };
     },
-    onSuccess: (data) => {
-      qc.invalidateQueries({ queryKey: sharingKeys.participants(data.budgetId) });
+    onSuccess: () => {
+      // The budget now appears in the caller's lists and participants.
+      qc.invalidateQueries();
     },
   });
 }

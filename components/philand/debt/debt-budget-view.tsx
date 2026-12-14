@@ -131,15 +131,15 @@ export function DebtBudgetView({ budget, members, activeTab, onTab }: Props) {
                         <span className="text-right text-base font-bold tabular-nums">{money(a.outstandingMinor)}</span>
                       </div>
                       <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted" aria-hidden>
-                        <div className="h-full bg-emerald-500" style={{ width: `${repaidPct(a)}%` }} />
+                        <div className="h-full bg-good" style={{ width: `${repaidPct(a)}%` }} />
                       </div>
                       <p className="text-[11px] text-muted-foreground">
                         {t("card.repaid", { pct: repaidPct(a) })}
                         {currentRate(a) ? ` · ${currentRate(a)}%/${t("card.year")}` : ""}
                       </p>
-                      <p className={cn("flex items-center gap-1.5 text-xs", isOverdue(a) ? "font-medium text-red-500" : "text-muted-foreground")}>
+                      <p className={cn("flex items-center gap-1.5 text-xs", isOverdue(a) ? "font-medium text-bad" : "text-muted-foreground")}>
                         {isOverdue(a) ? (
-                          <span className="rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-red-700">{t("overdue")}</span>
+                          <span className="rounded bg-bad/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-bad">{t("overdue")}</span>
                         ) : null}
                         <span>
                           {a.status !== "active"

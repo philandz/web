@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import { ImageIcon, Loader2, Plus, RefreshCw, Split, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SelectNative } from "@/components/ui/select";
@@ -307,8 +308,13 @@ export function TransactionFormDrawer({
           if (existingAttachment) {
             await transactionService.removeAttachment(existingAttachment.id);
           }
-          // Upload + attach new file
-          const { fileId } = await mediaService.uploadImage(pendingFile);
+          // Upload + attach new file. Tied to the budget: whoever can see this budget's
+          // transactions can open the receipt, and nobody else (private budgets included).
+          const { fileId } = await mediaService.uploadImage(pendingFile, {
+            orgId: tenant.selectedOrgId ?? undefined,
+            parentType: "budget",
+            parentId: budgetId,
+          });
           await transactionService.attachFile(txId, fileId, pendingFile.name);
           attachmentChanged = true;
         } finally {
@@ -360,8 +366,8 @@ export function TransactionFormDrawer({
                       "flex-1 rounded-xl border py-2 text-sm font-medium transition-colors",
                       type === v
                         ? v === "expense"
-                          ? "border-red-500/50 bg-red-500/10 text-red-700 dark:text-red-400"
-                          : "border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                          ? "border-bad/50 bg-bad/10 text-bad"
+                          : "border-good/50 bg-good/10 text-good"
                         : "border-border text-muted-foreground hover:bg-muted",
                     )}
                   >
@@ -399,12 +405,7 @@ export function TransactionFormDrawer({
             {/* Date */}
             <div className="space-y-1.5">
               <Label>{t("date")}</Label>
-              <Input
-                type="date"
-                required
-                value={date}
-                onChange={(e) => setDate(e.target.value)}
-              />
+              <DatePicker value={date} onChange={setDate} aria-label={t("date")} required />
             </div>
 
             {/* Category */}
@@ -535,7 +536,7 @@ export function TransactionFormDrawer({
                       const diff = Math.abs(legTotal - total);
                       if (total > 0 && diff > 1) {
                         return (
-                          <p className="text-xs text-amber-700 dark:text-amber-400">
+                          <p className="text-xs text-warn">
                             {t("splitMismatch", { diff: diff.toLocaleString() })}
                           </p>
                         );

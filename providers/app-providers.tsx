@@ -5,6 +5,7 @@ import { ThemeProvider } from "next-themes";
 import { useEffect, useState } from "react";
 
 import { ToastProvider } from "@/components/state/toast-provider";
+import { AppearanceSync } from "@/providers/appearance-sync";
 import { THEME_STORAGE_KEY } from "@/constants/theme";
 import { configureApiAuthHandlers } from "@/lib/http/client";
 import { reportObservabilityEvent, setObservabilityReporter, toErrorContext } from "@/lib/observability/client";
@@ -94,6 +95,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey={THEME_STORAGE_KEY} disableTransitionOnChange>
       <QueryClientProvider client={queryClient}>
+        <AppearanceSync />
         <ToastProvider>{children}</ToastProvider>
       </QueryClientProvider>
     </ThemeProvider>

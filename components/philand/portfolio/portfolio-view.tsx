@@ -177,9 +177,9 @@ function Kpi({ label, value, pct, currency }: KpiProps) {
           className={
             "mt-0.5 text-xs " +
             (pct > 0
-              ? "text-emerald-700"
+              ? "text-good"
               : pct < 0
-                ? "text-rose-600"
+                ? "text-bad"
                 : "text-muted-foreground")
           }
         >

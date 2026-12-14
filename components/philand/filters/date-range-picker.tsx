@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { DatePicker } from "@/components/ui/date-picker";
 import {
   MAX_RANGE_DAYS,
   clampRange,
@@ -212,22 +213,24 @@ export function DateRangePicker({ value, periodStartDay, onChange, className }: 
             <div className="grid grid-cols-2 gap-2">
               <label className="flex flex-col gap-0.5 text-[11px] font-medium text-muted-foreground">
                 {t("from")}
-                <input
-                  type="date"
+                <DatePicker
+                  size="sm"
+                  aria-label={t("from")}
                   value={value.from}
                   max={value.to || undefined}
-                  onChange={(e) => setCustom({ from: e.target.value })}
-                  className="h-8 rounded-md border border-input bg-background px-2 text-xs text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring"
+                  onChange={(v) => setCustom({ from: v })}
+                  hideShortcuts
                 />
               </label>
               <label className="flex flex-col gap-0.5 text-[11px] font-medium text-muted-foreground">
                 {t("to")}
-                <input
-                  type="date"
+                <DatePicker
+                  size="sm"
+                  aria-label={t("to")}
                   value={value.to}
                   min={value.from || undefined}
-                  onChange={(e) => setCustom({ to: e.target.value })}
-                  className="h-8 rounded-md border border-input bg-background px-2 text-xs text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-ring"
+                  onChange={(v) => setCustom({ to: v })}
+                  hideShortcuts
                 />
               </label>
             </div>

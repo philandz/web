@@ -27,7 +27,7 @@ export function BannerStrip() {
             b.severity === "critical"
               ? "border-destructive/50 bg-destructive/10 text-destructive"
               : b.severity === "warning"
-                ? "border-amber-500/40 bg-amber-500/10 text-foreground"
+                ? "border-warn/40 bg-warn/10 text-foreground"
                 : "border-border bg-muted/50 text-foreground"
           )}
         >

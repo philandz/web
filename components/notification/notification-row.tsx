@@ -31,11 +31,11 @@ export function formatWhen(epochSeconds: number, locale: string, now = Date.now(
 
 /** One icon and colour per category, so the inbox can be scanned by type. */
 const CATEGORY_STYLE: Record<NotificationCategory, { icon: LucideIcon; tone: string }> = {
-  reminder: { icon: BellRing, tone: "bg-amber-500/15 text-amber-600 dark:text-amber-400" },
-  activity: { icon: MessageSquare, tone: "bg-sky-500/15 text-sky-600 dark:text-sky-400" },
+  reminder: { icon: BellRing, tone: "bg-warn/15 text-warn" },
+  activity: { icon: MessageSquare, tone: "bg-info/15 text-info" },
   membership: { icon: Users, tone: "bg-violet-500/15 text-violet-600 dark:text-violet-400" },
-  alert: { icon: AlertTriangle, tone: "bg-orange-500/15 text-orange-600 dark:text-orange-400" },
-  security: { icon: ShieldAlert, tone: "bg-rose-500/15 text-rose-600 dark:text-rose-400" },
+  alert: { icon: AlertTriangle, tone: "bg-warn/15 text-warn" },
+  security: { icon: ShieldAlert, tone: "bg-bad/15 text-bad" },
   system: { icon: Megaphone, tone: "bg-primary/10 text-primary" },
 };
 
